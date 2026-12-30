@@ -41,7 +41,9 @@ WHAT WAS CHECKED BY COMPUTER
 CHECK THESE BEFORE ORDERING
   1. Battery. It must have its own protection board. Get that board's size and
      cut-off currents from the seller. The receiver can draw up to 100 mA for
-     a moment as it starts, so check that the cell allows it.
+     a moment as it starts, so check that the cell allows it. The case has no
+     room for that board on the end of the cell. It has to lie below the cell,
+     in front of the ribbon.
   2. Charging current. R1 is 17.4k for about 31 mA, 35 mA at most. That is
      above the 0.675k to 10.8k TI recommends, so the current may be less exact.
      Measure it before you connect a battery.

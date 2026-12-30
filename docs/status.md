@@ -21,13 +21,14 @@ Settle these before ordering the board, case or cable plug. Antenna tuning is th
 | Item | To settle it |
 | --- | --- |
 | Battery circuit | Review by someone experienced with lithium battery charging |
-| Battery's protection board | Ask the seller for its size, wire side and cut-off currents. The watch has about 30 mm of length for the 25 mm cell and its board |
+| Battery's protection board | The case leaves 25.4 mm between its ledges for the 25 mm cell, so the protection board can't stay on the end of the cell. The model lays it below the cell, in front of the ribbon, in a space about 14 × 3.6 × 1 mm. Ask the seller for its size, for leads that reach, and for the side the leads come from. If it doesn't fit, the left ledge has to be cut back and the strap tested again |
 | Battery's peak current | One seller rates this cell at 70 mA, but the receiver can briefly draw up to 100 mA as it starts. Ask for the pulse rating, then measure |
 | Charging current | R1 is 17.4 kΩ, but TI recommends 0.675 to 10.8 kΩ. The data sheet covers currents down to 10 mA, so it should work with less accuracy. Measure it |
 | Magnet pull through the board | JLCPCB offers the 0.4 mm board. Compare the real pull with the calculated 320 to 460 g |
 | GPS reception | Test a mock-up with real parts on a wrist, before anything else |
 | Antenna tuning | Compare the receiver’s own signal readings while trimming the strip. That will probably do, so a network analyzer that covers 1,575 MHz is optional |
 | Charger height | The BQ21040 is up to 1.45 mm tall. The model leaves 0.3 mm to the ribbon and to the support sheet, so check with real parts |
+| Controller by the case wall | The model leaves 0.18 mm between them, and a print can be off by up to 0.3 mm. Try a printed case, and file the wall if they touch |
 | USB lead | Check that the Adafruit cable carries data before cutting it, because its page doesn't say |
 | Screen ribbon | Try the 0.75 mm fold on a real screen, and confirm contact 1 and the contact side |
 | Screen power | Measure at 1 Hz: 1 mA instead of 40 µA would cut battery life to 2–3 days |

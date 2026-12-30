@@ -1,5 +1,5 @@
 ** Drc report for kicad/watch_gps.kicad_pcb **
-** Created on 2026-12-30 17:06:40 **
+** Created on 2026-12-30 17:17:37 **
 
 ** Found 14 DRC violations **
 [silk_over_copper]: Silkscreen clipped by solder mask
@@ -26,24 +26,24 @@
     @(100.2000 mm, 93.6500 mm): Footprint R4
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(114.3500 mm, 96.4500 mm): Footprint C21
-    @(113.2000 mm, 95.4500 mm): Footprint Y1
+    @(114.3500 mm, 96.3000 mm): Footprint C21
+    @(113.2000 mm, 95.3000 mm): Footprint Y1
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(114.3500 mm, 96.4500 mm): Footprint C21
-    @(114.3500 mm, 94.7000 mm): Footprint C22
+    @(114.3500 mm, 96.3000 mm): Footprint C21
+    @(114.3500 mm, 94.5500 mm): Footprint C22
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(113.2000 mm, 95.4500 mm): Footprint Y1
-    @(114.3500 mm, 94.7000 mm): Footprint C22
+    @(113.2000 mm, 95.3000 mm): Footprint Y1
+    @(114.3500 mm, 94.5500 mm): Footprint C22
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
+    @(91.9500 mm, 94.5500 mm): Footprint U2
     @(94.4000 mm, 92.6000 mm): Footprint C9
-    @(91.9500 mm, 94.5500 mm): Footprint U2
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(90.4000 mm, 92.0000 mm): Footprint D1
     @(91.9500 mm, 94.5500 mm): Footprint U2
+    @(90.4000 mm, 92.0000 mm): Footprint D1
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
     @(91.9500 mm, 94.5500 mm): Footprint U2
