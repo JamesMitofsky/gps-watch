@@ -9,18 +9,15 @@ Hardware for a thin watch that works out its own location by GPS. It has no Blue
 | [`hardware/board`](hardware/board) | Circuit board rev B: KiCad source, schematic, parts list and factory files |
 | [`hardware/case`](hardware/case) | 3D-printed case: STEP, STL and print settings |
 | [`hardware/stencil`](hardware/stencil) | Solder paste stencil and its printed holder |
+| [`docs/spec.md`](docs/spec.md) | The technical spec: size, parts, wiring, firmware and tests |
 | [`docs/decisions.md`](docs/decisions.md) | What has been decided, and why |
 | [`docs/status.md`](docs/status.md) | Known problems, open proposals and untested claims |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions for Claude sessions working in this repo |
 
-## At a glance
+## 3D models
 
-| | |
-|---|---|
-| Case | 32.4 x 35.15 x 3.7 mm, printed PA12 nylon |
-| Screen | Midas MDTR0154A reflective LCD |
-| Battery | 70 mAh, LP222025 |
-| GPS receiver | u-blox MIA-M10Q |
-| Controller | STM32U073KCU6 |
-| Board | 32 x 34.65 mm, 4 layers, 0.4 mm; it is also the back of the watch |
-| Band | Removable, on quick-release spring bars |
+These open in a browser:
+
+- [Watch, with its case, board and cable](https://claude.ai/artifact/DpW8avU4WHghQcAPr8cBSW)
+- [Circuit board, with soldering steps](https://claude.ai/artifact/3dsutbDYi6neSD8p5vm6CE)
+- [Steel stencil holder](https://claude.ai/artifact/7v3nECcvkz7xQ1E1Av2i9w)

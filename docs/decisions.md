@@ -32,4 +32,4 @@ Thinness and light weight come next. The circuit board doubles as the back of th
 
 ## 2026-12-28: No Bluetooth or Wi-Fi
 
-This watch tests whether GPS alone can supply location.
+Location should come from the watch itself instead of depending on a phone. This watch tests whether GPS alone can supply it.

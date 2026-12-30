@@ -22,9 +22,27 @@ Nothing has been drawn yet, and a two-layer layout hasn't been attempted.
 
 A new board layout also means changing the stencil and its holder.
 
-## Untested
+## Open items
 
-- **Antenna.** It sits beside the screen, the battery and the wrist, all of which weaken the signal. Try a mock-up before anything else.
-- **Case.** It hasn't been printed. The strap is estimated to hold about 13 kg with a typical print and 10 kg with a poor one.
-- **Magnetic cable.** It exists only as a design. The magnets are calculated to pull 1.3 to 1.9 times as hard as the pins push.
-- **Stencil holder.** It hasn't been printed. The stencil's two 4 mm holes match its posts, so change both together.
+Settle these before ordering the board, case or cable plug. Antenna tuning is the exception, because it needs the finished watch.
+
+| Item | To settle it |
+| --- | --- |
+| Battery circuit | Review by someone experienced with lithium battery charging. Check that the GPS start-up draw, up to 100 mA, can’t trip the protection |
+| Charging above 45 °C | The charger still allows it up to 60 °C, so decide whether to add a cut-off |
+| Board thickness | 0.4 mm at PCBWay, or 0.6 mm at JLCPCB with a thicker watch and weaker magnet grip. JLCPCB offers 0.4 mm only with two layers, as in rev C |
+| GPS reception | Test a mock-up with real parts on a wrist, before anything else |
+| Antenna tuning | Compare the receiver’s own signal readings while trimming the strip. That will probably do, so a network analyzer that covers 1,575 MHz is optional |
+| Protection transistors | Check the pin order of Q1 against its data sheet |
+| Screen ribbon | Try the 0.75 mm fold on a real screen, and confirm contact 1 and the contact side |
+| Screen power | Measure at 1 Hz: 1 mA instead of 40 µA would cut battery life to 2–3 days |
+| Battery size | Get a data sheet, then measure a real cell: 2.45 mm is available, swelling included |
+| Magnet grip | Weigh a real pair through a 0.4 mm board |
+| Case fit | Print samples, then test the fit and strap strength |
+| Sweat on the contacts | Test with salt water |
+| Stencil accuracy | Print the holder and check how accurately it lines the stencil up with the board. The stencil’s two 4 mm holes match its posts, so change both together |
+| Stock | Receiver and first-choice controller were out of stock in December 2026. For the 64 KB controller, check that the firmware fits |
+
+## Open questions
+
+- Is there already a standard connector for power and data that the magnetic cable could use?

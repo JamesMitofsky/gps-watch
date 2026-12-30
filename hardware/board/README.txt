@@ -43,8 +43,8 @@ CHECK THESE BEFORE ORDERING
      and that it can take a bend of 0.75 mm radius. On this board, ribbon
      contact 1 meets connector pad 24, because the board faces the other way.
   3. Q1, the protection transistors. Check the pin order in its datasheet.
-  4. Battery protection. It is expected to cut off somewhere around 100 to
-     170 mA. The receiver can draw up to 100 mA for a moment as it starts, so
+  4. Battery protection. It is expected to cut off at about 125 mA, or
+     70 to 100 mA in the worst case. The receiver can draw up to 100 mA for a moment as it starts, so
      a start-up could trip it. Measure this.
   5. Antenna. A metal strip runs beside the screen and battery, close to the
      wrist. All three weaken the signal. A radio engineer should tune it with
