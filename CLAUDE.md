@@ -7,8 +7,8 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 - This repo is public. Never commit credentials, personal details, private conversations, or costs and quotes. Costs live in the private `gps-watch-egregore-memory` repo.
 - It covers the GPS watch only. A separate Bluetooth version exists, and its designs don't belong here.
 - Treat entries in `docs/decisions.md` as settled. If a task conflicts with one, say so and ask before going against it.
-- Treat the rev C section of `docs/status.md` as a proposal until it is agreed.
-- Don't tell anyone to order the rev B board or stencil while `docs/status.md` says to hold.
+- Rev C is the current board. Never suggest ordering rev A or rev B.
+- Don't tell anyone to order the rev C board or stencil while `docs/status.md` says to hold.
 - Nothing has been built. Label numbers as calculated, estimated or measured.
 
 ## Keeping shared context

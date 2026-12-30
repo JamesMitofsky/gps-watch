@@ -1,25 +1,21 @@
-Parts,What,Value,Part number,Needed per board,Suggested order with spares
-J2,Screen connector,FH34SRJ-24S-0.5SH,FH34SRJ-24S-0.5SH(99),1,3
-C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C25 C27 C28,Capacitor,1uF 25V,GRM155R61E105KA12D,15,20
-D1,Spark protection for data,TPD2E2U06,TPD2E2U06DRLR,1,3
-D2,Spark protection for charging,TPD1E10B06,TPD1E10B06DPYR,1,3
-U2,Battery charger,BQ25101,BQ25101YFPR,1,3
-R1,Resistor,3.9k 1%,RC0402FR-073K9L,1,3
-TH1,Temperature sensor,10k NTC B3380,NCU15XH103F60RC,1,3
-R7 R8,Resistor,470k,RC0402FR-07470KL,2,7
-U3,Battery protection,BQ29700,BQ29700DSER,1,3
-Q1,Protection transistors,DMN2400UV,DMN2400UV-7,1,3
-R2,Resistor,330R,RC0402FR-07330RL,1,3
-C13 C14 C23 C24 C29,Capacitor,0.1uF 25V,GRM155R71E104KE14J,5,10
-R3,Resistor,2.2k,RC0402FR-072K2L,1,3
-U4 U7,3.1 V supply,TPS7A0231,TPS7A0231PDQNR,2,7
-R4 R5,Resistor,4.7M,AC0402FR-074M7L,2,7
-U5,Controller,STM32U073KCU6,STM32U073KCU6,1,3
-Y1,Clock crystal,32.768kHz 7pF,CM9V-T1A-32.768KHZ-7PF-20PPM-TA-QC,1,3
-C21 C22,Capacitor,10pF 50V,GRM1555C1H100JA01D,2,7
-C26,Capacitor,4.7uF 6.3V,GRM155R60J475ME47D,1,3
-R6,Resistor,10k,RC0402FR-0710KL,1,3
-U6,GPS receiver,MIA-M10Q,MIA-M10Q-00B,1,2
-L1,"Antenna tuning, series","0R, tune",RC0402JR-070RL,1,3
-C30 C31,Antenna tuning,leave empty at first,chosen by a radio engineer,0,0
--,"Magnet, 3 mm across, 2 mm tall, N52",,any,2,4
+Parts,What,Value,Part number,Needed per board,Needed for five
+J2,Screen connector,FH34SRJ-24S-0.5SH,FH34SRJ-24S-0.5SH(99),1,5
+C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C25 C28,Capacitor,1uF 25V,GRM155R61E105KA12D,14,70
+D1,Spark protection for data,TPD2E2U06,TPD2E2U06DRLR,1,5
+D2,Spark protection for charging,TPD1E10B06,TPD1E10B06DPYR,1,5
+U2,Battery charger,BQ21040,BQ21040DBVT,1,5
+R1,Resistor,17.4k 1%,RC0402FR-0717K4L,1,5
+TH1,Temperature sensor,10k NTC B3380,NCU15XH103F60RC,1,5
+R7 R8,Resistor,470k,RC0402FR-07470KL,2,10
+C14 C23 C24 C29,Capacitor,0.1uF 25V,GRM155R71E104KE14J,4,20
+U4,3.1 V supply,TPS7A0231,TPS7A0231PDQNR,1,5
+R4 R5,Resistor,4.7M,RC0402FR-074M7L,2,10
+U5,Controller,STM32U073,STM32U073KCU6 or STM32U073K8U6,1,5
+Y1,Clock crystal,32.768kHz 7pF,CM9V-T1A-32.768KHZ-7PF-20PPM-TA-QC,1,5
+C21 C22,Capacitor,10pF 50V,GRM1555C1H100FA01D,2,10
+C26,Capacitor,4.7uF 6.3V,GRM155R60J475ME47D,1,5
+U6,GPS receiver,MIA-M10Q,MIA-M10Q-00B,1,5
+L1,"Antenna tuning, series","0R, tune",RC0402JR-070RL,1,5
+C30 C31,Antenna tuning,leave empty at first,chosen while trimming the antenna,0,0
+-,"Magnet, 3 mm across, 2 mm tall, N52",,,2,10
+BT1 BT2,Battery with its own protection board,70 mAh,LP222025,1,5

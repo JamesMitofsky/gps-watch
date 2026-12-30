@@ -1,26 +1,18 @@
 # Status
 
-Last updated 2026-12-30. The current board is rev B, and **neither it nor the stencil should be ordered yet**.
+Last updated 2026-12-30. The current board is rev C. It has passed the computer checks, but nobody has built or reviewed it, so **don't order the board or stencil yet**. Rev A and rev B must never be ordered.
 
-## Problems found in rev B
+## What rev C fixed
 
-- **Battery protection may trip as GPS starts.** The cutoff is about 125 mA typically and 70 to 100 mA in the worst case, while the receiver can briefly draw up to 100 mA.
-- **The charger allows charging up to 60 °C.** The proposal below uses one that stops at 45 °C.
-- **The first program can't be relied on to load over USB.** The controller ignores BOOT0 at its factory setting, so an SWD probe is required.
-- **Four layers at 0.4 mm is hard to buy.** JLCPCB's order form starts at 0.6 mm for four layers, but offers 0.4 mm with two.
+| Problem in rev B | In rev C |
+| --- | --- |
+| Four layers at 0.4 mm was hard to buy | Two layers. JLCPCB's order form offers 0.4 mm with two |
+| The protection could trip as the GPS started | The battery brings its own protection board, so U3, Q1, R2, R3 and C13 are gone |
+| The charger allowed charging up to 60 °C | The BQ21040 stops at 45 °C, and its legs are visible after soldering |
+| Two supplies | One supply. The receiver sleeps in software standby, which costs about 18 µA. U7 and C27 are gone |
+| The first program can't be relied on to load over USB | An SWD probe is required, so BOOT0's R6 and TP6 are gone |
 
-## Proposed rev C (not agreed)
-
-Nothing has been drawn yet, and a two-layer layout hasn't been attempted.
-
-- Two layers instead of four.
-- A battery with its own protection board, which removes U3, Q1, R2, R3 and C13.
-- One regulator, with the receiver put in software standby. This removes U7 and C27 and costs about 18 µA. RESET_N and EXTINT must be wired.
-- A BQ21040 charger, which has visible legs and stops at 45 °C. It is 1.45 mm tall, so it must sit clear of the screen ribbon.
-- No R6 or TP6.
-- ST's built-in USB loader for updates after the first program, instead of a custom one.
-
-A new board layout also means changing the stencil and its holder.
+Checked by computer: 0 layout errors, 0 missing connections, all 168 connections match the circuit drawing, and all 191 stencil openings are above the 0.66 area ratio for clean paste release.
 
 ## Open items
 
@@ -28,12 +20,16 @@ Settle these before ordering the board, case or cable plug. Antenna tuning is th
 
 | Item | To settle it |
 | --- | --- |
-| Battery circuit | Review by someone experienced with lithium battery charging. Check that the GPS start-up draw, up to 100 mA, can’t trip the protection |
-| Charging above 45 °C | The charger still allows it up to 60 °C, so decide whether to add a cut-off |
-| Board thickness | 0.4 mm at PCBWay, or 0.6 mm at JLCPCB with a thicker watch and weaker magnet grip. JLCPCB offers 0.4 mm only with two layers, as in rev C |
+| Battery circuit | Review by someone experienced with lithium battery charging |
+| Battery's protection board | The case leaves 25.4 mm between its ledges for the 25 mm cell, so the protection board can't stay on the end of the cell. The model lays it below the cell, in front of the ribbon, in a space about 14 × 3.6 × 1 mm. Ask the seller for its size, for leads that reach, and for the side the leads come from. If it doesn't fit, the left ledge has to be cut back and the strap tested again |
+| Battery's peak current | One seller rates this cell at 70 mA, but the receiver can briefly draw up to 100 mA as it starts. Ask for the pulse rating, then measure |
+| Charging current | R1 is 17.4 kΩ, but TI recommends 0.675 to 10.8 kΩ. The data sheet covers currents down to 10 mA, so it should work with less accuracy. Measure it |
+| Magnet pull through the board | JLCPCB offers the 0.4 mm board. Compare the real pull with the calculated 320 to 460 g |
 | GPS reception | Test a mock-up with real parts on a wrist, before anything else |
 | Antenna tuning | Compare the receiver’s own signal readings while trimming the strip. That will probably do, so a network analyzer that covers 1,575 MHz is optional |
-| Protection transistors | Check the pin order of Q1 against its data sheet |
+| Charger height | The BQ21040 is up to 1.45 mm tall. The model leaves 0.3 mm to the ribbon and to the support sheet, so check with real parts |
+| Controller by the case wall | The model leaves 0.18 mm between them, and a print can be off by up to 0.3 mm. Try a printed case, and file the wall if they touch |
+| USB lead | Check that the Adafruit cable carries data before cutting it, because its page doesn't say |
 | Screen ribbon | Try the 0.75 mm fold on a real screen, and confirm contact 1 and the contact side |
 | Screen power | Measure at 1 Hz: 1 mA instead of 40 µA would cut battery life to 2–3 days |
 | Battery size | Get a data sheet, then measure a real cell: 2.45 mm is available, swelling included |

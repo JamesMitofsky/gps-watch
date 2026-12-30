@@ -2,6 +2,10 @@
 
 Newest first. When a decision changes, add a new entry and mark the old one as replaced, so the reasoning stays readable. Proposals belong in [status.md](status.md) until they are agreed.
 
+## 2026-12-30: Build board rev C, the simpler board
+
+An audit of rev B found that it was hard to buy and easy to get wrong. Rev C has two layers, 36 soldered parts instead of 44, and one supply. The battery brings its own protection board, and the charger stops at 45 °C. Updates use ST's built-in USB loader instead of a custom one, and the first program goes in through a probe. The price is about 18 µA more current, or one to three days of battery life (calculated). This replaces rev B.
+
 ## 2026-12-28: The case is 3D-printed plastic
 
 This version aims to be a simple first build, so a printed nylon case replaces machined fiberglass.

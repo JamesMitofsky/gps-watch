@@ -6,12 +6,12 @@ Hardware for a thin watch that works out its own location by GPS. It has no Blue
 
 | Path | Contents |
 |---|---|
-| [`hardware/board`](hardware/board) | Circuit board rev B: KiCad source, schematic, parts list and factory files |
+| [`hardware/board`](hardware/board) | Circuit board rev C: KiCad source, schematic, parts list and factory files |
 | [`hardware/case`](hardware/case) | 3D-printed case: STEP, STL and print settings |
 | [`hardware/stencil`](hardware/stencil) | Solder paste stencil and its printed holder |
 | [`docs/spec.md`](docs/spec.md) | The technical spec: size, parts, wiring, firmware and tests |
 | [`docs/decisions.md`](docs/decisions.md) | What has been decided, and why |
-| [`docs/status.md`](docs/status.md) | Known problems, open proposals and untested claims |
+| [`docs/status.md`](docs/status.md) | Known problems, open items and untested claims |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions for Claude sessions working in this repo |
 
 ## 3D models
