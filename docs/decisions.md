@@ -1,0 +1,35 @@
+# Decisions
+
+Newest first. When a decision changes, add a new entry and mark the old one as replaced, so the reasoning stays readable. Proposals belong in [status.md](status.md) until they are agreed.
+
+## 2026-12-28: The case is 3D-printed plastic
+
+This version aims to be a simple first build, so a printed nylon case replaces machined fiberglass.
+
+## 2026-12-28: The band is removable
+
+The case uses quick-release spring bars. The strap attachment should hold 10 kg without adding bulk.
+
+## 2026-12-28: Keep the reflective LCD
+
+The screen should be very thin and close to square, and readable without a backlight.
+
+## 2026-12-28: Check location once an hour
+
+The watch needs to know where it is, but not continuously.
+
+## 2026-12-28: Charge and transfer data through a magnetic cable
+
+The contacts are built into the back of the board. They are not to be traded for a USB port, and a cable was chosen over a dock.
+
+## 2026-12-28: No chin, even if the watch gets thicker
+
+The chin is the band below the picture. Avoiding it ranks above thinness. Some border remains, because the screen's own glass has a ledge there.
+
+## 2026-12-28: Get thin by building things into the board
+
+Thinness and light weight come next. The circuit board doubles as the back of the watch. The battery sets the thickness, but it shouldn't be made much smaller.
+
+## 2026-12-28: No Bluetooth or Wi-Fi
+
+This watch tests whether GPS alone can supply location.

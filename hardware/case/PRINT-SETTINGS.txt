@@ -1,0 +1,15 @@
+Watch GPS case, first printed version
+
+Material:   PA12 nylon (PA12-HP), printed by MJF
+Color:      black, dyed
+Quantity:   3 (one to wear, one spare, one for a pull test)
+File:       watch-gps-case.stl or watch-gps-case.step, in millimeters
+Size:       32.4 x 3.7 x 43.75 mm
+Don't use:  metal, metallic paint, or carbon-filled plastic. They would block the GPS signal.
+
+The four 0.9 mm band holes are smaller than print services promise.
+Tell the service that you will drill them yourself, so it doesn't reject the file.
+When the case arrives, clear each hole by hand with a 0.9 mm drill, from outside.
+
+Measure a real screen, battery and band before you order.
+Nobody has printed or tested this case. Have a qualified person check the design before you wear it.
