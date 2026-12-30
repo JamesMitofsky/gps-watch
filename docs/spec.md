@@ -128,7 +128,7 @@ Rev B, not built or reviewed. The board is also the back of the watch.
 - Warn when the battery is low
 - Set the time zone and watch face over the cable
 - Accept signed updates over the cable and recover from a failed one
-- Load the first program with an SWD probe on the service pads, before the watch is closed. A blank controller ignores BOOT0, so USB can’t be relied on for this
+- Load the first program with an SWD probe on the service pads, before the watch is closed. A blank controller should also start ST’s USB loader at power-on, but this is untested. It ignores BOOT0
 
 ## Pass or fail tests
 

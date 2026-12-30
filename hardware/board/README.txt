@@ -78,7 +78,9 @@ FIRST POWER-UP, BEFORE ANY BATTERY
 
 NOTES FOR THE SOFTWARE
   Load the first program with an SWD probe on TP1 to TP5: SWDIO, SWDCLK,
-  NRESET, +3V1 and GND. The controller ignores BOOT0 (TP6) at its factory
-  setting, so don't count on loading a blank one over the magnetic cable.
+  NRESET, +3V1 and GND. +3V1 is for the probe's voltage sense pin only, so
+  power the board separately. A blank controller should also start ST's USB
+  loader at power-on, but this is untested. The controller ignores BOOT0
+  (TP6) at its factory setting.
   The receiver has no clock crystal of its own. Send it the time after each
   power-up, or it takes longer to find its position.
