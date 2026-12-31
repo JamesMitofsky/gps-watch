@@ -1,0 +1,78 @@
+# Comment /deploy on a pull request to get a preview of the dashboard with that change merged.
+# Vercel builds only main and preview-pr-* branches (see apps/dashboard/vercel.json), so this
+# makes a short-lived branch for it to build. No pull request code runs here.
+name: Preview
+run-name: Comment on #${{ github.event.issue.number }}
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  statuses: read
+
+jobs:
+  deploy:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      startsWith(github.event.comment.body, '/deploy') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: preview-${{ github.event.issue.number }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      API: repos/${{ github.repository }}
+      PR: ${{ github.event.issue.number }}
+      COMMENT: ${{ github.event.comment.id }}
+      BRANCH: preview-pr-${{ github.event.issue.number }}
+      LINK: https://gps-watch-git-preview-pr-${{ github.event.issue.number }}-jamesmitofsky.vercel.app
+      LOG: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Build the preview
+        shell: bash
+        run: |
+          reply() { gh api "$API/issues/$PR/comments" -f body="$1" --silent; }
+          vercel() {
+            gh api "$API/commits/$sha/statuses" \
+              --jq '[.[] | select(.context == "Vercel")][0] | "\(.id) \(.state) \(.target_url)"'
+          }
+
+          gh api "$API/issues/comments/$COMMENT/reactions" -f content=eyes --silent
+
+          # GitHub works out whether a pull request merges in the background.
+          for _ in {1..10}; do
+            read -r mergeable sha < <(gh api "$API/pulls/$PR" --jq '"\(.mergeable) \(.merge_commit_sha)"')
+            [[ $mergeable != null ]] && break
+            sleep 3
+          done
+          if [[ $mergeable != true ]]; then
+            reply "This can’t be previewed until its conflicts with \`main\` are fixed."
+            exit
+          fi
+
+          read -r before state details < <(vercel)
+          if [[ $state != success ]]; then
+            gh api "$API/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$sha" --silent ||
+              gh api -X PATCH "$API/git/refs/heads/$BRANCH" -f sha="$sha" -F force=true --silent
+            for _ in {1..100}; do
+              sleep 4
+              read -r id state details < <(vercel)
+              [[ $id != "$before" && $state =~ ^(success|failure|error)$ ]] && break
+            done
+          fi
+
+          echo "Vercel: $state $details"
+          [[ $state == success ]]
+          reply "[Preview of this pull request merged into \`main\`]($LINK)"
+
+      - name: Say if it failed
+        if: failure()
+        run: gh api "$API/issues/$PR/comments" -f body="The preview didn’t build. [See why]($LOG)" --silent
+
+      - name: Remove the branch
+        if: always()
+        run: gh api -X DELETE "$API/git/refs/heads/$BRANCH" --silent || true
