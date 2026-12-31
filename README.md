@@ -17,7 +17,9 @@ Hardware for a thin watch that works out its own location by GPS. It has no Blue
 
 ## Dashboard
 
-This is a [pnpm](https://pnpm.io/installation) monorepo. `apps/dashboard`, `docs` and `hardware` are its packages, and the dashboard reads the design straight from the other two. To open it:
+The dashboard is live at [gps-watch.vercel.app](https://gps-watch.vercel.app), without prices. Every push to `main` updates it.
+
+This is a [pnpm](https://pnpm.io/installation) monorepo. `apps/dashboard`, `docs` and `hardware` are its packages, and the dashboard reads the design straight from the other two. To run it yourself:
 
 ```sh
 pnpm install
