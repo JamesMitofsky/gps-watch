@@ -67,7 +67,7 @@ The full list with positions is in the board’s [parts list](../hardware/board/
 | Supply | One 3.1 V supply, always on (allowed range 3.0–3.3 V) |
 | GPS receiver between checks | Software standby, about [46 µA](https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_DataSheet_UBX-22015849.pdf). The controller wakes it through EXTINT, and can reset it through RESET_N |
 | Antenna | Phosphor bronze strip, 0.13 × 1.5 mm, about 47 mm long, cut long and trimmed on the wrist at 1,575 MHz |
-| Service pads, inside | SWDIO, SWDCLK, reset, 3.1 V, ground |
+| Service pads, inside | One row of six for a 2.54 mm probe clip, TP1 to TP6: SWDIO, SWDCLK, reset, 3.1 V, ground, debug output (UART TX, PB6). Debug input (UART RX, PB7) is the small pad TP7 |
 
 ### Screen connections
 
