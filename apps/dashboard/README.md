@@ -38,4 +38,6 @@ The file is read each time the page opens and never during a build, so prices ca
 
 [Vercel](https://vercel.com/docs/git) builds this page from GitHub, and every push to `main` replaces the live version. Its project uses `apps/dashboard` as the root directory.
 
-**Anyone who can open the live page can see whatever it shows, so never set `PRICE_SHEET` or upload prices there** unless the page is behind a login first.
+Every pull request gets a preview too, and each push to it builds a new one. Vercel comments on the pull request with the link, and nobody needs a Vercel account to get one or open it. Pull requests from forks wait for the owner's approval. If a branch is older than the dashboard, press **Update branch** on its pull request first.
+
+**Anyone can open the live page and the previews, so never set `PRICE_SHEET` or upload prices there** unless they are behind a login first.
