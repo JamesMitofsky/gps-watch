@@ -2,7 +2,7 @@
 # Vercel builds only main and preview-pr-* branches (see apps/dashboard/vercel.json), so this
 # makes a short-lived branch for it to build. No pull request code runs here.
 name: Preview
-run-name: Comment on #${{ github.event.issue.number }}
+run-name: 'Comment on #${{ github.event.issue.number }}'
 
 on:
   issue_comment:
