@@ -5,7 +5,7 @@
 
 	interface Props {
 		title: string;
-		updated: string | null;
+		updated?: string | null;
 		chips?: Snippet;
 		figures?: Snippet;
 	}
@@ -13,6 +13,9 @@
 
 	const PAGES = [
 		{ name: 'Overview', path: '/' },
+		{ name: 'Watch model', path: '/watch' },
+		{ name: 'Build guide', path: '/build' },
+		{ name: 'Gallery', path: '/gallery' },
 		{ name: 'Open items', path: '/open-items' },
 		{ name: 'Costs', path: '/costs' }
 	] as const;
@@ -30,10 +33,12 @@
 		{/each}
 	</nav>
 	<h1>{title}</h1>
-	<ul>
-		{#if updated}<li>Last updated: <b>{date.format(new Date(updated))}</b></li>{/if}
-		{@render chips?.()}
-	</ul>
+	{#if updated || chips}
+		<ul>
+			{#if updated}<li>Last updated: <b>{date.format(new Date(updated))}</b></li>{/if}
+			{@render chips?.()}
+		</ul>
+	{/if}
 	{#if figures}<div class="figures">{@render figures()}</div>{/if}
 </header>
 
@@ -48,7 +53,8 @@
 	}
 	nav {
 		display: flex;
-		gap: 22px;
+		flex-wrap: wrap;
+		gap: 8px 22px;
 		margin-bottom: 20px;
 	}
 	nav a {

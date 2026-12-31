@@ -1,6 +1,6 @@
 # Dashboard
 
-A small site with the current watch and board models, the open items and the costs. It's a [SvelteKit](https://svelte.dev/docs/kit) app that reads the design from the rest of this repo, so a commit to `hardware/` or `docs/` is all it takes to update it.
+A small site with the watch and board models, a build guide, a gallery, the open items and the costs. It's a [SvelteKit](https://svelte.dev/docs/kit) app that reads the design from the rest of this repo, so a commit to `hardware/` or `docs/` is all it takes to update it.
 
 | On the page | Read from |
 | --- | --- |
@@ -8,10 +8,12 @@ A small site with the current watch and board models, the open items and the cos
 | Case size | `docs/spec.md` |
 | Board model, board size and watch revision | `hardware/board/kicad/watch_gps.kicad_pcb` |
 | Part names | `hardware/board/docs/parts-list.csv` |
-| Watch case | `hardware/case/watch-gps-case.stl` |
+| Watch model and strap tests | `hardware/models/web`, plus the board file |
+| Build guide | `docs/build-guide.md`, the board file and `hardware/models/web` |
+| Gallery | `hardware/studio` |
 | Costs | `docs/costs.md` |
 
-The screen, battery, magnets, antenna and cover strip have no files here, so they are plain blocks placed by hand in `src/lib/models/assembly.ts`. Part heights aren't in the board file either, so they are listed in `src/lib/server/kicad.ts`.
+Part heights aren't in the board file, so they are listed in `src/lib/server/kicad.ts`.
 
 ## Run it
 
@@ -22,7 +24,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm test` also checks that the spec, the parts list, the board file and the drawn parts agree with each other. If the price sheet's totals don't add up, the build stops, so the live site keeps its last good version.
+`pnpm test` also checks that the spec, the parts list, the board file, the build guide and the 3D models agree with each other. If the price sheet's totals don't add up, the build stops, so the live site keeps its last good version.
 
 ## Hosting
 

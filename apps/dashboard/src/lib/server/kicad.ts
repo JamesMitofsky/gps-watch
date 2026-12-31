@@ -215,6 +215,7 @@ function readPart(footprint: Expr, listed: ListedPart, toBoard: Transform): Boar
 		ref: referenceOf(footprint),
 		name: listed.name,
 		value: listed.value,
+		partNumber: listed.partNumber,
 		at: toBoard(place([(left + right) / 2, (top + bottom) / 2])),
 		angle,
 		size: [round(right - left), round(bottom - top)],
@@ -226,6 +227,7 @@ function readPart(footprint: Expr, listed: ListedPart, toBoard: Transform): Boar
 interface ListedPart {
 	name: string;
 	value: string;
+	partNumber: string;
 }
 
 /** The parts list, by reference. Leaves out spots that stay empty at first. */
@@ -235,7 +237,10 @@ export function readPartsList(csv: string): Map<string, ListedPart> {
 		rows
 			.filter((row) => Number(row['Needed per board']) > 0)
 			.flatMap((row) =>
-				row['Parts'].split(/\s+/).map((ref) => [ref, { name: row['What'], value: row['Value'] }])
+				row['Parts'].split(/\s+/).map((ref) => [
+					ref,
+					{ name: row['What'], value: row['Value'], partNumber: row['Part number'] }
+				])
 			)
 	);
 }
@@ -275,6 +280,16 @@ export function readBoard(pcb: string, partsList: string): Board {
 		parts: footprints.flatMap((footprint) => {
 			const part = listed.get(referenceOf(footprint));
 			return (part && readPart(footprint, part, toBoard)) ?? [];
+		}),
+		spots: footprints.map((footprint) => {
+			const place = placeAt(point(footprint, 'at'), number(footprint, 'at', 3));
+			return {
+				ref: referenceOf(footprint),
+				pads: all(footprint, 'pad')
+					.filter((pad) => pad[1] && layersOf(pad).some((layer) => /^[FB*]\.Cu$/.test(String(layer))))
+					.toSorted((a, b) => Number(b[1] === '1') - Number(a[1] === '1'))
+					.map((pad) => readPad(pad, (local) => toBoard(place(local))))
+			};
 		})
 	};
 }

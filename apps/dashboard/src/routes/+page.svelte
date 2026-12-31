@@ -1,22 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { fetchBoard } from '#lib/board.ts';
 	import BoardModel from '#lib/components/BoardModel.svelte';
-	import OutsideLink from '#lib/components/OutsideLink.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import WatchModel from '#lib/components/WatchModel.svelte';
-	import { LINKS } from '#lib/links.ts';
-	import type { Board } from '#lib/types.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-
-	// Both models show the board, so fetch it once.
-	let request: Promise<Board> | undefined;
-	const board = () =>
-		(request ??= fetch(resolve('/board.json')).then((response) => {
-			if (!response.ok) throw new Error(`board.json: ${response.status}`);
-			return response.json();
-		}));
 </script>
 
 <PageHeader title="GPS Watch" updated={data.updated}>
@@ -50,16 +40,16 @@
 		<section>
 			<div>
 				<h2>Watch model</h2>
-				<OutsideLink href={LINKS.watchModel}>Full 3D model</OutsideLink>
+				<a href={resolve('/watch')}>Strap tests</a>
 			</div>
-			<WatchModel {board} />
+			<WatchModel board={fetchBoard} />
 		</section>
 		<section>
 			<div>
 				<h2>Board model</h2>
-				<OutsideLink href={LINKS.solderingGuide}>Soldering guide</OutsideLink>
+				<a href={resolve('/build')}>Build guide</a>
 			</div>
-			<BoardModel {board} />
+			<BoardModel board={fetchBoard} />
 		</section>
 	</div>
 </main>

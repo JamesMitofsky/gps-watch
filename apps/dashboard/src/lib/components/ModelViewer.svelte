@@ -61,7 +61,7 @@
 <style>
 	.stage {
 		position: relative;
-		height: 520px;
+		height: var(--stage-height, 520px);
 		background: var(--stage);
 		overflow: clip;
 		cursor: grab;
@@ -101,7 +101,7 @@
 	}
 	@media (max-width: 640px) {
 		.stage {
-			height: 400px;
+			height: min(var(--stage-height, 400px), 400px);
 		}
 	}
 </style>

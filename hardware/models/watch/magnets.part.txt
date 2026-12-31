@@ -1,0 +1,11 @@
+partdown 3
+part "Magnets" {
+  material "Neodymium" (density: 7500 kg/m3)
+  color "#aeb6c6"
+  bought
+  designation "Disc magnet 3 mm x 2 mm, N52"
+  // Glued to the inside of the back. why: one has its north pole out and the other its south, so the cable pulls in the right way round and pushes away the wrong way.
+  sketch plan on xz(-3.25 mm) { discs = repeat(circle(d: 3 mm), at: [[-12.8 mm, 11.4 mm], [-12.8 mm, 4.0 mm]]) }
+  discs = extrude(plan, 2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

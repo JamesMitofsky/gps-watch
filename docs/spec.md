@@ -4,7 +4,7 @@ Watch has a square 1.54″ screen, a 32.4 × 35.15 × 3.7 mm printed plastic cas
 
 This is the master copy. It describes rev C of the watch and its board, which has not been built. Reasons are in [decisions.md](decisions.md), and problems and open items are in [status.md](status.md).
 
-> **Outside resource:** a [3D model](https://claude.ai/artifact/DpW8avU4WHghQcAPr8cBSW) of the case, board and cable, and a [draft board design in KiCad](../hardware/board).
+> **See also:** a [3D model](https://gps-watch.vercel.app/watch) of the case, board and cable, and a [draft board design in KiCad](../hardware/board).
 
 > **TODO:** magnetic cable; only a design right now and has no firmware.
 
@@ -100,7 +100,7 @@ Rev C, not built or reviewed. The board is also the back of the watch.
 | Skin face | Flat, with only the 4 gold contacts |
 | Layout check | 0 errors, 0 missing connections, 14 minor warnings |
 | GPS receiver pads | All 53 match KiCad’s official footprint, which cites u-blox’s manual |
-| Soldering | Solder paste, 0.08 mm steel stencil, hot plate or hot air ([12-step guide](https://claude.ai/artifact/3dsutbDYi6neSD8p5vm6CE), [stencil holder](https://claude.ai/artifact/7v3nECcvkz7xQ1E1Av2i9w)) |
+| Soldering | Solder paste, 0.08 mm steel stencil, hot plate or hot air ([build guide](build-guide.md), [stencil holder](../hardware/stencil)) |
 | GPS receiver handling | Moisture level 3: keep it sealed until the day it is soldered |
 
 ## Magnetic cable

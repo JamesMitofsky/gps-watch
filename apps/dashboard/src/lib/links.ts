@@ -1,9 +1,2 @@
-const REPO = 'https://github.com/JamesMitofsky/gps-watch';
-
-/** Links in the docs can be relative to the docs folder. */
-export const DOCS = `${REPO}/blob/main/docs/`;
-
-export const LINKS = {
-	watchModel: 'https://claude.ai/artifact/DpW8avU4WHghQcAPr8cBSW',
-	solderingGuide: 'https://claude.ai/artifact/3dsutbDYi6neSD8p5vm6CE'
-};
+/** Links in the docs are relative to where the docs are on GitHub. */
+export const DOCS = 'https://github.com/JamesMitofsky/gps-watch/blob/main/docs/';

@@ -1,0 +1,22 @@
+partdown 3
+part "Quick-release spring bar" {
+  material "304 stainless"
+  color "#bcc1ca"
+  bought
+  designation "Quick-release spring bar 22 mm x 1.5 mm, 0.8 mm tips"
+
+  // why: the user wants a band that comes off without tools. Many 22 mm quick-release bands already hold bars like this.
+  param body_len = 21.6 mm in 17.6..23.6 mm "Body length"
+  sketch body_plan on xy { outline = circle(d: 1.5 mm) }
+  body = extrude(body_plan, body_len, both: true)
+  // Sprung tips.
+  sketch tip_plan on xy { outline = circle(d: 0.8 mm) }
+  tips = extrude(tip_plan, body_len + 2.6 mm, both: true)
+
+  // Small lever on the wrist side. Sliding it pulls one tip in.
+  // rough: its place and size differ between makers.
+  sketch lever_plan on xz { knob = circle(d: 1.2 mm, center: [0, 7 mm]) }
+  lever = extrude(lever_plan, 1.6 mm)
+
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

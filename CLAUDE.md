@@ -14,9 +14,9 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 
 ## Dashboard
 
-`apps/dashboard` draws its models and figures from `docs/` and `hardware/`. After changing the spec, the status page, the costs, the parts list, the board or the case, run `pnpm test` at the top of the repo. It fails if they stop agreeing, or if the dashboard can no longer read them.
+`apps/dashboard` draws its models and figures from `docs/` and `hardware/`. After changing the spec, the status page, the build guide, the costs, the parts list, the board, the case or the 3D models, run `pnpm test` at the top of the repo. It fails if they stop agreeing, or if the dashboard can no longer read them.
 
-Its Costs page comes from `docs/costs.md`, and its Open items page from `docs/status.md`. The build fails if the price sheet's totals don't add up. Every push to `main` puts the site live on Vercel.
+Its Costs page comes from `docs/costs.md`, its Open items page from `docs/status.md`, and its Build guide from `docs/build-guide.md`. The guide's steps are matched by position to the scenes in `src/lib/models/guide`, so add, remove or move both together. The build fails if the price sheet's totals don't add up. Every push to `main` puts the site live on Vercel.
 
 Keep the site's own copy to labels and data, with no intro or explanatory text. Links that leave the site go through `OutsideLink.svelte`, so they open in a new tab. Its menu is the `PAGES` list in `PageHeader.svelte`.
 
@@ -35,4 +35,5 @@ If this repo was opened through Egregore, put handoffs, questions and work in pr
 - The watch and its board share one revision, so never give one a new revision without the other. The board, schematic, `hardware/case/PRINT-SETTINGS.txt` and spec all state it, and `pnpm test` fails if they differ.
 - The board outline is 32 x 34.65 mm and is also the back of the case, so a change affects `hardware/case`.
 - Pad positions drive the stencil openings, and the stencil's two 4 mm holes match the posts on its holder.
+- The CAD models in `hardware/models` hold the case, the holder and simplified copies of the bought parts. After changing one, follow its README to remake the STEP file, the web copies and the printable files.
 - After editing the KiCad files, run its design rule check, then regenerate the factory files and the PDFs in `hardware/board/docs`.

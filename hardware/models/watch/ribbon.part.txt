@@ -1,0 +1,17 @@
+partdown 3
+part "Screen ribbon" {
+  material "Polyimide" (density: 1420 kg/m3)
+  color "#d08a3c"
+  bought
+  designation ""
+
+  // Comes bonded to the screen: 24 contacts, 0.5 mm apart. rough: the width is worked out from those, so measure a real one.
+  param wide = 12.5 mm in 12..13 mm "Ribbon width"
+  // Round the glass, over the small parts on the board, and into the connector.
+  sketch side_view on yz {
+    strip = stroke([0.34 mm, 5.3 mm], line([0.34 mm, 3.3 mm]), arc([1.84 mm, 3.3 mm], center: [1.09 mm, 3.3 mm], way: ccw), line([2.3 mm, 5.2 mm]), line([2.3 mm, 9 mm]), line([2.8 mm, 10.28 mm]), width: 0.12 mm)
+  }
+  ribbon = extrude(side_view, wide, both: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

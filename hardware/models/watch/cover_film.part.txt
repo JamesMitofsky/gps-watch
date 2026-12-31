@@ -1,0 +1,17 @@
+partdown 3
+part "Cover strip" {
+  material "PVC electrical tape" (density: 1350 kg/m3)
+  color "#26282c"
+  made by cut
+  or made by cut, material "Black polyester film" (density: 1390 kg/m3)
+
+  // Hides the ribbon and the bare glass shelf below the picture. One piece of black tape, stuck to the frame's step and the shelf.
+  sketch plan on xz(-0.2 mm) {
+    main_area = rect(29.6 mm, 3 mm, center: [0, 4 mm], corner: 0.3 mm)
+    lower_tab = rect(26.8 mm, 1 mm, center: [0, 2.55 mm])
+    outline = main_area + lower_tab
+  }
+  film = extrude(plan, 0.18 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

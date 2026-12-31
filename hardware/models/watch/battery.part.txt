@@ -1,0 +1,33 @@
+partdown 3
+part "Battery" {
+  mass 2 g
+  color "#d9dde4"
+  bought
+  designation "LP222025 lithium polymer cell, 3.7 V, 70 mAh, with its own protection board on short leads"
+
+  param cell_w = 25 mm "Battery width"
+  param cell_h = 20 mm "Battery height"
+  param cell_t = 2.2 mm "Battery thickness"
+
+  let low = 14.25 mm
+  let front = 0.85 mm
+
+  // Soft pouch. About 0.25 behind it stays free, because these cells swell a little with age.
+  sketch pouch_plan on xz(-front - cell_t) { pouch = rect(cell_w, cell_h - 1.8 mm, center: [0, low + 1.8 mm + (cell_h - 1.8 mm) / 2], corner: 0.8 mm) }
+  pouch = extrude(pouch_plan, cell_t)
+  soft_edges = fillet(edges(pouch.start + pouch.end, pouch.sides), 0.4 mm)
+
+  // rough: folded end where the two tabs come out. The seller has to confirm that it isn't thicker than the cell.
+  sketch end_plan on xz(-front - cell_t + 0.2 mm) { tape = rect(cell_w - 1 mm, 2.6 mm, center: [0, low + 1.3 mm]) }
+  taped_end = extrude(end_plan, cell_t - 0.4 mm)
+
+  color taped_end "#e8b23a"
+
+  // The battery's own protection board. why: the watch's board has none, so a battery without this must never be fitted.
+  // rough: its size is a guess, and so is the side its leads come from. There's no room for it beside the cell, so it lies in front of the ribbon.
+  sketch guard_plan on xz(-2 mm) { guard = rect(14 mm, 3.6 mm, center: [0, 11.6 mm]) }
+  guard = extrude(guard_plan, 1 mm)
+  color guard "#2f7d4f"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

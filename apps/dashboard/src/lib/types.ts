@@ -45,6 +45,14 @@ export interface BoardPart {
 	size: [width: number, height: number];
 	tall: number;
 	side: 'front' | 'back';
+	partNumber: string;
+}
+
+/** Where a part is soldered. Unlike the parts, this includes test pads, wires and empty spots. */
+export interface Spot {
+	ref: string;
+	/** Pin 1 comes first. */
+	pads: Pad[];
 }
 
 /**
@@ -61,12 +69,29 @@ export interface Board {
 	back: BoardFace;
 	vias: { at: Point; diameter: number }[];
 	parts: BoardPart[];
+	spots: Spot[];
 }
 
 export interface Status {
 	updated: string | null;
 	items: { name: Span[]; settle: Span[] }[];
 	questions: Span[][];
+}
+
+export type GuideBlock =
+	| { kind: 'text' | 'warning'; spans: Span[] }
+	| { kind: 'steps' | 'list'; items: Span[][] };
+
+export interface GuideStep {
+	title: string;
+	blocks: GuideBlock[];
+}
+
+export interface BuildGuide {
+	updated: string | null;
+	prepare: GuideStep[];
+	solder: GuideStep[];
+	assemble: GuideStep[];
 }
 
 export interface PriceItem {

@@ -1,0 +1,14 @@
+partdown 3
+assembly "Watch GPS stencil holder" {
+  use holder = part("holder.part")
+  use board = part("board.part")
+  use stencil = part("stencil.part")
+
+  joint drop_in = fixed(holder.seat, board.seat)
+  // The tape along the back edge works as a hinge
+  joint lift = revolute(holder.hinge, stencil.hinge, same_way: true, limit: 0..110 deg, at: 55 deg)
+  pose pasting = [lift: 0 deg]
+
+  // why: the springs are drawn as printed, so they overlap the board by the distance that they bend
+  fit gripped = pinched(board, holder, by: 0.5 mm)
+}

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import caseUrl from '@gps-watch/hardware/case/watch-gps-case.stl?url';
 	import type { WatchModel } from '../models/watch.ts';
 	import type { Viewer } from '../models/viewer.ts';
 	import type { Board } from '../types.ts';
@@ -12,13 +11,12 @@
 	let apart = $state(0);
 
 	async function load() {
-		const [{ watchModel }, { STLLoader }, boardData] = await Promise.all([
+		const [{ watchModel }, boardData] = await Promise.all([
 			import('../models/watch.ts'),
-			import('three/addons/loaders/STLLoader.js'),
 			board(),
-			document.fonts.load('700 16px Poppins')
+			document.fonts.load('600 16px Figtree')
 		]);
-		model = watchModel(boardData, await new STLLoader().loadAsync(caseUrl));
+		model = await watchModel(boardData);
 		return model.object;
 	}
 

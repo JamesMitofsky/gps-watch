@@ -1,0 +1,42 @@
+partdown 3
+assembly "Watch GPS" {
+  // Front is toward -Y, and the wrist toward +Y.
+  use case = part("frame.part")
+  use screen = part("screen.part")
+  use cover_film = part("cover_film.part")
+  use ribbon = part("ribbon.part")
+  use battery = part("battery.part")
+  use board = part("board.part")
+  use receiver = part("receiver.part")
+  use controller = part("controller.part")
+  use antenna = part("antenna_strip.part")
+  use magnets = part("magnets.part")
+  use cable_plug = part("cable_plug.part")
+  use connector = part("connector.part")
+  use bar_upper = part("spring_bar.part")
+  use bar_lower = part("spring_bar.part")
+
+  joint screen_seat = fixed(case.home, screen.home, same_way: true)
+  joint cover_film_seat = fixed(case.home, cover_film.home, same_way: true)
+  joint ribbon_seat = fixed(case.home, ribbon.home, same_way: true)
+  joint battery_seat = fixed(case.home, battery.home, same_way: true)
+  joint board_seat = fixed(case.home, board.home, same_way: true)
+  joint receiver_seat = fixed(case.home, receiver.home, same_way: true)
+  joint controller_seat = fixed(case.home, controller.home, same_way: true)
+  joint antenna_seat = fixed(case.home, antenna.home, same_way: true)
+  joint magnets_seat = fixed(case.home, magnets.home, same_way: true)
+  joint cable_plug_seat = fixed(case.home, cable_plug.home, same_way: true)
+  joint connector_seat = fixed(case.home, connector.home, same_way: true)
+  joint bar_upper_seat = fixed(case.bar_top, bar_upper.middle, same_way: true)
+  joint bar_lower_seat = fixed(case.bar_low, bar_lower.middle, same_way: true)
+
+  check no_collisions()
+  check clearance(controller, case) >= 0.15 mm
+  check clearance(battery, board) >= 0.24 mm
+  check clearance(ribbon, battery) >= 0.05 mm
+  check clearance(antenna, case) >= 0.02 mm
+  check clearance(screen, case) >= 0.1 mm
+  check clearance(ribbon, board) >= 0.08 mm
+  check clearance(ribbon, screen) >= 0 mm
+  check mass < 40 g
+}

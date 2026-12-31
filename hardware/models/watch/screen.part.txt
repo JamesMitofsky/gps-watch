@@ -1,0 +1,49 @@
+partdown 3
+part "Screen" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#c6cac2"
+  bought
+  designation "Midas MDTR0154A-SPI 1.54 inch reflective LCD"
+
+  param glass_w = 29.46 mm "Glass width"
+  param glass_h = 31.71 mm "Glass height"
+  param glass_t = 0.8 mm "Glass thickness"
+  param picture = 27.66 mm "Picture width and height"
+
+  let low = 3.15 mm
+  let top = low + glass_h
+  let pic_top = top - 0.9 mm
+  let mid_z = pic_top - 0.47 * picture
+  let r = 0.372 * picture
+  let at_ring = formula(a, is: [r * cos(a), mid_z + r * sin(a)])
+
+  // Two bonded sheets of glass.
+  sketch glass_plan on xz(-glass_t) { outline = rect(glass_w, glass_h, center: [0, low + glass_h / 2]) }
+  glass = extrude(glass_plan, glass_t)
+
+  // rough: the lower sheet sticks out below the upper one, and the ribbon is bonded there. Its height is a guess.
+  sketch shelf_plan on xz { shelf = rect(40 mm, 4 mm, center: [0, low + 0.4 mm]) }
+  shelf = cut(shelf_plan, depth: glass_t / 2)
+
+  // Picture area, sunk by a hair only to give it its own color.
+  sketch picture_plan on xz { area = rect(picture, picture, center: [0, pic_top - picture / 2]) }
+  picture_area = cut(picture_plan, depth: 0.01 mm)
+
+  // why: the user's own watch face.
+  sketch ink_plan on xz {
+    ring_a = stroke(at_ring(117 deg), arc(at_ring(21 deg), center: [0, mid_z], way: cw), width: 0.0085 * picture)
+    ring_b = stroke(at_ring(16 deg), arc(at_ring(164 deg), center: [0, mid_z], way: cw), width: 0.0085 * picture)
+    ring_c = stroke(at_ring(161 deg), arc(at_ring(118 deg), center: [0, mid_z], way: cw), width: 0.026 * picture)
+    dot = circle(d: 0.054 * picture, center: [0.82 * r * cos(117 deg), mid_z + 0.82 * r * sin(117 deg)])
+    clock = text("2:55", height: 0.133 * picture, font: bold, at: [0, mid_z - 0.03 * picture], align: center)
+    half = text("PR", height: 0.08 * picture, font: bold, at: [0, mid_z - 0.15 * picture], align: center)
+    date = text("DEC 28", height: 0.058 * picture, font: bold, at: [-0.43 * picture, pic_top - 0.95 * picture], align: left)
+    second = text("10:20", height: 0.058 * picture, font: bold, at: [0.43 * picture, pic_top - 0.95 * picture], align: right)
+  }
+  ink = cut(ink_plan, depth: 0.02 mm)
+
+  color picture_area.floor "#e2e5de"
+  color ink.floor "#1a1430"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

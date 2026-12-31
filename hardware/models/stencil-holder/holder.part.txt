@@ -1,0 +1,88 @@
+partdown 3
+part "Holder" {
+  use board = part("board.part")
+  use stencil = part("stencil.part")
+  material "PLA"
+  color "#e8894a"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+
+  param width = 125 mm in 115..180 mm "Width and depth"
+  param floor_t = 4.6 mm in 3..8 mm "Floor under the board"
+  // why: the board must sit level with the top, so the steel sheet lies flat on both
+  param pocket_depth = 0.4 mm in 0.2..1 mm "Pocket depth"
+  param gap = 0.4 mm in 0.3..0.8 mm "Gap around the board"
+  // why: enough to still press on a board that is 0.2 mm small, without straining on a large one
+  param press = 0.5 mm in 0.3..0.8 mm "How far each spring presses"
+  param spring_t = 2.2 mm in 1.6..3 mm "Spring thickness"
+  param post_d = 3 mm in 2.4..3.4 mm "Locating posts"
+  param post_h = 1 mm in 0.6..1.6 mm "Post height"
+  let top_z = floor_t + pocket_depth
+  let cy = stencil.board_y
+  let right = board.width / 2
+  let front = cy - board.height / 2
+  let back = cy + board.height / 2
+  let slot_w = 1 mm
+  let travel = 2 mm
+  let press_y = 5 mm
+
+  let side_tip = [[right - press, press_y - 0.9 mm], [right - press, press_y + 0.9 mm], [right + gap + slot_w + 0.2 mm, press_y + 1.9 mm], [right + gap + slot_w + 0.2 mm, press_y - 1.9 mm]]
+  let back_tip = [[-0.9 mm, back - press], [0.9 mm, back - press], [1.9 mm, back + gap + slot_w + 0.2 mm], [-1.9 mm, back + gap + slot_w + 0.2 mm]]
+
+  sketch plate_plan on xy { outline = rect(width, width, corner: 8 mm) }
+  plate = extrude(plate_plan, top_z)  // The flat plate that carries the whole sheet
+
+  // The three small bumps are what the board is pressed against
+  // why: the blade pulls the board toward the two front bumps, so it can't creep while pasting
+  sketch pocket_plan on plate.top {
+    room = rect(board.width + 2 * gap, board.height + 2 * gap, center: [0, cy], corner: 2 mm)
+    front_bumps = repeat(rect(3 mm, 2 * gap, center: [0, front - gap]), at: [[-10 mm, 0], [10 mm, 0]])
+    left_bump = rect(2 * gap, 3 mm, center: [-right - gap, press_y])
+    tips = polygon(side_tip) + polygon(back_tip)
+    outline = room - front_bumps - left_bump - tips
+  }
+  pocket = cut(pocket_plan, depth: pocket_depth)  // The board drops in here, parts side up
+
+  // why: a long thin strip bends easily, so it presses gently whatever size the board comes out
+  sketch springs_plan on plate.top {
+    side_room = rect(slot_w + spring_t + travel, 31 mm, center: [right + gap + (slot_w + spring_t + travel) / 2, press_y + 1.5 mm], corner: 0.5 mm)
+    side_strip = rect(spring_t, 29 mm, center: [right + gap + slot_w + spring_t / 2, press_y + 2.5 mm])
+    side_window = rect(3 mm, 5 mm, center: [right + gap - 0.5 mm, press_y])
+    side_nose = polygon(side_tip)
+    back_room = rect(31 mm, slot_w + spring_t + travel, center: [-1.5 mm, back + gap + (slot_w + spring_t + travel) / 2], corner: 0.5 mm)
+    back_strip = rect(29 mm, spring_t, center: [-2.5 mm, back + gap + slot_w + spring_t / 2])
+    back_window = rect(5 mm, 3 mm, center: [0, back + gap - 0.5 mm])
+    back_nose = polygon(back_tip)
+    outline = (side_room + side_window - side_strip - side_nose) + (back_room + back_window - back_strip - back_nose)
+  }
+  springs = cut(springs_plan)  // Two printed springs push the board against the bumps
+
+  // why: under the blank half of the board, so nothing gives way where the paste goes on
+  param push_d = 12 mm in 8..14 mm "Push-out hole"
+  push_hole = hole(plate.bottom, at: [0, -(cy + 7 mm)], d: push_d, countersink_d: push_d + 4 mm)  // Push the board out from below
+
+  sketch tweezer_plan on plate.top { outline = rect(6 mm, 9 mm, center: [-right - 1 mm, cy + 9 mm], corner: 1.5 mm) }
+  tweezer_notch = cut(tweezer_plan, depth: 2 mm)  // Room for tweezers under the board's edge
+
+  // why: kept short so the sheet stays supported for the whole wipe
+  sketch scoop_plan on xy { outline = slot(from: [0, -width / 2 - 20 mm], to: [0, -stencil.side / 2 + 2 mm], width: 24 mm) }
+  scoop = cut(scoop_plan)  // Room for a fingertip to lift the sheet's front edge
+
+  // why: 1 mm smaller than the sheet's holes, which leaves room to line up by eye
+  sketch posts_plan on plate.top { outline = repeat(circle(d: post_d), at: stencil.posts) }
+  posts = extrude(posts_plan, post_h)  // The steel sheet drops over these
+
+  sketch words_plan on plate.top {
+    tape_word = text("TAPE THIS EDGE", height: 5 mm, font: bold, at: [0, width / 2 - 8.8 mm], align: center)
+    pull_word = text("PULL", height: 5 mm, font: bold, at: [-31 mm, -width / 2 + 3.8 mm], align: center)
+    paste_word = text("PASTE", height: 5 mm, font: bold, at: [31 mm, -width / 2 + 3.8 mm], align: center)
+  }
+  words = cut(words_plan, depth: 0.4 mm)  // Which edge to tape
+
+  foot_edge = chamfer(edges(plate.bottom, plate.sides), 0.5 mm)  // Keeps the first layer from bulging
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame seat = place(origin: [0, cy, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, stencil.side / 2, top_z], z: [-1, 0, 0], x: [0, 1, 0])
+}

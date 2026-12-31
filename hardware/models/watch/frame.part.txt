@@ -1,0 +1,120 @@
+partdown 3
+part "Frame" {
+  // why: the user wants a printed plastic case for this first version. Nylon lets the GPS signal through, and bends before it cracks.
+  material "PA12"
+  color "#2f3236"
+  made by print(process: "MJF")
+  or made by print(process: "SLS")
+  or made by machine, material "FR4" (density: 1850 kg/m3, modulus: 18 GPa, yield: 240 MPa)
+
+  param case_w = 32.4 mm in 32..40 mm "Case width"
+  param case_h = 36.5 mm in 36..44 mm "Case height"
+  param depth = 3.3 mm in 3.2..6 mm "Frame depth, without the back"
+  // why: the print service asks for at least 1 mm, and prints can come out 0.3 mm off.
+  param wall = 1.2 mm in 1..2 mm "Wall thickness"
+  param corner = 2 mm in 0.5..2.2 mm "Corner radius"
+  // why: the user has a 22 mm strap.
+  param strap = 22 mm in 18..24 mm "Strap width"
+  param lug_len = 4.3 mm in 4..7 mm "Lug length"
+  // why: at full width the lower lugs lead a strap pull straight into the long sides, now that the board leaves no room for a ledge there.
+  param lug_w = 5.1 mm in 3.5..5.5 mm "Lug thickness"
+  // Close to the bars' 0.8 mm tips, so they bear along the whole hole.
+  param pin_d = 0.9 mm in 0.9..1.5 mm "Spring bar holes"
+
+  // why: the band below the picture is kept as short as the ribbon's fold allows.
+  let low = 1.35 mm
+  // The bottom wall is 1 mm, to leave the ribbon its room.
+  let low_wall = 1 mm
+  let lug_x = strap / 2 + 0.1 mm
+  // why: 0.2 mm behind the glass is for glue, and takes up a print that comes out thick.
+  let ledge_front = 1.0 mm
+  // Close to the case, so the strap has less leverage on the lugs.
+  let pin_out = 2.4 mm
+  let pin_y = 2.05 mm
+
+  // Outer block. The corners can't be rounder: the glass inside has square corners.
+  sketch case_plan on xz(-depth) { outline = rect(case_w, case_h - low, center: [0, (case_h + low) / 2], corner: corner) }
+  body = extrude(case_plan, depth)
+
+  // Soft front rim.
+  front_rim = fillet(edges(body.end, body.sides), 0.4 mm)
+
+  // Four lugs, two on each side, flush with the long sides. They reach past the frame to the back's level, so there's more material behind the holes.
+  let lug_back = depth + 0.4 mm
+  sketch lug_plan on yz(lug_x) {
+    upper = polygon([[0.5 mm, case_h - 0.7 mm], [0.5 mm, case_h + 1.2 mm], [1.2 mm, case_h + lug_len], [lug_back, case_h + lug_len], [lug_back, case_h + 0.1 mm], [depth, case_h + 0.1 mm], [depth, case_h - 0.7 mm]], corner: [0, 2 mm, 1.3 mm, 0.8 mm, 0, 0, 0])
+    lower = polygon([[0.5 mm, low + 0.7 mm], [0.5 mm, low - 1.2 mm], [1.2 mm, low - lug_len], [lug_back, low - lug_len], [lug_back, low - 0.1 mm], [depth, low - 0.1 mm], [depth, low + 0.7 mm]], corner: [0, 2 mm, 1.3 mm, 0.8 mm, 0, 0, 0])
+  }
+  right_lugs = extrude(lug_plan, lug_w)
+
+  // Round inner corners, where a pull on the strap bends the lugs most.
+  lug_roots = fillet(edges(right_lugs.start, body.sides, concave), 1 mm)
+
+  // Holes for the spring bars' tips.
+  right_pins = hole(right_lugs.start, at: [[lug_x, pin_y, case_h + pin_out], [lug_x, pin_y, low - pin_out]], d: pin_d, depth: 1.8 mm)
+  // why: holes this small print too tight, so they go right through and are opened with a 0.9 mm drill from outside. This wider part guides the drill.
+  right_guides = hole(right_lugs.end, at: [[lug_x + lug_w, pin_y, case_h + pin_out], [lug_x + lug_w, pin_y, low - pin_out]], d: pin_d + 0.1 mm, depth: lug_w - 1.8 mm)
+
+  // The same lugs on the other side.
+  left_lugs = mirror(right_lugs + lug_roots + right_pins + right_guides, across: yz)
+
+  // Opening for the glass and everything behind it.
+  sketch window_plan on xz { window = rect(case_w - 2 * wall, 35.1 mm - low - low_wall, center: [0, (35.1 mm + low + low_wall) / 2], corner: 0.4 mm) }
+  window = cut(window_plan)
+
+  // Ledges that carry the sheet behind the glass, and give the back its glue area. They leave 25.4 mm clear for the battery.
+  let in_x = case_w / 2 - 0.7 * wall
+  let top_z = case_h - 0.7 * wall
+  sketch ledge_plan on xz(-depth) {
+    right_upper = polygon([[in_x, top_z], [12.7 mm, top_z], [12.7 mm, 13.4 mm], [in_x, 13.4 mm]])
+    left_upper = polygon([[-in_x, top_z], [-12.7 mm, top_z], [-12.7 mm, 13.4 mm], [-in_x, 13.4 mm]])
+  }
+  ledges = extrude(ledge_plan, depth - ledge_front)
+
+  // Brace in the upper left corner, behind the lug. It stops just above the battery. The antenna fills this place on the right.
+  sketch brace_plan on xz(-depth) {
+    left = polygon([[-13 mm, 34.4 mm], [-9 mm, 34.4 mm], [-9 mm, top_z], [-13 mm, top_z]])
+  }
+  braces = extrude(brace_plan, depth - ledge_front)
+
+  // Braces in the empty space below the glass, in front of the board. They carry the lower lugs and leave the middle free for the ribbon.
+  sketch low_brace_plan on xz(-1.26 mm) {
+    right = rect(8.6 mm, 0.9 mm, center: [10.9 mm, 2.6 mm])
+    left = rect(8.6 mm, 0.9 mm, center: [-10.9 mm, 2.6 mm])
+  }
+  low_braces = extrude(low_brace_plan, 1.01 mm)
+  // Deeper braces beside the ribbon, clear of the parts on the board. They keep a pull toward the wrist from bending the thin bottom wall.
+  sketch right_deep_plan on xz(-2.1 mm) { deep = rect(7.4 mm, 1.6 mm, center: [11.5 mm, 2.25 mm]) }
+  right_deep_brace = extrude(right_deep_plan, 1.85 mm)
+  sketch left_deep_plan on xz(-2.1 mm) { deep = rect(4.4 mm, 1.6 mm, center: [-8.8 mm, 2.25 mm]) }
+  left_deep_brace = extrude(left_deep_plan, 1.85 mm)
+
+  // why: printed nylon breaks first at sharp inside corners, and these two carry the strap's pull.
+  ledge_corner = fillet(edges(ledges.end, window.walls, concave), 0.4 mm)
+  brace_corner = fillet(edges(low_braces.start, window.walls, concave), 0.4 mm)
+
+  // Room for the lower magnet, which is taller than the gap behind the brace.
+  sketch magnet_room_plan on xz(-0.95 mm) { room = circle(d: 3.6 mm, center: [-12.8 mm, 4.0 mm]) }
+  magnet_room = cut(magnet_room_plan, depth: 0.5 mm)
+
+  // Slot for the antenna strip, open to the back. It runs up the right side and round the top corner.
+  // why: the strip is 0.13 mm thick, but a printed slot must be about 0.5 mm wide or powder stays in it.
+  sketch strip_plan on xz(-1.7 mm) {
+    side = polygon([[14.65 mm, 12.8 mm], [15.15 mm, 12.8 mm], [15.15 mm, 35 mm], [14.65 mm, 35 mm]])
+    top_run = polygon([[8.5 mm, 34.5 mm], [15.15 mm, 34.5 mm], [15.15 mm, 35 mm], [8.5 mm, 35 mm]])
+  }
+  antenna_slot = cut(strip_plan, depth: depth - 1.7 mm)
+
+  // Shallow step that the cover film sits on.
+  sketch film_plan on xz { step = rect(27 mm, 0.65 mm, center: [0, 2.325 mm]) }
+  film_step = cut(film_plan, depth: 0.2 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bar_top = place(origin: [0, pin_y, case_h + pin_out], z: [1, 0, 0], x: [0, 0, 1])
+  frame bar_low = place(origin: [0, pin_y, low - pin_out], z: [1, 0, 0], x: [0, 0, 1])
+
+  // Standing on its long side, so the layers don't run across the lugs.
+  frame print_bed = place(body.right, at: [0, 0])
+
+  check min_wall >= 0.6 mm
+}

@@ -1,0 +1,343 @@
+{
+ "title": "Build it",
+ "about": "How to make the parts and put Watch GPS together",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "Flip-lock ribbon connector",
+   "parts": [
+    "connector.part"
+   ],
+   "note": "24 contacts, 0.5 mm apart. Lift and close its lock bar gently, because it breaks easily.",
+   "count": 1
+  },
+  {
+   "name": "Double-sided tape, about 0.06 mm thick",
+   "note": "3M 467MP or similar. Holds the support sheet and the battery."
+  },
+  {
+   "name": "Clear flexible glue, B-7000 type",
+   "note": "It stays peelable, so the back can come off again for a new battery."
+  },
+  {
+   "name": "Black electrical tape, 0.18 mm thick",
+   "note": "3M Super 33+. It makes the cover strip below the picture."
+  },
+  {
+   "name": "Heat-resistant tape",
+   "note": "Covers the battery's end while you solder."
+  },
+  {
+   "name": "Fine solder and flux"
+  },
+  {
+   "name": "Isopropyl alcohol wipes"
+  },
+  {
+   "name": "Quick-release watch band, 22 mm",
+   "note": "Its bars must be 1.5 mm thick with 0.8 mm tips.\nMany bands come with them fitted, so check before you buy bars.",
+   "count": 1
+  },
+  {
+   "name": "Spring contact pins and N52 magnets",
+   "note": "Four pins and two magnets 3 mm across and 4 mm long, for the cable's plug.\nNobody sells this exact plug, so its shell is printed."
+  },
+  {
+   "name": "USB-C to micro-B cable to cut",
+   "note": "Check that it carries data before you cut it.\nCut off the micro-B end, and solder the wires to the plug's four pins.\nIts USB-C plug holds a resistor that a computer looks for."
+  }
+ ],
+ "tools": [
+  "Multimeter",
+  "Bench power supply with a current limit",
+  "Programming probe for the controller, such as an STLINK-V3MINIE"
+ ],
+ "before": [
+  {
+   "title": "Try the GPS on a bench first",
+   "note": "Put the receiver on a cheap test board, with this strip beside a real screen and battery.\nStrap it to a wrist, outdoors and indoors, and time how long a position takes.\nDon't order a case or board until that works, because the strip sits close to metal."
+  },
+  {
+   "title": "Check the screen's ribbon",
+   "note": "Buy the screen before you order the board.\nCheck its ribbon's length, which side its contacts face, and where contact 1 is.\nThe ribbon here is worked out from the screen's drawing, not measured."
+  },
+  {
+   "title": "Measure the real parts",
+   "note": "Buy the screen and battery first.\nMeasure each one with calipers.\nMatch the model to them before you order the case or board."
+  },
+  {
+   "title": "Order the printed case",
+   "note": "Order the frame in PA12 nylon, printed by MJF, and dyed black.\nOrder one for each watch.\nDon't use metal or carbon-filled plastic. Both would block GPS."
+  },
+  {
+   "title": "Choose and handle the battery",
+   "note": "Buy it only with its own protection board, because this watch has none.\nAsk the seller for that board's size, and for leads long enough to lay it below the cell.\nDon't bend, squeeze, puncture or solder on the cell.\nStop using it if it swells, smells or gets hot.\nCharge it where you can see it, on something that won't burn."
+  },
+  {
+   "title": "Have the board checked",
+   "note": "The circuit and layout are a first draft that nobody has checked or built.\nSomeone qualified should review it before you order, above all the battery and charging parts."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "board.part"
+   ],
+   "inputs": [
+    "method = Circuit board fab"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Order the bare board and a stencil",
+     "note": "Order the board 0.4 mm thick with 2 layers. Order the steel stencil from its own file, 0.08 mm thick.\nAsk for plugged and covered holes, so sweat can't get in.\nMake any corrections from the review before you order.",
+     "do": {
+      "tool": "laptop"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "frame.part"
+   ],
+   "inputs": [
+    "method = MJF print"
+   ],
+   "steps": [
+    {
+     "title": "Clean up the printed case",
+     "note": "Brush and blow the powder out of the antenna slot.\nTurn a 0.9 mm drill by hand through each of the four band holes, from outside.\nTry the screen in it. File the inside a little if it's tight.",
+     "do": {
+      "tool": "drill",
+      "on": "right_guides"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cover_film.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Cut the cover strip",
+     "note": "Lay the tape on its own backing or on baking paper, without stretching it.\nCut round the outline with a new blade.\nRound the corners a little so they don't lift.",
+     "do": {
+      "tool": "knife",
+      "on": "film.sides"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Solder the board",
+   "note": "Spread paste through the stencil and place the 36 parts.\nThe soldering map shows where each one goes and which way round.\nHeat it on a hot plate, then look for bridges with a magnifier.",
+   "moves": [
+    {
+     "add": "receiver",
+     "on": "board",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "controller",
+     "on": "board",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "connector",
+     "on": "board",
+     "from": "-y",
+     "up": "-y"
+    }
+   ],
+   "show": [
+    "board",
+    "receiver",
+    "controller",
+    "connector"
+   ]
+  },
+  {
+   "title": "Test the board without a battery",
+   "note": "Set the supply to 3.7 V with a 50 mA limit.\nTouch it to the two battery pads, plus to plus.\nExpect about 3.1 V on the service pad marked TP4 on the map.\nThen load the first program with the probe, on pads TP1 to TP5.",
+   "do": {
+    "tool": "laptop"
+   }
+  },
+  {
+   "title": "Solder the antenna strip",
+   "note": "Bend the strip to match the slot in the frame.\nStand it on its pad at the board's edge and solder it. Put solder on the two battery pads as well.\nLeave it long. You trim it later, while the receiver reports its signal.",
+   "moves": [
+    {
+     "add": "antenna",
+     "on": "board",
+     "from": "-y",
+     "up": "-y"
+    }
+   ],
+   "show": [
+    "board",
+    "antenna"
+   ]
+  },
+  {
+   "title": "Glue in the magnets",
+   "note": "Hold each one to the cable's plug first to find which side pulls.\nThe two must face opposite ways, or the cable can go on backwards.\nLet the glue set before the battery comes near.",
+   "moves": [
+    {
+     "add": "magnets",
+     "on": "board",
+     "from": "-y",
+     "up": "-y",
+     "glue": true
+    }
+   ],
+   "show": [
+    "board",
+    "antenna",
+    "magnets"
+   ]
+  },
+  {
+   "title": "Set the screen in the frame",
+   "note": "Put a thin line of glue on the ledges inside the frame.\nFeed the ribbon through from the front.\nLower the screen in evenly. Press near the edges, never on one corner.",
+   "moves": [
+    {
+     "add": "ribbon",
+     "on": "screen",
+     "from": "-z"
+    },
+    {
+     "add": "screen",
+     "on": "case",
+     "from": "-y",
+     "up": "-y",
+     "glue": true
+    }
+   ],
+   "show": [
+    "case",
+    "screen",
+    "ribbon"
+   ],
+   "do": {
+    "tool": "timer"
+   }
+  },
+  {
+   "title": "Stick on the cover strip",
+   "note": "Wipe the step below the picture clean.\nLine up the strip's narrow edge with the step.\nPress it down lightly. There is bare glass under it.",
+   "moves": [
+    {
+     "add": "cover_film",
+     "on": "case",
+     "from": "-y",
+     "up": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Get the battery's wires ready",
+   "note": "Use a multimeter to find plus and minus. Don't trust wire colors.\nTrim one wire to about 20 mm, then the other.\nCover each bare end with tape as soon as it's cut.",
+   "show": [
+    "battery"
+   ]
+  },
+  {
+   "title": "Lay the battery in",
+   "note": "Turn the watch face down on a soft cloth.\nStick the battery to the support sheet with thin tape, wires toward the ribbon.\nLay its small protection board flat in front of the ribbon, wrapped in heat-resistant tape.\nPress gently, only on its flat face.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "screen",
+     "from": "+y",
+     "up": "+y",
+     "glue": true
+    }
+   ],
+   "show": [
+    "case",
+    "screen",
+    "battery",
+    "ribbon"
+   ]
+  },
+  {
+   "title": "Solder the two battery wires",
+   "note": "Stand the board beside the case, with heat-resistant tape over the battery.\nMatch plus to plus. Swapping them can damage the board or battery.\nSolder minus first, then plus, one bare end at a time.",
+   "do": {
+    "tool": "soldering_iron",
+    "on": "board.pads",
+    "from": "-y",
+    "up": "-y"
+   }
+  },
+  {
+   "title": "Close the back",
+   "note": "Slide the ribbon fully into its connector and close the lock bar.\nTest it now: the screen, a position outdoors and one full charge.\nThen glue the board down like a lid, with the strip in its slot. Hold it with tape for a day.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "case",
+     "from": "+y",
+     "up": "+y",
+     "glue": true
+    }
+   ],
+   "show": [
+    "case",
+    "screen",
+    "ribbon",
+    "battery",
+    "board"
+   ]
+  },
+  {
+   "title": "Fit the band",
+   "note": "Put the bar's plain tip in its hole.\nSlide the small lever in, line up the other tip, and let go.\nTug each side hard before you wear it.",
+   "moves": [
+    {
+     "add": "bar_upper",
+     "on": "case",
+     "from": "+z",
+     "by": "snap"
+    },
+    {
+     "add": "bar_lower",
+     "on": "case",
+     "from": "-z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Attach the cable",
+   "note": "Bring the plug to the four gold contacts.\nThe magnets should pull it into place, and push it away if it's backwards.\nWipe sweat off the contacts first.",
+   "moves": [
+    {
+     "add": "cable_plug",
+     "on": "board",
+     "from": "+y",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Look after it",
+   "note": "Take the watch off to charge it, because the plug sits on the back.\nKeep it out of water. The case has no tested seal.\nIf the back lifts or bulges, stop using it and don't charge it."
+  }
+ ],
+ "flexible": [
+  "ribbon"
+ ]
+}

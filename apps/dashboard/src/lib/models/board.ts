@@ -2,7 +2,6 @@ import {
 	BoxGeometry,
 	BufferAttribute,
 	CanvasTexture,
-	CylinderGeometry,
 	DoubleSide,
 	ExtrudeGeometry,
 	Group,
@@ -152,30 +151,22 @@ function partMesh(part: BoardPart, thickness: number) {
 	return setLabel(mesh, { title: `${part.name}, ${part.ref}`, detail: part.value });
 }
 
-/** The board lying flat: parts face +Z from z = 0, and the skin side is at -thickness. */
-export function boardModel(board: Board): Group {
+/** The bare board, with its parts side at z = 0 and its skin side at -thickness. */
+export function bareBoard(board: Board): Group {
 	const shape = new Shape(board.outline.map((point) => new Vector2(...point)));
 	const core = new Mesh(
 		new ExtrudeGeometry(shape, { depth: board.thickness, bevelEnabled: false }),
 		new MeshStandardMaterial({ color: '#2b2f2a', roughness: 0.8 })
 	);
 	core.position.z = -board.thickness;
-
-	const group = new Group();
-	group.add(
+	return new Group().add(
 		core,
 		faceMesh(board, board.front, shape, 0.005),
-		faceMesh(board, board.back, shape, -board.thickness - 0.005),
-		...board.parts.map((part) => partMesh(part, board.thickness))
+		faceMesh(board, board.back, shape, -board.thickness - 0.005)
 	);
-	return group;
 }
 
-export function disc(diameter: number, tall: number, color: string) {
-	const mesh = new Mesh(
-		new CylinderGeometry(diameter / 2, diameter / 2, tall, 40),
-		new MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.7 })
-	);
-	mesh.rotation.x = Math.PI / 2;
-	return mesh;
+/** The board lying flat: parts face +Z from z = 0, and the skin side is at -thickness. */
+export function boardModel(board: Board): Group {
+	return bareBoard(board).add(...board.parts.map((part) => partMesh(part, board.thickness)));
 }

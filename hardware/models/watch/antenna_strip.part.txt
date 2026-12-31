@@ -1,0 +1,17 @@
+partdown 3
+part "GPS antenna strip" {
+  material "Phosphor bronze" (density: 8800 kg/m3)
+  color "#c98a4b"
+  made by laser
+  or made by cut
+
+  // Metal strip in the case wall, soldered to the board near its lower end. why: in the wall it takes no space on the front, so there's no chin.
+  // rough: cut long on purpose. It's trimmed on the finished watch, while the receiver reports how strong the signal is.
+  sketch plan on xz(-3.3 mm) {
+    side = polygon([[14.845 mm, 11.6 mm], [14.972 mm, 11.6 mm], [14.972 mm, 34.772 mm], [14.845 mm, 34.772 mm]])
+    top_run = polygon([[-8 mm, 34.645 mm], [14.972 mm, 34.645 mm], [14.972 mm, 34.772 mm], [-8 mm, 34.772 mm]])
+    outline = side + top_run
+  }
+  strip = extrude(plan, 1.5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
