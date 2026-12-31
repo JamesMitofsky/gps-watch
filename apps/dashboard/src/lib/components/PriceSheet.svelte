@@ -26,8 +26,6 @@
 	const columns = $derived([[longest], sheet.shops.filter((shop) => shop !== longest)]);
 </script>
 
-<h2>{sheet.title}</h2>
-
 <ul class="bars">
 	{#each bars as { name, amount }}
 		<li>
@@ -65,17 +63,10 @@
 	{/each}
 </div>
 
-{#if sheet.notes.length}
-	<h2>What could change the total</h2>
-	<ul class="notes">
-		{#each sheet.notes as note}<li><Inline spans={note} /></li>{/each}
-	</ul>
-{/if}
-
 <style>
 	.bars {
 		list-style: none;
-		margin: 14px 0 32px;
+		margin: 0 0 32px;
 		padding: 0;
 	}
 	.bars li {
@@ -137,16 +128,6 @@
 	.shipping td {
 		color: var(--soft);
 	}
-	.notes {
-		columns: 2;
-		column-gap: 44px;
-		padding-left: 18px;
-		font-size: 15px;
-	}
-	.notes li {
-		break-inside: avoid;
-		margin-bottom: 10px;
-	}
 	@media (max-width: 900px) {
 		.shops {
 			grid-template-columns: minmax(0, 1fr);
@@ -156,9 +137,6 @@
 		.bars li {
 			grid-template-columns: 112px minmax(0, 1fr) 44px;
 			font-size: 14px;
-		}
-		.notes {
-			columns: 1;
 		}
 	}
 </style>

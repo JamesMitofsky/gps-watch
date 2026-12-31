@@ -18,6 +18,8 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 
 Its Costs page comes from `docs/costs.md`, and its Open items page from `docs/status.md`. The build fails if the price sheet's totals don't add up. Every push to `main` puts the site live on Vercel.
 
+Keep the site's own copy to labels and data, with no intro or explanatory text. Links that leave the site go through `OutsideLink.svelte`, so they open in a new tab. Its menu is the `PAGES` list in `PageHeader.svelte`.
+
 ## Keeping shared context
 
 More than one person works here, each with their own Claude, and chats don't carry over between them. Before ending a session:

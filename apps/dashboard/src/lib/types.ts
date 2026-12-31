@@ -65,7 +65,6 @@ export interface Board {
 
 export interface Status {
 	updated: string | null;
-	lead: Span[];
 	items: { name: Span[]; settle: Span[] }[];
 	questions: Span[][];
 }
@@ -93,5 +92,4 @@ export interface PriceSheet {
 	estimated: string | null;
 	duty: number;
 	shops: Shop[];
-	notes: Span[][];
 }

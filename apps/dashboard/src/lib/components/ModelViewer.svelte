@@ -49,8 +49,6 @@
 	<div class="canvas" {@attach show}></div>
 	{#if problem}
 		<p>{problem}</p>
-	{:else if !viewer}
-		<p>Loading the model…</p>
 	{/if}
 	{#if hint}
 		<div class="hint" style:left="{hint.x}px" style:top="{hint.y}px">

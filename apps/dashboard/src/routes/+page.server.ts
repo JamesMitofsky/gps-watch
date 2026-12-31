@@ -8,5 +8,5 @@ export const load: PageServerLoad = () => ({
 	openItems: status.items.length,
 	watchCase,
 	board: { width: board.width, height: board.height },
-	total: priceSheet.total
+	total: { amount: priceSheet.total, label: priceSheet.totalLabel }
 });

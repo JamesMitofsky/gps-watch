@@ -7,9 +7,8 @@ import { plain } from './markdown.ts';
 
 test('the page finds what it needs in the docs', () => {
 	expect(caseSize(spec)).not.toBeNull();
-	const { updated, lead, items } = readStatus(status);
+	const { updated, items } = readStatus(status);
 	expect(updated).not.toBeNull();
-	expect(plain(lead)).toContain('before ordering');
 	expect(items.every(({ name, settle }) => plain(name) && plain(settle))).toBe(true);
 });
 

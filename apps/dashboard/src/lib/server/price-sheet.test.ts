@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest';
 import costs from '@gps-watch/docs/costs.md?raw';
-import { plain } from './markdown.ts';
 import { readPriceSheet } from './price-sheet.ts';
 
 // Made-up shops and amounts.
@@ -30,13 +29,9 @@ It should cost about **$1,021**, or about $510 each. About $9 of that is estimat
 | Bought | $1,012 |
 | Import duty, estimated | $9 |
 | **Total, without straps** | **$1,021** |
-
-## What could change the total
-
-- **Widgets:** the shop's [page](https://a.example) is old.
 `;
 
-test('reads shops, totals and notes', () => {
+test('reads shops and totals', () => {
 	const prices = readPriceSheet(sheet);
 	expect(prices).toMatchObject({
 		title: 'Costs for two examples',
@@ -50,7 +45,6 @@ test('reads shops, totals and notes', () => {
 	expect(prices.shops.map((shop) => shop.total)).toEqual([1000, 12.34, null]);
 	expect(prices.shops[0].name).toEqual([{ text: 'Shop A', href: 'https://a.example' }]);
 	expect(prices.shops[0].items.map((item) => item.shipping)).toEqual([false, true]);
-	expect(plain(prices.notes[0])).toBe("Widgets: the shop's page is old.");
 });
 
 test('the real price sheet adds up', () => {

@@ -1,6 +1,6 @@
 import type { Tokens } from 'marked';
 import type { PriceSheet, Shop } from '../types.ts';
-import { lastUpdated, lex, plain, section, tables, toSpans } from './markdown.ts';
+import { lastUpdated, lex, plain, tables, toSpans } from './markdown.ts';
 
 export class PriceSheetError extends Error {}
 
@@ -66,9 +66,6 @@ export function readPriceSheet(markdown: string): PriceSheet {
 	}
 
 	const heading = tokens.find((token): token is Tokens.Heading => token.type === 'heading');
-	const list = section(tokens, 'What could change the total').find(
-		(token): token is Tokens.List => token.type === 'list'
-	);
 	const text = markdown.replaceAll('**', '');
 	return {
 		title: heading?.text ?? 'Price sheet',
@@ -78,7 +75,6 @@ export function readPriceSheet(markdown: string): PriceSheet {
 		perWatch: text.match(/about (\$[\d,.]*\d) each/i)?.[1] ?? null,
 		estimated: text.match(/about (\$[\d,.]*\d) of that is estimated/i)?.[1] ?? null,
 		duty,
-		shops,
-		notes: (list?.items ?? []).map((item) => toSpans(item.tokens))
+		shops
 	};
 }

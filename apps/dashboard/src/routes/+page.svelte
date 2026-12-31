@@ -26,23 +26,21 @@
 	{#snippet figures()}
 		{#if data.watchCase}
 			<div>
-				<b>{data.watchCase.thickness} mm</b>
-				thick, {data.watchCase.width} × {data.watchCase.height} mm case
+				<b>{data.watchCase.width} × {data.watchCase.height} × {data.watchCase.thickness} mm</b>
+				Case
 			</div>
 		{/if}
 		<div>
 			<b>{data.board.width} × {data.board.height} mm</b>
-			circuit board, also the back of the watch
+			Board
 		</div>
-		{#if data.openItems}
-			<div>
-				<b>{data.openItems}</b>
-				<a href={resolve('/open-items')}>open items</a> to settle
-			</div>
-		{/if}
 		<div>
-			<b>${data.total.toLocaleString('en-US')}</b>
-			<a href={resolve('/costs')}>for five watches</a>, without bands
+			<b>{data.openItems}</b>
+			<a href={resolve('/open-items')}>Open items</a>
+		</div>
+		<div>
+			<b>${data.total.amount.toLocaleString('en-US')}</b>
+			<a href={resolve('/costs')}>{data.total.label}</a>
 		</div>
 	{/snippet}
 </PageHeader>
@@ -50,21 +48,17 @@
 <main>
 	<div class="models">
 		<section>
-			<h2>Watch model</h2>
-			<p>
-				Bought parts are plain blocks here. The <OutsideLink href={LINKS.watchModel}>
-					full 3D model
-				</OutsideLink> adds the ribbon and cable.
-			</p>
+			<div>
+				<h2>Watch model</h2>
+				<OutsideLink href={LINKS.watchModel}>Full 3D model</OutsideLink>
+			</div>
 			<WatchModel {board} />
 		</section>
 		<section>
-			<h2>Board model</h2>
-			<p>
-				Drawn from the KiCad file. The <OutsideLink href={LINKS.solderingGuide}>
-					soldering guide
-				</OutsideLink> has the steps.
-			</p>
+			<div>
+				<h2>Board model</h2>
+				<OutsideLink href={LINKS.solderingGuide}>Soldering guide</OutsideLink>
+			</div>
 			<BoardModel {board} />
 		</section>
 	</div>
@@ -79,9 +73,11 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 28px;
 	}
-	section > p {
-		margin: 4px 0 14px;
-		color: var(--soft);
+	section > div {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 14px;
 	}
 	@media (max-width: 900px) {
 		.models {

@@ -22,16 +22,13 @@ export function caseSize(spec: string) {
 /** What the status page still wants settled. Throws if its open items table is gone. */
 export function readStatus(status: string): Status {
 	const tokens = lex(status);
-	const open = section(tokens, 'Open items');
-	const [table] = tables(open);
+	const [table] = tables(section(tokens, 'Open items'));
 	if (!table) throw new Error('docs/status.md has no table under "Open items"');
-	const lead = open.find((token): token is Tokens.Paragraph => token.type === 'paragraph');
 	const questions = section(tokens, 'Open questions').find(
 		(token): token is Tokens.List => token.type === 'list'
 	);
 	return {
 		updated: lastUpdated(status),
-		lead: toSpans(lead?.tokens ?? []),
 		items: table.rows.map(([name, settle]) => ({
 			name: toSpans(name.tokens),
 			settle: toSpans(settle.tokens)
