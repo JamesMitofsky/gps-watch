@@ -68,8 +68,10 @@ CHECK THESE BEFORE ORDERING
 PRINTED MARKS
   White corner marks show where the GPS receiver and controller go, white dots
   show pin 1, including TP1 on the probe pads, and two white rings show where
-  the magnets go. The stencil has no openings for C30 and C31, because those
-  two spots stay empty at first.
+  the magnets go. A table in the empty area lists probe pads 1 to 7, which are
+  TP1 to TP7. Pads 1, 6 and 7 also have their numbers beside them, so the clip
+  goes on the right way round. The stencil has no openings for C30 and C31,
+  because those two spots stay empty at first.
 
 ORDER SETTINGS
   2 layers, 0.4 mm total thickness, gold finish (ENIG), 1 oz copper.
