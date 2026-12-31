@@ -2,6 +2,10 @@
 
 Newest first. When a decision changes, add a new entry and mark the old one as replaced, so the reasoning stays readable. Proposals belong in [status.md](status.md) until they are agreed.
 
+## 2026-12-31: Clip-on probe pads, with a serial port for debugging
+
+The first rev C layout had its probe pads 1.4 mm apart, too close for a common 2.54 mm clip. They are now one row of six: SWDIO, SWDCLK, reset, 3.1 V, ground and debug output (UART TX, PB6). Debug input (UART RX, PB7) is a small separate pad. A serial port makes simple debugging easier, and these were the only unconnected controller pins that could provide one. No parts were added, and the stencil and case don't change.
+
 ## 2026-12-30: Build board rev C, the simpler board
 
 An audit of rev B found that it was hard to buy and easy to get wrong. Rev C has two layers, 36 soldered parts instead of 44, and one supply. The battery brings its own protection board, and the charger stops at 45 °C. Updates use ST's built-in USB loader instead of a custom one, and the first program goes in through a probe. The price is about 18 µA more current, or one to three days of battery life (calculated). This replaces rev B.
