@@ -1,0 +1,7 @@
+{
+	"name": "@gps-watch/hardware",
+	"private": true,
+	"exports": {
+		"./*": "./*"
+	}
+}

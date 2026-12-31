@@ -1,0 +1,37 @@
+{
+	"name": "@gps-watch/dashboard",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@fontsource/figtree": "^6.0.0",
+		"@fontsource/poppins": "^6.0.0",
+		"@gps-watch/docs": "workspace:*",
+		"@gps-watch/hardware": "workspace:*",
+		"csv-parse": "^7.0.3",
+		"marked": "^18.4.5",
+		"three": "^0.188.0"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-vercel": "^7.0.5",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@types/node": "^22.0.0",
+		"@types/three": "^0.188.0",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	}
+}

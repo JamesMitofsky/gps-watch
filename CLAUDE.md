@@ -11,6 +11,12 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 - Don't tell anyone to order the rev C board or stencil while `docs/status.md` says to hold.
 - Nothing has been built. Label numbers as calculated, estimated or measured.
 
+## Dashboard
+
+`apps/dashboard` draws its models and figures from `docs/` and `hardware/`. After changing the spec, the status page, the parts list, the board or the case, run `pnpm test` at the top of the repo. It fails if they stop agreeing, or if the dashboard can no longer read them.
+
+It can show prices from a private file outside this repo. Never commit that file, `.env`, or a real price in a test or screenshot. Every push to `main` puts the dashboard live on Vercel, so never set `PRICE_SHEET` there either.
+
 ## Keeping shared context
 
 More than one person works here, each with their own Claude, and chats don't carry over between them. Before ending a session:

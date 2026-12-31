@@ -5,3 +5,9 @@ fp-info-cache
 ~*.lck
 .env
 memory
+node_modules
+.svelte-kit
+build
+.vercel
+.env.*
+!.env.example

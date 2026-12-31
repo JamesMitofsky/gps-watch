@@ -1,0 +1,15 @@
+{
+	"name": "gps-watch",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.31.0",
+	"engines": {
+		"node": ">=22.17"
+	},
+	"scripts": {
+		"dev": "pnpm --filter @gps-watch/dashboard dev",
+		"build": "pnpm --recursive build",
+		"check": "pnpm --recursive check",
+		"test": "pnpm --recursive test"
+	}
+}

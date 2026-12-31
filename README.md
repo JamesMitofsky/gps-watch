@@ -9,10 +9,22 @@ Hardware for a thin watch that works out its own location by GPS. It has no Blue
 | [`hardware/board`](hardware/board) | Circuit board rev C: KiCad source, schematic, parts list and factory files |
 | [`hardware/case`](hardware/case) | 3D-printed case: STEP, STL and print settings |
 | [`hardware/stencil`](hardware/stencil) | Solder paste stencil and its printed holder |
+| [`apps/dashboard`](apps/dashboard) | A web page with the current models and prices, made with SvelteKit |
 | [`docs/spec.md`](docs/spec.md) | The technical spec: size, parts, wiring, firmware and tests |
 | [`docs/decisions.md`](docs/decisions.md) | What has been decided, and why |
 | [`docs/status.md`](docs/status.md) | Known problems, open items and untested claims |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions for Claude sessions working in this repo |
+
+## Dashboard
+
+This is a [pnpm](https://pnpm.io/installation) monorepo. `apps/dashboard`, `docs` and `hardware` are its packages, and the dashboard reads the design straight from the other two. To open it:
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Prices stay hidden until you [point it at the private price sheet](apps/dashboard#prices).
 
 ## 3D models
 
