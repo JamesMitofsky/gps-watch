@@ -1,28 +1,18 @@
 # Status
 
-Last updated 2026-12-30. The current board is rev B, and **neither it nor the stencil should be ordered yet**.
+Last updated 2026-12-31. The current board is rev C. It has passed the computer checks, but nobody has built or reviewed it, so **don't order the board or stencil yet**. Rev A and rev B must never be ordered.
 
-## Problems found in rev B
+## What rev C fixed
 
-- **Battery protection may trip as GPS starts.** The cutoff is about 125 mA typically and 70 to 100 mA in the worst case, while the receiver can briefly draw up to 100 mA.
-- **The charger allows charging up to 60 °C.** The proposal below uses one that stops at 45 °C.
-- **Loading the first program over USB is untested.** The controller ignores BOOT0 at its factory setting, but ST documents that a blank one starts its built-in USB loader at power-on ([RM0503](https://www.st.com/resource/en/reference_manual/rm0503-stm32u0-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), section 2.5.4). Loader V13.0 can crash if a blank controller is reset, and then needs a full power cycle ([AN2606](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf), section 95.3). Use an SWD probe on TP1 to TP5 for the first program, and to recover from one that can't restart the loader.
-- **Four layers at 0.4 mm is hard to buy.** JLCPCB's order form starts at 0.6 mm for four layers, but offers 0.4 mm with two.
+| Problem in rev B | In rev C |
+| --- | --- |
+| Four layers at 0.4 mm was hard to buy | Two layers. JLCPCB's order form offers 0.4 mm with two |
+| The protection could trip as the GPS started | The battery brings its own protection board, so U3, Q1, R2, R3 and C13 are gone |
+| The charger allowed charging up to 60 °C | The BQ21040 stops at 45 °C, and its legs are visible after soldering |
+| Two supplies | One supply. The receiver sleeps in software standby, which costs about 18 µA. U7 and C27 are gone |
+| BOOT0 had parts, but the controller ignores it at its factory setting | R6 and TP6 are gone. The first program goes in through an SWD probe |
 
-## Proposed rev C (not agreed)
-
-Nothing has been drawn yet, and a two-layer layout hasn't been attempted.
-
-- Two layers instead of four.
-- A battery with its own protection board, which removes U3, Q1, R2, R3 and C13.
-- One regulator, with the receiver put in software standby. This removes U7 and C27 and costs about 18 µA. RESET_N and EXTINT must be wired.
-- A BQ21040 charger, which has visible legs and stops at 45 °C. It is 1.45 mm tall, so it must sit clear of the screen ribbon.
-- No R6 or BOOT0 pad. Keep the SWD signals for the first program and for recovery: SWDIO, SWDCLK, NRESET, 3.1 V and ground.
-- Space the SWD pads to fit a [6-pin probe clip](https://www.adafruit.com/product/5433): one row of six, 2.54 mm apart and about 1.3 mm across, along the same board edge. Rev B's are 1.4 mm apart, so the clip doesn't fit. Make the sixth pad a second ground or leave it unconnected, and mark pin 1. The row needs about 14 mm, and rev B has about 17.9 mm there between the magnets and the controller. Check that the clip's body clears nearby parts.
-- ST's built-in USB loader for updates after the first program, instead of a custom one.
-- Keep the receiver from blocking that loader. Its output goes to PA3, which the loader also listens to as a serial port, and with one regulator the receiver stays powered. Its messages could make the loader choose serial over USB. Move the signal to a pin the loader doesn't use, or hold the receiver in reset while the loader starts.
-
-A new board layout also means changing the stencil and its holder.
+Checked by computer: 0 layout errors, 0 missing connections, all 168 connections match the circuit drawing, and all 191 stencil openings are above the 0.66 area ratio for clean paste release.
 
 ## Open items
 
@@ -30,12 +20,16 @@ Settle these before ordering the board, case or cable plug. Antenna tuning is th
 
 | Item | To settle it |
 | --- | --- |
-| Battery circuit | Review by someone experienced with lithium battery charging. Check that the GPS start-up draw, up to 100 mA, can’t trip the protection |
-| Charging above 45 °C | The charger still allows it up to 60 °C, so decide whether to add a cut-off |
-| Board thickness | 0.4 mm at PCBWay, or 0.6 mm at JLCPCB with a thicker watch and weaker magnet grip. JLCPCB offers 0.4 mm only with two layers, as in rev C |
+| Battery circuit | Review by someone experienced with lithium battery charging |
+| Battery's protection board | The case leaves 25.4 mm between its ledges for the 25 mm cell, so the protection board can't stay on the end of the cell. The model lays it below the cell, in front of the ribbon, in a space about 14 × 3.6 × 1 mm. Ask the seller for its size, for leads that reach, and for the side the leads come from. If it doesn't fit, the left ledge has to be cut back and the strap tested again |
+| Battery's peak current | One seller rates this cell at 70 mA, but the receiver can briefly draw up to 100 mA as it starts. Ask for the pulse rating, then measure |
+| Charging current | R1 is 17.4 kΩ, but TI recommends 0.675 to 10.8 kΩ. The data sheet covers currents down to 10 mA, so it should work with less accuracy. Measure it |
+| Magnet pull through the board | JLCPCB offers the 0.4 mm board. Compare the real pull with the calculated 320 to 460 g |
 | GPS reception | Test a mock-up with real parts on a wrist, before anything else |
 | Antenna tuning | Compare the receiver’s own signal readings while trimming the strip. That will probably do, so a network analyzer that covers 1,575 MHz is optional |
-| Protection transistors | Check the pin order of Q1 against its data sheet |
+| Charger height | The BQ21040 is up to 1.45 mm tall. The model leaves 0.3 mm to the ribbon and to the support sheet, so check with real parts |
+| Controller by the case wall | The model leaves 0.18 mm between them, and a print can be off by up to 0.3 mm. Try a printed case, and file the wall if they touch |
+| USB lead | Check that the Adafruit cable carries data before cutting it, because its page doesn't say |
 | Screen ribbon | Try the 0.75 mm fold on a real screen, and confirm contact 1 and the contact side |
 | Screen power | Measure at 1 Hz: 1 mA instead of 40 µA would cut battery life to 2–3 days |
 | Battery size | Get a data sheet, then measure a real cell: 2.45 mm is available, swelling included |
@@ -43,7 +37,9 @@ Settle these before ordering the board, case or cable plug. Antenna tuning is th
 | Case fit | Print samples, then test the fit and strap strength |
 | Sweat on the contacts | Test with salt water |
 | Stencil accuracy | Print the holder and check how accurately it lines the stencil up with the board. The stencil’s two 4 mm holes match its posts, so change both together |
-| First program over USB | Try it on a blank STM32U073 or STM32U083, such as a Nucleo-U083RC with its flash erased and then power-cycled. Until it works, plan on SWD |
+| Probe pads | TP1 to TP5 are 1.4 mm apart, so a [6-pin probe clip](https://www.adafruit.com/product/5433) with 2.54 mm spacing doesn't fit. Decide whether to change them to one row of six, about 1.3 mm across, with pin 1 marked and the sixth pad a second ground or unconnected. The row needs about 14 mm, and the parts leave about 17.9 mm along that edge between the magnets and the controller. Tracks would have to move, and the clip's body must clear nearby parts |
+| Receiver and the USB loader | The receiver's output goes to PA3, which ST's loader also listens to as a serial port, and the receiver always has power. Its messages could make the loader choose serial over USB. Test whether holding GPS_RESET (PA1) low while the loader starts prevents this. A blank controller can't do that, so the other choice is to move the signal to a pin the loader doesn't use |
+| First program over USB | ST documents that a blank controller starts its USB loader at power-on ([RM0503](https://www.st.com/resource/en/reference_manual/rm0503-stm32u0-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), section 2.5.4), but this is untested. Loader V13.0 can crash if a blank controller is reset, and then needs a full power cycle ([AN2606](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf), section 95.3). Try it on a blank STM32U073 or STM32U083, such as a Nucleo-U083RC with its flash erased and then power-cycled. Until it works, plan on SWD |
 | Stock | Receiver and first-choice controller were out of stock in December 2026. For the 64 KB controller, check that the firmware fits |
 
 ## Open questions

@@ -2,7 +2,7 @@
 
 Watch has a square 1.54″ screen, a 32.4 × 35.15 × 3.7 mm printed plastic case with no chin, and a 70 mAh battery that charges through a magnetic cable.
 
-This is the master copy. It describes board rev B, which has not been built. Reasons are in [decisions.md](decisions.md), and problems and open items are in [status.md](status.md).
+This is the master copy. It describes board rev C, which has not been built. Reasons are in [decisions.md](decisions.md), and problems and open items are in [status.md](status.md).
 
 > **Outside resource:** a [3D model](https://claude.ai/artifact/DpW8avU4WHghQcAPr8cBSW) of the case, board and cable, and a [draft board design in KiCad](../hardware/board).
 
@@ -39,28 +39,35 @@ Not required: water resistance.
 | Controller | [ST STM32U073KCU6](https://www.digikey.com/en/products/detail/stmicroelectronics/STM32U073KCU6/22332782), or [STM32U073K8U6](https://www.mouser.com/en/ProductDetail/STMicroelectronics/STM32U073K8U6?qs=ZcfC38r4PouYduJbSz4tEw%3D%3D) | 1 | 5 × 5 mm, USB. 256 KB of program memory, or 64 KB |
 | Screen | [Midas MDTR0154A-SPI](https://www.digikey.com/en/product-highlight/m/midas-displays/mono-reflective-tft-displays) | 1 | 29.46 × 31.71 × 0.80 mm, picture 27.66 × 27.66 mm ([data sheet](https://www.farnell.com/datasheets/4416277.pdf)) |
 | Ribbon connector | [Hirose FH34SRJ-24S-0.5SH(99)](https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/FH34SRJ-24S-0-5SH-99/5132529) | 1 | 24-way, 0.5 mm spacing, 1.0 mm tall |
-| Battery | [LP222025 lithium polymer cell](https://lipolybatteries.com/product/li-polymer-battery-20mah-200mah-sample-order-on-line) | 1 | 70 mAh, 2.2 × 20 × 25 mm |
-| Battery charger | [TI BQ25101YFPR](https://www.digikey.com/en/products/detail/texas-instruments/BQ25101YFPR/5022365) | 1 | 4.2 V, 35 mA maximum |
-| Battery protection | [TI BQ29700DSER](https://www.digikey.com/en/products/detail/texas-instruments/BQ29700DSER/5973173) with [Diodes DMN2400UV-7](https://www.mouser.com/ProductDetail/Diodes-Incorporated/DMN2400UV-7?qs=2Z08r0Wtf/x7BIVP1r7ccA%3D%3D) | 1 each | Cuts off at about 125 mA, or 70–100 mA in the worst case (calculated) |
-| Regulators | [TI TPS7A0231PDQNR](https://www.lcsc.com/product-detail/C2873235.html) | 2 | 3.1 V |
-| Clock crystal | [Micro Crystal CM9V-T1A](https://www.digikey.ca/en/products/detail/micro-crystal-ag/CM9V-T1A-32-768KHZ-7PF-20PPM-TA-QC/10500155) | 1 | 32.768 kHz, 7 pF |
+| Battery | [LP222025 lithium polymer cell](https://lipolybatteries.com/product/li-polymer-battery-20mah-200mah-sample-order-on-line), ordered with its own protection board and wires | 1 | 70 mAh, 2.2 × 20 × 25 mm before the protection board |
+| Battery charger | [TI BQ21040DBVT](https://www.digikey.com/en/products/detail/texas-instruments/BQ21040DBVT/6036276) | 1 | 4.2 V, set to about 31 mA ([data sheet](https://www.ti.com/lit/gpn/BQ21040)) |
+| Regulator | [TI TPS7A0231PDQNR](https://www.digikey.com/en/products/detail/texas-instruments/TPS7A0231PDQNR/11635662) | 1 | 3.1 V, supplies everything |
+| Clock crystal | [Micro Crystal CM9V-T1A](https://www.digikey.com/en/products/detail/micro-crystal-ag/CM9V-T1A-32-768KHZ-7PF-20PPM-TA-QC/10499103) | 1 | 32.768 kHz, 7 pF |
 | Temperature sensor | [Murata NCU15XH103F60RC](https://www.digikey.com/en/products/detail/murata-electronics/NCU15XH103F60RC/9686714) | 1 | 10 kΩ |
-| Spark protection | [TI TPD2E2U06DRLR](https://www.digikey.com/en/products/detail/texas-instruments/TPD2E2U06DRLR/4878710) for data, TI TPD1E10B06DPYR for power | 1 each | |
-| Capacitors and resistors | Part numbers in the board’s [parts list](../hardware/board/docs/parts-list.csv) | 23 capacitors, 8 resistors, 1 link | 0402 size |
+| Spark protection | [TI TPD2E2U06DRLR](https://www.digikey.com/en/products/detail/texas-instruments/TPD2E2U06DRLR/4878710) for data, [TI TPD1E10B06DPYR](https://www.digikey.com/en/products/detail/texas-instruments/TPD1E10B06DPYR/3197744) for power | 1 each | |
+| Capacitors, 0402 size | Murata, [1 µF](https://www.digikey.com/en/products/detail/murata-electronics/GRM155R61E105KA12D/4905139), [0.1 µF](https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71E104KE14J/4905174), [10 pF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H100FA01D/3845386), [4.7 µF](https://www.digikey.com/en/products/detail/murata-electronics/GRM155R60J475ME47D/3694656) | 14, 4, 2, 1 | 25 V, 25 V, 50 V, 6.3 V |
+| Resistors, 0402 size | Yageo, [17.4 kΩ](https://www.digikey.com/en/products/detail/yageo/RC0402FR-0717K4L/726547), [470 kΩ](https://www.digikey.com/en/products/detail/yageo/RC0402FR-07470KL/726618), [4.7 MΩ](https://www.digikey.com/en/products/detail/yageo/RC0402FR-074M7L/5917697), [0 Ω link](https://www.digikey.com/en/products/detail/yageo/RC0402JR-070RL/726406) | 1, 2, 2, 1 | 1%, except the link |
+| Magnets | [3 × 2 mm N52 disc](https://www.jc-magnetics.com/3mmx2mm-magnet-disc-N52) | 2 | Glued to the board. The cable’s plug takes 4 more, stacked in pairs |
+| Antenna strip | [Phosphor bronze sheet, 0.005″](https://www.onlinemetals.com/en/buy/bronze/005-phosphor-bronze-adhesive-backed-shim-stock-510-spring-tempered/pid/mp-00040307) | 1 strip | 0.127 mm thick, cut to 1.5 × 47 mm |
+| Cover strip below the picture | [3M Super 33+ black tape](https://www.digikey.com/en/products/detail/3m/33-SUPER-3-4X20FT/1818731) | 1 strip | 0.18 mm thick, sticks on by itself |
+| Battery and screen tape | [3M 467MP transfer tape](https://www.digikey.com/en/products/detail/3m-tc/467MP-0-5-5/2649273) | 2 strips | About 0.06 mm of adhesive |
+| Band | [22 mm quick-release silicone](https://www.bartonwatchbands.com/collections/elite-silicone-quick-release), or any that fits | 1 | Measure its bars: 1.5 mm thick, 0.8 mm tips |
+
+The full list with positions is in the board’s [parts list](../hardware/board/docs/parts-list.csv).
 
 ## Electronics
 
-![Power goes from the magnetic cable to the charger and battery, then to an always-on main supply and a GPS supply that the controller switches. The controller exchanges data with the cable and the GPS receiver, and drives the screen.](images/electronics.svg)
+![Power goes from the magnetic cable to the charger and the battery, then to one always-on supply for the controller, screen and GPS receiver. The controller exchanges data with the cable and the GPS receiver, and drives the screen.](images/electronics.svg)
 
 | Item | Requirement |
 | --- | --- |
 | Cable input | 5 V, with no voltage on the contacts when the cable is off |
-| Charging | 4.2 V, 35 mA maximum, blocked outside 0–45 °C |
-| Battery protection | Over-charge, over-discharge, over-current and short-circuit cut-off, on the board |
-| Main supply | 3.1 V, always on (allowed range 3.0–3.3 V) |
-| GPS supply | Separate 3.1 V, switched fully off between checks, with a [28 µA](https://www.mouser.com/datasheet/2/1025/MIA_M10Q_DataSheet_UBX_22015849-3180279.pdf) memory backup |
-| Antenna | Phosphor bronze strip, 0.1 × 1.5 mm, about 47 mm long, cut long and trimmed on the wrist at 1,575 MHz |
-| Service pads, inside | SWDIO, SWDCLK, reset, 3.1 V, ground, BOOT0 |
+| Charging | 4.2 V, about 31 mA and never more than 35 mA (calculated 27–35), blocked outside 0–45 °C by the charger itself |
+| Battery protection | Over-charge, over-discharge, over-current and short-circuit cut-off, on the battery’s own protection board. Nothing on the watch board disconnects the battery |
+| Supply | One 3.1 V supply, always on (allowed range 3.0–3.3 V) |
+| GPS receiver between checks | Software standby, about [46 µA](https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_DataSheet_UBX-22015849.pdf). The controller wakes it through EXTINT, and can reset it through RESET_N |
+| Antenna | Phosphor bronze strip, 0.13 × 1.5 mm, about 47 mm long, cut long and trimmed on the wrist at 1,575 MHz |
+| Service pads, inside | SWDIO, SWDCLK, reset, 3.1 V, ground |
 
 ### Screen connections
 
@@ -71,7 +78,7 @@ Screen contact n meets connector pad 25 − n, because the ribbon is folded back
 | Chip select | 12 | 10 (PA4) |
 | Data | 14 | 13 (PA7) |
 | Clock | 13 | 11 (PA5) |
-| Data or command | 11 | 12 (PA6) |
+| Data or command | 11 | 14 (PB0) |
 | Reset | 10 | 18 (PA8) |
 | Refresh timing (output) | 9 | 19 (PA9) |
 | Logic and analog supply | 15, 16 | 3.1 V |
@@ -81,17 +88,17 @@ Fit one 1 µF, 25 V capacitor to ground on contacts 5, 15, 16, 18, 20, 21, 22 an
 
 ## Circuit board
 
-Rev B, not built or reviewed. The board is also the back of the watch.
+Rev C, not built or reviewed. The board is also the back of the watch.
 
-![The four contacts and two magnets sit at one end of the board. The GPS receiver, controller and antenna are at the other, with the screen connector, charger, supplies and battery protection between them.](images/board-layout.svg)
+![The four contacts and two magnets sit at one end of the board. The GPS receiver, controller and antenna are at the other, with the screen connector, charger and 3.1 V supply between them.](images/board-layout.svg)
 
 | Item | Requirement |
 | --- | --- |
 | Size | 32 × 34.65 × 0.4 mm |
-| Build | 4 copper layers, gold (ENIG) finish, plugged and covered vias |
-| Inside face | 44 soldered parts, 1.0 mm tall at most, and 2 magnets |
+| Build | 2 copper layers, gold (ENIG) finish, 0.3 mm via holes, plugged and covered vias |
+| Inside face | 36 soldered parts and 2 magnets. Parts are 1.0 mm tall at most, except the 1.45 mm charger, which sits beside the battery and clear of the ribbon |
 | Skin face | Flat, with only the 4 gold contacts |
-| Layout check | 0 errors, 0 missing connections, 29 minor warnings |
+| Layout check | 0 errors, 0 missing connections, 14 minor warnings |
 | GPS receiver pads | All 53 match KiCad’s official footprint, which cites u-blox’s manual |
 | Soldering | Solder paste, 0.08 mm steel stencil, hot plate or hot air ([12-step guide](https://claude.ai/artifact/3dsutbDYi6neSD8p5vm6CE), [stencil holder](https://claude.ai/artifact/7v3nECcvkz7xQ1E1Av2i9w)) |
 | GPS receiver handling | Moisture level 3: keep it sealed until the day it is soldered |
@@ -102,9 +109,10 @@ Rev B, not built or reviewed. The board is also the back of the watch.
 | --- | --- |
 | Contacts on the watch | 4 gold pads, 1.7 mm across, in a 2 × 2 square 2.2 mm apart |
 | Magnets in the watch | 2 N52 discs, 3 × 2 mm, facing opposite ways |
-| Magnets in the plug | 2 N52 discs, 3 × 4 mm |
-| Pins in the plug | 4 [Mill-Max 0906](https://www.mill-max.com/products/datasheet/0906-2-15-20-75-14-11-0), 60 g each at half travel |
+| Magnets in the plug | 2 N52 stacks, 3 × 4 mm, each made of two 3 × 2 mm discs |
+| Pins in the plug | 4 [Mill-Max 0906](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/0906-2-15-20-75-14-11-0/1147050), 60 g each at half travel ([data sheet](https://www.mill-max.com/products/datasheet/0906-2-15-20-75-14-11-0)) |
 | Plug shell | 3D-printed, 6.2 × 13 × 5 mm |
+| Lead | [USB-C to micro-B cable](https://www.adafruit.com/products/3878) with the micro-B end cut off. Its USB-C plug already holds the 5.1 kΩ resistor a USB-C port needs, but check that it carries data before cutting it |
 | Magnet pull | More than the 240 g pin push (calculated 320–460 g) |
 
 ## Case
@@ -121,14 +129,15 @@ Rev B, not built or reviewed. The board is also the back of the watch.
 
 ## Firmware
 
-- Check the location once an hour, then turn the receiver fully off. Give up after a set time indoors
+- Check the location once an hour, then put the receiver in software standby. Give up after a set time indoors
 - Keep time from the crystal, correct it at each GPS fix, and send the receiver the time at each start
 - Show the last known position and its age
-- Redraw the face once a minute, then return the screen to low-power mode (command 39h, 1 Hz)
+- Don’t redraw the screen while the receiver is searching, because the screen’s signals can drown out the satellites
+- Redraw the face once a minute otherwise, then return the screen to low-power mode (command 39h, 1 Hz)
 - Warn when the battery is low
 - Set the time zone and watch face over the cable
-- Accept signed updates over the cable and recover from a failed one
-- Load the first program with an SWD probe on the service pads, before the watch is closed. A blank controller should also start ST’s USB loader at power-on, but this is untested. It ignores BOOT0
+- Take updates over the cable with ST’s built-in USB loader, which the running program starts. The probe can still recover a failed update once the back is off
+- Load the first program with an [SWD probe](https://www.digikey.com/en/products/detail/stmicroelectronics/STLINK-V3MINIE/16284301) on the service pads, before the watch is closed. A blank controller should also start ST’s USB loader at power-on, but this is untested. It ignores BOOT0
 
 ## Pass or fail tests
 
@@ -136,9 +145,9 @@ Rev B, not built or reviewed. The board is also the back of the watch.
 | --- | --- |
 | Size | 32.4 × 35.15 × 3.7 mm, each within 0.3 mm |
 | Location\* | Within 10 m in 60 seconds, on a wrist under open sky |
-| Battery life\* | 10 days or more with hourly checks (calculated 12–25) |
+| Battery life\* | 10 days or more with hourly checks (calculated 11–22) |
 | Charging | 35 mA or less, stops at 4.2 V, blocked outside 0–45 °C |
-| Protection | Every cut-off works on a bench supply before a cell is connected, and starting the GPS never trips it |
+| Protection | The battery’s own board cuts off over-discharge and a short, and starting the GPS never trips it |
 | Cable grip\* | Holds the hanging watch, and comes off by hand |
 | Cable reversed\* | Pushed off, with no damage |
 | Computer link\* | A Mac recognizes the watch and can update it |
@@ -150,6 +159,7 @@ Rev B, not built or reviewed. The board is also the back of the watch.
 
 ## Safety
 
+- Never fit a battery without its own protection board
 - Finish the battery circuit review before ordering the board or wearing the watch
 - Do the first charges off the wrist, on a surface that won’t burn, with someone watching
 - Never charge it while wearing it
