@@ -21,6 +21,8 @@ Hardware for a thin watch that works out its own location by GPS. It has no Blue
 
 The live dashboard leaves out prices, and every push to `main` updates it.
 
+To preview a pull request, comment `/deploy` on it. A reply brings the link about a minute later. Pull requests don't build by themselves, so comment again after a new push. You need write access to this repo, but not a Vercel account.
+
 This is a [pnpm](https://pnpm.io/installation) monorepo. `apps/dashboard`, `docs` and `hardware` are its packages, and the dashboard reads the design straight from the other two. To run it yourself:
 
 ```sh
