@@ -1,5 +1,6 @@
 Watch GPS case, first printed version
 
+Revision:   C, always the same as the board
 Material:   PA12 nylon (PA12-HP), printed by MJF
 Color:      black, dyed
 Quantity:   3 (one to wear, one spare, one for a pull test)

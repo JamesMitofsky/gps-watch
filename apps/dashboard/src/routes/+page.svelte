@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import BoardModel from '#lib/components/BoardModel.svelte';
-	import Inline from '#lib/components/Inline.svelte';
 	import PriceSheet from '#lib/components/PriceSheet.svelte';
 	import WatchModel from '#lib/components/WatchModel.svelte';
 	import { LINKS } from '#lib/links.ts';
@@ -9,6 +8,8 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
 	// Both models show the board, so fetch it once.
 	let request: Promise<Board> | undefined;
@@ -21,7 +22,14 @@
 
 <header>
 	<h1>GPS Watch</h1>
-	<p><Inline spans={data.intro} /></p>
+	<ul class="chips">
+		{#if data.updated}
+			<li>Last updated: <b>{date.format(new Date(data.updated))}</b></li>
+		{/if}
+		{#if data.revision}
+			<li>Current watch revision: <b>{data.revision}</b></li>
+		{/if}
+	</ul>
 	<div class="figures">
 		{#if data.watchCase}
 			<div>
@@ -30,8 +38,8 @@
 			</div>
 		{/if}
 		<div>
-			<b>{data.board.revision ? `Rev ${data.board.revision}` : 'Board'}</b>
-			current board, {data.board.width} × {data.board.height} mm
+			<b>{data.board.width} × {data.board.height} mm</b>
+			circuit board, also the back of the watch
 		</div>
 		{#if data.openItems !== null}
 			<div>
@@ -100,9 +108,18 @@
 	h1 {
 		font-size: clamp(30px, 4.4vw, 44px);
 	}
-	header p {
-		max-width: 68ch;
-		margin: 8px 0 0;
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 14px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.chips li {
+		padding: 4px 14px;
+		border-radius: 99px;
+		background: rgb(255 255 255 / 14%);
 	}
 	.figures {
 		display: grid;

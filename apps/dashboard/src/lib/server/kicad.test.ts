@@ -2,6 +2,8 @@ import { expect, test } from 'vitest';
 import spec from '@gps-watch/docs/spec.md?raw';
 import partsList from '@gps-watch/hardware/board/docs/parts-list.csv?raw';
 import pcb from '@gps-watch/hardware/board/kicad/watch_gps.kicad_pcb?raw';
+import schematic from '@gps-watch/hardware/board/kicad/watch_gps.kicad_sch?raw';
+import printSettings from '@gps-watch/hardware/case/PRINT-SETTINGS.txt?raw';
 import { specValue } from './docs.ts';
 import { readBoard, readPartsList } from './kicad.ts';
 
@@ -15,7 +17,15 @@ test('the board file and the spec agree on the board', () => {
 	expect(specValue(spec, 'Circuit board', 'Inside face')).toContain(
 		`${board.parts.length} soldered parts`
 	);
+});
+
+test('the board, its schematic, the case and the spec are the same revision', () => {
 	expect(board.revision).toMatch(/^[A-Z]$/);
+	expect({
+		schematic: schematic.match(/\(rev "([A-Z])\b/)?.[1],
+		case: printSettings.match(/^Revision: +([A-Z])\b/m)?.[1],
+		spec: spec.match(/It describes rev ([A-Z])\b/)?.[1]
+	}).toEqual({ schematic: board.revision, case: board.revision, spec: board.revision });
 });
 
 test('every listed part with a body on the board is drawn', () => {

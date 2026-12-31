@@ -8,4 +8,4 @@ import { readBoard } from './kicad.ts';
 // Bundled from the other packages in this repo, so a commit to them is all it takes to update the page.
 export const board = readBoard(pcb, partsList);
 export const watchCase = caseSize(spec);
-export const { intro, openItems } = statusSummary(status);
+export const { updated, openItems } = statusSummary(status);

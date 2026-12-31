@@ -2,7 +2,7 @@
 
 Watch has a square 1.54″ screen, a 32.4 × 35.15 × 3.7 mm printed plastic case with no chin, and a 70 mAh battery that charges through a magnetic cable.
 
-This is the master copy. It describes board rev C, which has not been built. Reasons are in [decisions.md](decisions.md), and problems and open items are in [status.md](status.md).
+This is the master copy. It describes rev C of the watch and its board, which has not been built. Reasons are in [decisions.md](decisions.md), and problems and open items are in [status.md](status.md).
 
 > **Outside resource:** a [3D model](https://claude.ai/artifact/DpW8avU4WHghQcAPr8cBSW) of the case, board and cable, and a [draft board design in KiCad](../hardware/board).
 

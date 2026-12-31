@@ -7,7 +7,7 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 - This repo is public. Never commit credentials, personal details, private conversations, or costs and quotes. Costs live in the private `gps-watch-egregore-memory` repo.
 - It covers the GPS watch only. A separate Bluetooth version exists, and its designs don't belong here.
 - Treat entries in `docs/decisions.md` as settled. If a task conflicts with one, say so and ask before going against it.
-- Rev C is the current board. Never suggest ordering rev A or rev B.
+- Rev C is the current watch and board. Never suggest ordering rev A or rev B.
 - Don't tell anyone to order the rev C board or stencil while `docs/status.md` says to hold.
 - Nothing has been built. Label numbers as calculated, estimated or measured.
 
@@ -29,6 +29,7 @@ If this repo was opened through Egregore, put handoffs, questions and work in pr
 
 ## Files that must change together
 
+- The watch and its board share one revision, so never give one a new revision without the other. The board, schematic, `hardware/case/PRINT-SETTINGS.txt` and spec all state it, and `pnpm test` fails if they differ.
 - The board outline is 32 x 34.65 mm and is also the back of the case, so a change affects `hardware/case`.
 - Pad positions drive the stencil openings, and the stencil's two 4 mm holes match the posts on its holder.
 - After editing the KiCad files, run its design rule check, then regenerate the factory files and the PDFs in `hardware/board/docs`.

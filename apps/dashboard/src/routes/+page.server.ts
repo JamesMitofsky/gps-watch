@@ -1,4 +1,4 @@
-import { board, intro, openItems, watchCase } from '#lib/server/design.ts';
+import { board, openItems, updated, watchCase } from '#lib/server/design.ts';
 import { loadPrices } from '#lib/server/prices.ts';
 import type { PageServerLoad } from './$types';
 
@@ -6,9 +6,11 @@ import type { PageServerLoad } from './$types';
 export const prerender = false;
 
 export const load: PageServerLoad = async () => ({
-	intro,
+	updated,
+	// The watch and its board always share one revision, and the board file is where it's kept.
+	revision: board.revision,
 	openItems,
 	watchCase,
-	board: { revision: board.revision, width: board.width, height: board.height },
+	board: { width: board.width, height: board.height },
 	prices: await loadPrices()
 });

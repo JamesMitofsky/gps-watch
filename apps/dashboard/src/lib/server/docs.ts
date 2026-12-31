@@ -1,5 +1,3 @@
-import type { Tokens } from 'marked';
-import type { Span } from '../types.ts';
 import { lex, plain, section, tables, toSpans } from './markdown.ts';
 
 /** The last cell of the row that starts with `label`, in a table under `heading`. */
@@ -19,13 +17,15 @@ export function caseSize(spec: string) {
 	return { width: Number(face[1]), height: Number(face[2]), thickness: Number(thickness[1]) };
 }
 
-/** The opening paragraph of the status page and how many rows its open items table has. */
-export function statusSummary(status: string): { intro: Span[]; openItems: number | null } {
+/** The date at the top of the status page and how many rows its open items table has. */
+export function statusSummary(status: string): {
+	updated: string | null;
+	openItems: number | null;
+} {
 	const tokens = lex(status);
-	const intro = tokens.find((token): token is Tokens.Paragraph => token.type === 'paragraph');
 	const [openItems] = tables(section(tokens, 'Open items'));
 	return {
-		intro: toSpans(intro?.tokens ?? []),
+		updated: status.match(/^Last updated (\d{4}-\d{2}-\d{2})/m)?.[1] ?? null,
 		openItems: openItems?.rows.length ?? null
 	};
 }

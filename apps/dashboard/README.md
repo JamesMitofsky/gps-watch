@@ -4,9 +4,9 @@ One page with the current watch model, board model and price sheet. It's a [Svel
 
 | On the page | Read from |
 | --- | --- |
-| Status paragraph and number of open items | `docs/status.md` |
+| Last updated date and number of open items | `docs/status.md` |
 | Case size | `docs/spec.md` |
-| Board model, size and revision | `hardware/board/kicad/watch_gps.kicad_pcb` |
+| Board model, board size and watch revision | `hardware/board/kicad/watch_gps.kicad_pcb` |
 | Part names | `hardware/board/docs/parts-list.csv` |
 | Watch case | `hardware/case/watch-gps-case.stl` |
 | Prices | A private file outside this repo |
