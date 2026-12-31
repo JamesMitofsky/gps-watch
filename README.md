@@ -1,5 +1,7 @@
 # GPS Watch
 
+Live dashboard: https://gps-watch.vercel.app/
+
 Hardware for a thin watch that works out its own location by GPS. It has no Bluetooth or Wi-Fi, and it charges and transfers data through a magnetic cable.
 
 **This is an unbuilt draft, so don't order from it yet.** Nothing here has been made or measured. The battery circuit in particular needs a qualified engineer's check before anyone wears the watch. [docs/status.md](docs/status.md) lists what is holding up the order.
@@ -17,7 +19,7 @@ Hardware for a thin watch that works out its own location by GPS. It has no Blue
 
 ## Dashboard
 
-The dashboard is live at [gps-watch.vercel.app](https://gps-watch.vercel.app), without prices. Every push to `main` updates it.
+The live dashboard leaves out prices, and every push to `main` updates it.
 
 This is a [pnpm](https://pnpm.io/installation) monorepo. `apps/dashboard`, `docs` and `hardware` are its packages, and the dashboard reads the design straight from the other two. To run it yourself:
 
