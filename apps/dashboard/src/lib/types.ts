@@ -63,6 +63,13 @@ export interface Board {
 	parts: BoardPart[];
 }
 
+export interface Status {
+	updated: string | null;
+	lead: Span[];
+	items: { name: Span[]; settle: Span[] }[];
+	questions: Span[][];
+}
+
 export interface PriceItem {
 	label: Span[];
 	quantity: string;
@@ -79,7 +86,7 @@ export interface Shop {
 
 export interface PriceSheet {
 	title: string;
-	date: string | null;
+	updated: string | null;
 	total: number;
 	totalLabel: string;
 	perWatch: string | null;
@@ -88,8 +95,3 @@ export interface PriceSheet {
 	shops: Shop[];
 	notes: Span[][];
 }
-
-export type Prices =
-	| { status: 'ready'; sheet: PriceSheet }
-	| { status: 'not-set' }
-	| { status: 'failed'; reason: string };

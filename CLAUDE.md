@@ -4,7 +4,8 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 
 ## Rules
 
-- This repo is public. Never commit credentials, personal details, private conversations, or costs and quotes. Costs live in the private `gps-watch-egregore-memory` repo.
+- This repo is public. Never commit credentials, personal details or private conversations.
+- Costs are public. Keep them in `docs/costs.md`, and never in the spec.
 - It covers the GPS watch only. A separate Bluetooth version exists, and its designs don't belong here.
 - Treat entries in `docs/decisions.md` as settled. If a task conflicts with one, say so and ask before going against it.
 - Rev C is the current watch and board. Never suggest ordering rev A or rev B.
@@ -13,9 +14,9 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 
 ## Dashboard
 
-`apps/dashboard` draws its models and figures from `docs/` and `hardware/`. After changing the spec, the status page, the parts list, the board or the case, run `pnpm test` at the top of the repo. It fails if they stop agreeing, or if the dashboard can no longer read them.
+`apps/dashboard` draws its models and figures from `docs/` and `hardware/`. After changing the spec, the status page, the costs, the parts list, the board or the case, run `pnpm test` at the top of the repo. It fails if they stop agreeing, or if the dashboard can no longer read them.
 
-It can show prices from a private file outside this repo. Never commit that file, `.env`, or a real price in a test or screenshot. Every push to `main` puts the dashboard live on Vercel, so never set `PRICE_SHEET` there either.
+Its Costs page comes from `docs/costs.md`, and its Open items page from `docs/status.md`. The build fails if the price sheet's totals don't add up. Every push to `main` puts the site live on Vercel.
 
 ## Keeping shared context
 

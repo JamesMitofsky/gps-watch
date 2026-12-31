@@ -1,10 +1,11 @@
 import { marked, type Token, type Tokens } from 'marked';
 import type { Span } from '../types.ts';
 
-const withoutFrontmatter = (markdown: string) =>
-	markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+export const lex = (markdown: string) => marked.lexer(markdown);
 
-export const lex = (markdown: string) => marked.lexer(withoutFrontmatter(markdown));
+/** The date in the "Last updated" line that opens a document. */
+export const lastUpdated = (markdown: string) =>
+	markdown.match(/^Last updated (\d{4}-\d{2}-\d{2})/m)?.[1] ?? null;
 
 export function toSpans(tokens: Token[], style: Omit<Span, 'text'> = {}): Span[] {
 	return tokens.flatMap((token): Span[] => {

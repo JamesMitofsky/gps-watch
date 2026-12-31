@@ -10,6 +10,10 @@ An audit of rev B found that it was hard to buy and easy to get wrong. Rev C has
 
 The board can't get a new revision without the watch, or the watch without the board. One letter covers both, so the two can't drift apart.
 
+## 2026-12-31: Costs are public
+
+The price sheet moved here from a private repo, and the dashboard shows it on its own page. Before that they were left out only because this repo is public. The spec still has no costs in it.
+
 ## 2026-12-28: The case is 3D-printed plastic
 
 This version aims to be a simple first build, so a printed nylon case replaces machined fiberglass.

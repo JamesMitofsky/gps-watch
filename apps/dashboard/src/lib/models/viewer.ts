@@ -11,7 +11,6 @@ import {
 	Spherical,
 	Texture,
 	Vector2,
-	Vector3,
 	WebGLRenderer,
 	type Material,
 	type Object3D
@@ -31,7 +30,6 @@ export interface Label {
 }
 
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
-const TURN_MS = 450;
 
 export const setLabel = (object: Object3D, label: Label) => {
 	object.userData.label = label;
@@ -53,7 +51,6 @@ export class Viewer {
 	#bounds: Sphere;
 	#resizes: ResizeObserver;
 	#frame = 0;
-	#turn: { from: Spherical; to: Spherical; start: number } | null = null;
 
 	constructor(container: HTMLElement, model: Object3D, view: View) {
 		this.#model = model;
@@ -81,7 +78,6 @@ export class Viewer {
 		this.#controls.enablePan = false;
 		this.#controls.target.copy(this.#bounds.center);
 		this.#controls.addEventListener('change', this.draw);
-		this.#controls.addEventListener('start', () => (this.#turn = null));
 		// Plain scrolling and vertical swipes move the page. Pinching, or scrolling with ⌘ or Ctrl, zooms.
 		canvas.style.touchAction = 'pan-y';
 		container.addEventListener('wheel', this.#keepPageScroll, { capture: true });
@@ -92,28 +88,15 @@ export class Viewer {
 	}
 
 	draw = () => {
-		this.#frame ||= requestAnimationFrame((now) => {
+		this.#frame ||= requestAnimationFrame(() => {
 			this.#frame = 0;
-			this.#stepTurn(now);
 			this.#renderer.render(this.#scene, this.#camera);
 		});
 	};
 
 	/** Call after moving parts of the model. */
 	refit() {
-		this.#turn = null;
 		this.#keepZoom(() => new Box3().setFromObject(this.#model).getBoundingSphere(this.#bounds));
-		this.draw();
-	}
-
-	lookFrom(view: View) {
-		const from = new Spherical().setFromVector3(
-			this.#camera.position.clone().sub(this.#bounds.center)
-		);
-		const to = this.#spherical(view);
-		// Go the short way round.
-		to.theta += Math.round((from.theta - to.theta) / (2 * Math.PI)) * 2 * Math.PI;
-		this.#turn = { from, to, start: performance.now() };
 		this.draw();
 	}
 
@@ -188,22 +171,5 @@ export class Viewer {
 		this.#controls.maxDistance = distance * 1.6;
 		this.#camera.position.copy(away.setLength(zoom * distance).add(this.#bounds.center));
 		this.#controls.update();
-	}
-
-	#stepTurn(now: number) {
-		if (!this.#turn) return;
-		const { from, to, start } = this.#turn;
-		const progress = Math.min(Math.max(now - start, 0) / TURN_MS, 1);
-		const eased = 1 - (1 - progress) ** 3;
-		const mix = (a: number, b: number) => a + (b - a) * eased;
-		const at = new Spherical(
-			mix(from.radius, to.radius),
-			mix(from.phi, to.phi),
-			mix(from.theta, to.theta)
-		);
-		this.#camera.position.copy(new Vector3().setFromSpherical(at).add(this.#bounds.center));
-		if (progress === 1) this.#turn = null;
-		this.#controls.update();
-		this.draw();
 	}
 }

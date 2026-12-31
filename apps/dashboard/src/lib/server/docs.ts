@@ -1,4 +1,6 @@
-import { lex, plain, section, tables, toSpans } from './markdown.ts';
+import type { Tokens } from 'marked';
+import type { Status } from '../types.ts';
+import { lastUpdated, lex, plain, section, tables, toSpans } from './markdown.ts';
 
 /** The last cell of the row that starts with `label`, in a table under `heading`. */
 export function specValue(spec: string, heading: string, label: string): string | null {
@@ -17,15 +19,23 @@ export function caseSize(spec: string) {
 	return { width: Number(face[1]), height: Number(face[2]), thickness: Number(thickness[1]) };
 }
 
-/** The date at the top of the status page and how many rows its open items table has. */
-export function statusSummary(status: string): {
-	updated: string | null;
-	openItems: number | null;
-} {
+/** What the status page still wants settled. Throws if its open items table is gone. */
+export function readStatus(status: string): Status {
 	const tokens = lex(status);
-	const [openItems] = tables(section(tokens, 'Open items'));
+	const open = section(tokens, 'Open items');
+	const [table] = tables(open);
+	if (!table) throw new Error('docs/status.md has no table under "Open items"');
+	const lead = open.find((token): token is Tokens.Paragraph => token.type === 'paragraph');
+	const questions = section(tokens, 'Open questions').find(
+		(token): token is Tokens.List => token.type === 'list'
+	);
 	return {
-		updated: status.match(/^Last updated (\d{4}-\d{2}-\d{2})/m)?.[1] ?? null,
-		openItems: openItems?.rows.length ?? null
+		updated: lastUpdated(status),
+		lead: toSpans(lead?.tokens ?? []),
+		items: table.rows.map(([name, settle]) => ({
+			name: toSpans(name.tokens),
+			settle: toSpans(settle.tokens)
+		})),
+		questions: (questions?.items ?? []).map((item) => toSpans(item.tokens))
 	};
 }

@@ -1,14 +1,12 @@
 import { expect, test } from 'vitest';
+import costs from '@gps-watch/docs/costs.md?raw';
 import { plain } from './markdown.ts';
 import { readPriceSheet } from './price-sheet.ts';
 
-// Made-up shops and amounts. Real prices must never be committed here.
-const sheet = `---
-title: Example
-date: 2000-01-02
----
+// Made-up shops and amounts.
+const sheet = `# Costs for two examples
 
-# Costs for two examples
+Last updated 2000-01-02.
 
 It should cost about **$1,021**, or about $510 each. About $9 of that is estimated.
 
@@ -42,7 +40,7 @@ test('reads shops, totals and notes', () => {
 	const prices = readPriceSheet(sheet);
 	expect(prices).toMatchObject({
 		title: 'Costs for two examples',
-		date: '2000-01-02',
+		updated: '2000-01-02',
 		total: 1021,
 		totalLabel: 'Total, without straps',
 		perWatch: '$510',
@@ -53,6 +51,11 @@ test('reads shops, totals and notes', () => {
 	expect(prices.shops[0].name).toEqual([{ text: 'Shop A', href: 'https://a.example' }]);
 	expect(prices.shops[0].items.map((item) => item.shipping)).toEqual([false, true]);
 	expect(plain(prices.notes[0])).toBe("Widgets: the shop's page is old.");
+});
+
+test('the real price sheet adds up', () => {
+	const { updated, perWatch, estimated } = readPriceSheet(costs);
+	expect([updated, perWatch, estimated]).not.toContain(null);
 });
 
 test('refuses a sheet that doesn’t add up', () => {

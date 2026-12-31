@@ -11,15 +11,16 @@ Hardware for a thin watch that works out its own location by GPS. It has no Blue
 | [`hardware/board`](hardware/board) | Circuit board rev C: KiCad source, schematic, parts list and factory files |
 | [`hardware/case`](hardware/case) | 3D-printed case: STEP, STL and print settings |
 | [`hardware/stencil`](hardware/stencil) | Solder paste stencil and its printed holder |
-| [`apps/dashboard`](apps/dashboard) | A web page with the current models and prices, made with SvelteKit |
+| [`apps/dashboard`](apps/dashboard) | The dashboard site: current models, open items and costs, made with SvelteKit |
 | [`docs/spec.md`](docs/spec.md) | The technical spec: size, parts, wiring, firmware and tests |
 | [`docs/decisions.md`](docs/decisions.md) | What has been decided, and why |
+| [`docs/costs.md`](docs/costs.md) | What five watches cost, shop by shop |
 | [`docs/status.md`](docs/status.md) | Known problems, open items and untested claims |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions for Claude sessions working in this repo |
 
 ## Dashboard
 
-The live dashboard leaves out prices, and every push to `main` updates it.
+The dashboard has the current models, the open items and the costs. Every push to `main` updates it.
 
 To preview a pull request, comment `/deploy` on it. A reply brings the link about a minute later. Pull requests don't build by themselves, so comment again after a new push. You need write access to this repo, but not a Vercel account.
 
@@ -29,8 +30,6 @@ This is a [pnpm](https://pnpm.io/installation) monorepo. `apps/dashboard`, `docs
 pnpm install
 pnpm dev
 ```
-
-Prices stay hidden until you [point it at the private price sheet](apps/dashboard#prices).
 
 ## 3D models
 

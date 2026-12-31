@@ -2,13 +2,15 @@ import { expect, test } from 'vitest';
 import spec from '@gps-watch/docs/spec.md?raw';
 import status from '@gps-watch/docs/status.md?raw';
 import { ANTENNA, BATTERY, COVER_STRIP, MAGNETS, SCREEN } from '../models/assembly.ts';
-import { caseSize, specValue, statusSummary } from './docs.ts';
+import { caseSize, specValue, readStatus } from './docs.ts';
+import { plain } from './markdown.ts';
 
 test('the page finds what it needs in the docs', () => {
 	expect(caseSize(spec)).not.toBeNull();
-	const { updated, openItems } = statusSummary(status);
+	const { updated, lead, items } = readStatus(status);
 	expect(updated).not.toBeNull();
-	expect(openItems).toBeGreaterThan(0);
+	expect(plain(lead)).toContain('before ordering');
+	expect(items.every(({ name, settle }) => plain(name) && plain(settle))).toBe(true);
 });
 
 test('the drawn parts have the sizes in the spec', () => {

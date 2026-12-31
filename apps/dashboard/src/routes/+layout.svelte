@@ -10,7 +10,6 @@
 </script>
 
 <svelte:head>
-	<title>GPS Watch</title>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 

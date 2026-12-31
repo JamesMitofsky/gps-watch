@@ -27,11 +27,6 @@
 </script>
 
 <h2>{sheet.title}</h2>
-<p>
-	{whole.format(sheet.total)} in US dollars{#if sheet.estimated}, of which about {sheet.estimated} is
-		estimated{/if}.
-	{#if sheet.date}From the private price sheet dated {sheet.date}.{/if}
-</p>
 
 <ul class="bars">
 	{#each bars as { name, amount }}
@@ -78,13 +73,9 @@
 {/if}
 
 <style>
-	p {
-		margin: 4px 0 14px;
-		color: var(--soft);
-	}
 	.bars {
 		list-style: none;
-		margin: 0 0 32px;
+		margin: 14px 0 32px;
 		padding: 0;
 	}
 	.bars li {
