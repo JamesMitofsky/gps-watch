@@ -1,6 +1,6 @@
 # Status
 
-Last updated 2026-12-30. The current board is rev C. It has passed the computer checks, but nobody has built or reviewed it, so **don't order the board or stencil yet**. Rev A and rev B must never be ordered.
+Last updated 2027-01-01. The current board is rev C. It has passed the computer checks, but nobody has built or reviewed it, so **don't order the board or stencil yet**. Rev A and rev B must never be ordered.
 
 ## What rev C fixed
 
@@ -41,4 +41,5 @@ Settle these before ordering the board, case or cable plug. Antenna tuning is th
 
 ## Open questions
 
+- Which license does the firmware need to draw the face in Plantin? [Adobe's](https://helpx.adobe.com/fonts/using/font-licensing.html) covers pictures, but not building the font into an app. Other uses are licensed by the font's maker, Monotype
 - Is there already a standard connector for power and data that the magnetic cable could use?

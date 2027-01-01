@@ -2,6 +2,10 @@
 
 Newest first. When a decision changes, add a new entry and mark the old one as replaced, so the reasoning stays readable. Proposals belong in [status.md](status.md) until they are agreed.
 
+## 2027-01-01: The watch face is set in Plantin
+
+The words on the face use Plantin MT Pro from Adobe Fonts, in every picture and model of the watch that shows them. This replaces a bold sans serif. The font file can't be shared, so the repo holds only the shapes of the words shown, in `hardware/models/watch/face_text.svg.txt`.
+
 ## 2026-12-30: Build board rev C, the simpler board
 
 An audit of rev B found that it was hard to buy and easy to get wrong. Rev C has two layers, 36 soldered parts instead of 44, and one supply. The battery brings its own protection board, and the charger stops at 45 °C. Updates use ST's built-in USB loader instead of a custom one, and the first program goes in through a probe. The price is about 18 µA more current, or one to three days of battery life (calculated). This replaces rev B.

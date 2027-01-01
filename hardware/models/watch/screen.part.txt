@@ -15,6 +15,10 @@ part "Screen" {
   let pic_top = top - 0.9 mm
   let mid_z = pic_top - 0.47 * picture
   let r = 0.372 * picture
+  // Heights of the capitals on the face. An imported word is placed by its middle, so the sums below put it on its line.
+  let clock_cap = 0.133 * picture
+  let half_cap = 0.08 * picture
+  let small_cap = 0.058 * picture
   let at_ring = formula(a, is: [r * cos(a), mid_z + r * sin(a)])
 
   // Two bonded sheets of glass.
@@ -29,16 +33,16 @@ part "Screen" {
   sketch picture_plan on xz { area = rect(picture, picture, center: [0, pic_top - picture / 2]) }
   picture_area = cut(picture_plan, depth: 0.01 mm)
 
-  // why: the user's own watch face.
+  // why: the user's own watch face, with its words in Plantin MT Pro Regular.
   sketch ink_plan on xz {
     ring_a = stroke(at_ring(117 deg), arc(at_ring(21 deg), center: [0, mid_z], way: cw), width: 0.0085 * picture)
     ring_b = stroke(at_ring(16 deg), arc(at_ring(164 deg), center: [0, mid_z], way: cw), width: 0.0085 * picture)
     ring_c = stroke(at_ring(161 deg), arc(at_ring(118 deg), center: [0, mid_z], way: cw), width: 0.026 * picture)
     dot = circle(d: 0.054 * picture, center: [0.82 * r * cos(117 deg), mid_z + 0.82 * r * sin(117 deg)])
-    clock = text("2:55", height: 0.133 * picture, font: bold, at: [0, mid_z - 0.03 * picture], align: center)
-    half = text("PR", height: 0.08 * picture, font: bold, at: [0, mid_z - 0.15 * picture], align: center)
-    date = text("DEC 28", height: 0.058 * picture, font: bold, at: [-0.43 * picture, pic_top - 0.95 * picture], align: left)
-    second = text("10:20", height: 0.058 * picture, font: bold, at: [0.43 * picture, pic_top - 0.95 * picture], align: right)
+    clock = import("face_text.svg", layer: "time", height: 0.991 * clock_cap, at: [0, mid_z - 0.03 * picture + 0.478 * clock_cap])
+    half = import("face_text.svg", layer: "tag", height: 1.001 * half_cap, at: [0, mid_z - 0.15 * picture + 0.5 * half_cap])
+    date = import("face_text.svg", layer: "date", height: 1.036 * small_cap, at: [-0.43 * picture + 2.637 * small_cap, pic_top - 0.95 * picture + 0.5 * small_cap])
+    second = import("face_text.svg", layer: "second", height: 0.991 * small_cap, at: [0.43 * picture - 1.699 * small_cap, pic_top - 0.95 * picture + 0.478 * small_cap])
   }
   ink = cut(ink_plan, depth: 0.02 mm)
 
