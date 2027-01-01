@@ -41,4 +41,5 @@ Settle these before ordering the board, case or cable clip. Antenna tuning is th
 
 ## Open questions
 
+- Which license does the firmware need to draw the face in Plantin? [Adobe's](https://helpx.adobe.com/fonts/using/font-licensing.html) covers pictures, but not building the font into an app. Other uses are licensed by the font's maker, Monotype
 - Is there already a standard connector for power and data that the cable could use?

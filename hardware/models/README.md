@@ -6,6 +6,7 @@ The CAD models of the watch and of the stencil holder. Nobody has built or teste
 |---|---|
 | `watch/watch.step` | The whole watch, for any CAD program |
 | `watch/*.part.txt`, `watch/main.asm.txt` | The same model as editable text, in Partdown |
+| `watch/face_text.svg.txt` | The words on the watch face as shapes, set in Plantin MT Pro Regular. It's an SVG, and the studio model uses it too. To show other words, export their shapes on a computer that has the font. Don't add the font itself |
 | `watch/strap_pull*.test.txt`, `*.stress.txt` | The three 10 kg strap tests and their simulated results |
 | `stencil-holder/` | The stencil holder, as STEP and as Partdown |
 | `web/` | Small copies that the dashboard draws, made by `to-glb.mjs` |
