@@ -20,7 +20,7 @@ Its Costs page comes from `docs/costs.md`, its Open items page from `docs/status
 
 Pull requests don't build by themselves. Commenting `/deploy` on an open one triggers a preview deploy of it merged into `main`, and a reply brings the link about a minute later. The comment must start with `/deploy` and come from someone with write access. Comment again after a new push. Builds are limited, so ask for one when there is something to look at, not after every push. Some Claude sessions have the command altered when they post it, so if no reply comes, check the posted comment and ask a person to post it.
 
-Keep the site's own copy to labels and data, with no intro or explanatory text. Links that leave the site go through `OutsideLink.svelte`, so they open in a new tab. Its menu is the `PAGES` list in `PageHeader.svelte`.
+Keep the site's own copy to labels and data, with no intro or explanatory text. Links that leave the site go through `OutsideLink.svelte`, so they open in a new tab. Its menu is the `PAGES` list in `PageHeader.svelte`. Open items is only in the menu when the address has `?dev`.
 
 ## Keeping shared context
 

@@ -19,6 +19,14 @@
 		{ name: 'Open items', path: '/open-items' },
 		{ name: 'Costs', path: '/costs' }
 	] as const;
+	// The pages are made at build time, when there's no query to read, so this waits for the browser.
+	let dev = $state(false);
+	$effect(() => {
+		dev = page.url.searchParams.has('dev');
+	});
+	const pages = $derived(PAGES.filter(({ path }) => dev || path !== '/open-items'));
+	const query = $derived(dev ? '?dev' : '');
+
 	const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 </script>
 
@@ -28,8 +36,8 @@
 
 <header>
 	<nav>
-		{#each PAGES as { name, path }}
-			<a href={resolve(path)} class={{ current: page.route.id === path }}>{name}</a>
+		{#each pages as { name, path } (path)}
+			<a href={resolve(path) + query} class={{ current: page.route.id === path }}>{name}</a>
 		{/each}
 	</nav>
 	<h1>{title}</h1>
