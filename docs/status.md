@@ -1,6 +1,6 @@
 # Status
 
-Last updated 2026-12-30. The current board is rev C. It has passed the computer checks, but nobody has built or reviewed it, so **don't order the board or stencil yet**. Rev A and rev B must never be ordered.
+Last updated 2026-12-31. The current board is rev C. It has passed the computer checks, but nobody has built or reviewed it, so **don't order the board or stencil yet**. Rev A and rev B must never be ordered.
 
 ## What rev C fixed
 
@@ -10,9 +10,10 @@ Last updated 2026-12-30. The current board is rev C. It has passed the computer 
 | The protection could trip as the GPS started | The battery brings its own protection board, so U3, Q1, R2, R3 and C13 are gone |
 | The charger allowed charging up to 60 °C | The BQ21040 stops at 45 °C, and its legs are visible after soldering |
 | Two supplies | One supply. The receiver sleeps in software standby, which costs about 18 µA. U7 and C27 are gone |
-| The first program can't be relied on to load over USB | An SWD probe is required, so BOOT0's R6 and TP6 are gone |
+| The probe pads were 1.4 mm apart, too close for a clip | Six pads 2.54 mm apart: the five probe signals and debug output (TP6). Debug input is a small pad beside them (TP7) |
+| BOOT0 had parts, but the controller ignores it at its factory setting | R6 and TP6 are gone. The first program goes in through an SWD probe |
 
-Checked by computer: 0 layout errors, 0 missing connections, all 168 connections match the circuit drawing, and all 191 stencil openings are above the 0.66 area ratio for clean paste release.
+Checked by computer: 0 layout errors, 0 missing connections, all 172 connections match the circuit drawing, and all 191 stencil openings are above the 0.66 area ratio for clean paste release.
 
 ## Open items
 
@@ -37,6 +38,10 @@ Settle these before ordering the board, case or cable plug. Antenna tuning is th
 | Case fit | Print samples, then test the fit and strap strength |
 | Sweat on the contacts | Test with salt water |
 | Stencil accuracy | Print the holder and check how accurately it lines the stencil up with the board. The stencil’s two 4 mm holes match its posts, so change both together |
+| Probe clip | TP1 to TP6 now fit a [6-pin clip](https://www.adafruit.com/product/5433) by calculation. Try a real one: its body has to clear the charger, which is up to 1.45 mm tall and starts about 0.5 mm from TP1, and its jaws have to close on a 0.4 mm board |
+| Debug serial port | Untested. ST's loader uses the same two pins (PB6 and PB7) as I2C, so keep the serial adapter quiet or unplugged during USB updates. Use 3.3 V logic, never 5 V |
+| Receiver and the USB loader | The receiver's output goes to PA3, which ST's loader also listens to as a serial port, and the receiver always has power. Its messages could make the loader choose serial over USB. Test whether holding GPS_RESET (PA1) low while the loader starts prevents this. A blank controller can't do that, so the other choice is to move the signal to a pin the loader doesn't use |
+| First program over USB | ST documents that a blank controller starts its USB loader at power-on ([RM0503](https://www.st.com/resource/en/reference_manual/rm0503-stm32u0-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), section 2.5.4), but this is untested. Loader V13.0 can crash if a blank controller is reset, and then needs a full power cycle ([AN2606](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf), section 95.3). Try it on a blank STM32U073 or STM32U083, such as a Nucleo-U083RC with its flash erased and then power-cycled. Until it works, plan on SWD |
 | Stock | Receiver and first-choice controller were out of stock in December 2026. For the 64 KB controller, check that the firmware fits |
 
 ## Open questions

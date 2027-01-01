@@ -1,5 +1,5 @@
 WATCH GPS CIRCUIT BOARD, REV C
-Draft of 30 December 2026. Nothing here has been built or measured.
+Draft of 31 December 2026. Nothing here has been built or measured.
 Ordering is on hold. See docs/status.md at the top of this repo.
 
 A qualified electronics engineer should check this board before you order it,
@@ -18,6 +18,7 @@ WHAT CHANGED FROM REV B
   The battery must have its own protection board. This board has none.
   One 3.1 V supply (U4). The receiver sleeps instead of losing its power.
   A charger with visible legs (U2, BQ21040) that stops above 45 C.
+  Probe pads 2.54 mm apart, to fit a 6-pin clip, and a debug serial port.
   Outline, contacts, magnets, screen connector and receiver haven't moved.
 Don't order rev A or rev B.
 
@@ -34,7 +35,7 @@ WHAT IS IN THIS FOLDER
 WHAT WAS CHECKED BY COMPUTER
   0 errors, 0 missing connections and 14 warnings in the layout check. The
   warnings are 12 tight gaps between parts and 2 clipped printed marks.
-  The circuit drawing and the board agree on all 168 connections.
+  The circuit drawing and the board agree on all 172 connections.
   These checks can't tell whether the circuit works or the parts' own
   drawings were read correctly.
 
@@ -66,8 +67,11 @@ CHECK THESE BEFORE ORDERING
 
 PRINTED MARKS
   White corner marks show where the GPS receiver and controller go, white dots
-  show pin 1, and two white rings show where the magnets go. The stencil has
-  no openings for C30 and C31, because those two spots stay empty at first.
+  show pin 1, including TP1 on the probe pads, and two white rings show where
+  the magnets go. A table in the empty area lists probe pads 1 to 7, which are
+  TP1 to TP7. Pads 1, 6 and 7 also have their numbers beside them, so the clip
+  goes on the right way round. The stencil has no openings for C30 and C31,
+  because those two spots stay empty at first.
 
 ORDER SETTINGS
   2 layers, 0.4 mm total thickness, gold finish (ENIG), 1 oz copper.
@@ -87,8 +91,15 @@ FIRST POWER-UP, BEFORE ANY BATTERY
 
 NOTES FOR THE SOFTWARE
   Load the first program with an SWD probe on TP1 to TP5: SWDIO, SWDCLK,
-  NRESET, +3V1 and GND. Later updates can use ST's built-in USB loader, if
-  the running program jumps to it.
+  NRESET, +3V1 and GND. +3V1 is for the probe's voltage sense pin only, so
+  power the board separately. A blank controller should also start ST's USB
+  loader at power-on, but this is untested.
+  Later updates can use ST's built-in USB loader, if the running program jumps
+  to it. The receiver's messages on PA3 could make the loader choose serial
+  over USB. See docs/status.md.
+  For debug messages, use USART1: TP6 is the watch's output (PB6) and TP7 its
+  input (PB7). Use a 3.3 V adapter, never 5 V, and keep it quiet or unplugged
+  during USB updates.
   Put the receiver in software standby between checks. Wake it with GPS_WAKE
   (PA0). Drive GPS_RESET (PA1) low or leave it floating, never high.
   The receiver has no clock crystal of its own. Send it the time at each
