@@ -1,6 +1,6 @@
 # Build guide
 
-Last updated 2026-12-31. This is for rev C, which nobody has built or reviewed. The dashboard's [build guide](https://gps-watch.vercel.app/build) shows the same steps in 3D.
+Last updated 2027-01-01. This is for rev D, which nobody has built or reviewed. The dashboard's [build guide](https://gps-watch.vercel.app/build) shows the same steps in 3D.
 
 ## Prepare
 
@@ -52,7 +52,8 @@ PA12 nylon, printed by MJF and dyed black. Metal or carbon-filled plastic would 
 ### Make the cable
 
 1. Check that the USB-C to micro-B cable carries data, then cut off the micro-B end.
-2. Solder its wires to the plug's four pins. The plug's shell is printed.
+2. Solder its wires to the four spring pins in the printed clip.
+3. Snap the clip on an empty case first. If its thin hook won't bend far enough, sand the hook's slope a little.
 
 ### Supplies
 
@@ -64,7 +65,7 @@ PA12 nylon, printed by MJF and dyed black. Metal or carbon-filled plastic would 
 - Heat-resistant tape
 - Isopropyl alcohol wipes
 - 22 mm quick-release band, with 1.5 mm bars and 0.8 mm tips
-- Four spring contact pins and two 3 × 4 mm N52 magnets, for the plug
+- Four spring contact pins, for the cable's clip
 
 ### Tools
 
@@ -132,7 +133,7 @@ Leave C30 and C31 empty.
 3. Warm up slowly, pass the melting point only briefly, and never go above 260 °C.
 4. Don't touch the board until the solder is solid again.
 
-> **No magnets and no battery yet.** Magnets weaken above 80 °C, and a battery must never be heated.
+> **No motor and no battery yet.** The motor isn't made for the hot plate, and a battery must never be heated.
 
 ### Look for bridges and gaps
 
@@ -159,14 +160,12 @@ Leave C30 and C31 empty.
 4. Put a little solder on the + and − battery pads too.
 5. Power the board from the bench supply outdoors, and wait for a position.
 
-### Glue in the magnets
+### Fit the motor
 
-1. Let the two magnets snap together, then mark the top face of each one as you pull them apart.
-2. Glue one inside its white ring with the mark up, and the other with the mark down.
-3. Use plastic tweezers, and keep the upper magnet off the sensor just above it.
-4. Check both against the cable's plug before you glue the plug's own magnets.
-
-> **Keep loose magnets away from children.** Swallowed magnets are dangerous.
+1. Peel the motor's tape and stick it inside the white ring, wires toward the two small pads. Don't let it touch the charger.
+2. Trim the two wires, and strip about 1 mm.
+3. Solder the plus wire to +, then the other to −. The motor's data sheet shows which is which.
+4. Power the board from the bench supply and run the motor from the firmware.
 
 ## Assemble
 
@@ -199,7 +198,7 @@ Leave C30 and C31 empty.
 
 1. Unplug everything. Stand the board beside the case, with heat-resistant tape over the battery.
 2. Check plus and minus again with the meter, and keep the other wire's end taped.
-3. Solder − first, then +. Come in from the right and touch + for only a second or two, because a magnet sits less than 1 mm away.
+3. Solder − first, then +. Come in from above and keep the iron off the motor, which sits only 0.2 mm from the − pad.
 
 > **Never heat, bend or pierce the battery.** Do the first charge off your wrist, on a surface that won't burn, and stay with it.
 
@@ -218,7 +217,9 @@ Leave C30 and C31 empty.
 ### Attach the cable
 
 1. Wipe the sweat off the contacts.
-2. Bring the plug to the four gold contacts. The magnets pull it into place, and push it away if it's backwards.
+2. Hook the clip's stiff side into the notch on the left, seen from the front.
+3. Press the other side until its thin hook snaps in. It fits only one way round.
+4. To take it off, squeeze the lever beside the thin hook.
 
 ### Look after it
 

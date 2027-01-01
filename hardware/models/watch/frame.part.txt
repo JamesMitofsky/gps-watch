@@ -9,7 +9,8 @@ part "Frame" {
 
   param case_w = 32.4 mm in 32..40 mm "Case width"
   param case_h = 36.5 mm in 36..44 mm "Case height"
-  param depth = 3.3 mm in 3.2..6 mm "Frame depth, without the back"
+  // why: 0.2 mm deeper than before, for the vibration motor. The battery gets the same extra room to swell.
+  param depth = 3.5 mm in 3.4..6 mm "Frame depth, without the back"
   // why: the print service asks for at least 1 mm, and prints can come out 0.3 mm off.
   param wall = 1.2 mm in 1..2 mm "Wall thickness"
   param corner = 2 mm in 0.5..2.2 mm "Corner radius"
@@ -93,17 +94,20 @@ part "Frame" {
   ledge_corner = fillet(edges(ledges.end, window.walls, concave), 0.4 mm)
   brace_corner = fillet(edges(low_braces.start, window.walls, concave), 0.4 mm)
 
-  // Room for the lower magnet, which is taller than the gap behind the brace.
-  sketch magnet_room_plan on xz(-0.95 mm) { room = circle(d: 3.6 mm, center: [-12.8 mm, 4.0 mm]) }
-  magnet_room = cut(magnet_room_plan, depth: 0.5 mm)
+  // Small notch in each long side, at the front. why: the cable's clip hooks in here, so it can only go on in one place and one way round.
+  sketch clip_notch_plan on xz {
+    left = rect(0.5 mm, 5 mm, center: [-case_w / 2 + 0.25 mm, 7.7 mm])
+    right = rect(0.5 mm, 5 mm, center: [case_w / 2 - 0.25 mm, 7.7 mm])
+  }
+  clip_notches = cut(clip_notch_plan, depth: 0.8 mm)
 
   // Slot for the antenna strip, open to the back. It runs up the right side and round the top corner.
   // why: the strip is 0.13 mm thick, but a printed slot must be about 0.5 mm wide or powder stays in it.
-  sketch strip_plan on xz(-1.7 mm) {
+  sketch strip_plan on xz(-1.9 mm) {
     side = polygon([[14.65 mm, 12.8 mm], [15.15 mm, 12.8 mm], [15.15 mm, 35 mm], [14.65 mm, 35 mm]])
     top_run = polygon([[8.5 mm, 34.5 mm], [15.15 mm, 34.5 mm], [15.15 mm, 35 mm], [8.5 mm, 35 mm]])
   }
-  antenna_slot = cut(strip_plan, depth: depth - 1.7 mm)
+  antenna_slot = cut(strip_plan, depth: depth - 1.9 mm)
 
   // Shallow step that the cover film sits on.
   sketch film_plan on xz { step = rect(27 mm, 0.65 mm, center: [0, 2.325 mm]) }

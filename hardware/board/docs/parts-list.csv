@@ -6,8 +6,8 @@ D2,Spark protection for charging,TPD1E10B06,TPD1E10B06DPYR,1,5
 U2,Battery charger,BQ21040,BQ21040DBVT,1,5
 R1,Resistor,17.4k 1%,RC0402FR-0717K4L,1,5
 TH1,Temperature sensor,10k NTC B3380,NCU15XH103F60RC,1,5
-R7 R8,Resistor,470k,RC0402FR-07470KL,2,10
-C14 C23 C24 C29,Capacitor,0.1uF 25V,GRM155R71E104KE14J,4,20
+R7 R8 R9,Resistor,470k,RC0402FR-07470KL,3,15
+C14 C23 C24 C29 C32,Capacitor,0.1uF 25V,GRM155R71E104KE14J,5,25
 U4,3.1 V supply,TPS7A0231,TPS7A0231PDQNR,1,5
 R4 R5,Resistor,4.7M,RC0402FR-074M7L,2,10
 U5,Controller,STM32U073,STM32U073KCU6 or STM32U073K8U6,1,5
@@ -17,5 +17,7 @@ C26,Capacitor,4.7uF 6.3V,GRM155R60J475ME47D,1,5
 U6,GPS receiver,MIA-M10Q,MIA-M10Q-00B,1,5
 L1,"Antenna tuning, series","0R, tune",RC0402JR-070RL,1,5
 C30 C31,Antenna tuning,leave empty at first,chosen while trimming the antenna,0,0
--,"Magnet, 3 mm across, 2 mm tall, N52",,,2,10
+Q2,Motor switch,DMG1012T,DMG1012T-7,1,5
+D3,Motor spike guard,PMEG3002AEB,"PMEG3002AEB,115",1,5
+M1,Vibration motor,"8 x 2.1 mm, 30 mA",VCLP0820B004L,1,5
 BT1 BT2,Battery with its own protection board,70 mAh,LP222025,1,5

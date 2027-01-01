@@ -8,8 +8,8 @@ Hardware for a thin GPS watch. Read `docs/spec.md`, `docs/decisions.md` and `doc
 - Costs are public. Keep them in `docs/costs.md`, and never in the spec.
 - It covers the GPS watch only. A separate Bluetooth version exists, and its designs don't belong here.
 - Treat entries in `docs/decisions.md` as settled. If a task conflicts with one, say so and ask before going against it.
-- Rev C is the current watch and board. Never suggest ordering rev A or rev B.
-- Don't tell anyone to order the rev C board or stencil while `docs/status.md` says to hold.
+- Rev D is the current watch and board. Never suggest ordering rev A, rev B or rev C.
+- Don't tell anyone to order the rev D board or stencil while `docs/status.md` says to hold.
 - Nothing has been built. Label numbers as calculated, estimated or measured.
 
 ## Dashboard

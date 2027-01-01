@@ -52,9 +52,14 @@ test('the modeled parts have the sizes in the spec', () => {
 	expect(specValue(spec, 'Main components', 'Battery')).toContain(
 		`${rounded(battery[2])} × 20 × ${rounded(battery[0])} mm`
 	);
-	const [diameter, , tall] = watch.magnets.size;
-	expect(specValue(spec, 'Magnetic cable', 'Magnets in the watch')).toContain(
+	const [diameter, , tall] = watch.motor.size;
+	expect(specValue(spec, 'Main components', 'Vibration motor')).toContain(
 		`${rounded(diameter, 1)} × ${rounded(tall)} mm`
+	);
+	const motor = board.parts.find(({ ref }) => ref === 'M1')!;
+	expect([...motor.size, motor.tall]).toEqual([rounded(diameter, 1), rounded(diameter, 1), rounded(tall)]);
+	expect(specValue(spec, 'Watch requirements', 'Case size')).toContain(
+		`${rounded(watch.case.size[2], 1)} mm thick`
 	);
 	expect(specValue(spec, 'Main components', 'Antenna strip')).toContain(
 		`mm thick, cut to ${rounded(watch.antenna.size[2])} ×`
@@ -98,5 +103,5 @@ test('every step in the build guide has a scene, and the numbers in it are right
 	const points = board.spots
 		.filter(({ ref }) => soldered.has(ref))
 		.reduce((sum, { pads }) => sum + pads.length, 0);
-	expect([board.parts.length, points]).toEqual([36, 191]);
+	expect([board.parts.length, points]).toEqual([41, 202]);
 });

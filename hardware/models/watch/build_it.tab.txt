@@ -13,6 +13,14 @@
    "count": 1
   },
   {
+   "name": "Vibration motor, 8 mm",
+   "parts": [
+    "motor.part"
+   ],
+   "note": "Vybronics VCLP0820B004L. Other 8 mm motors draw far more current than this battery should give.",
+   "count": 1
+  },
+  {
    "name": "Double-sided tape, about 0.06 mm thick",
    "note": "3M 467MP or similar. Holds the support sheet and the battery."
   },
@@ -40,12 +48,13 @@
    "count": 1
   },
   {
-   "name": "Spring contact pins and N52 magnets",
-   "note": "Four pins and two magnets 3 mm across and 4 mm long, for the cable's plug.\nNobody sells this exact plug, so its shell is printed."
+   "name": "Spring contact pins",
+   "note": "Mill-Max 0906 type, for the cable's clip.\nNobody sells this exact clip, so it's printed in PA12 nylon.",
+   "count": 4
   },
   {
    "name": "USB-C to micro-B cable to cut",
-   "note": "Check that it carries data before you cut it.\nCut off the micro-B end, and solder the wires to the plug's four pins.\nIts USB-C plug holds a resistor that a computer looks for."
+   "note": "Check that it carries data before you cut it.\nCut off the micro-B end, and solder the wires to the clip's four pins.\nIts USB-C plug holds a resistor that a computer looks for."
   }
  ],
  "tools": [
@@ -138,7 +147,7 @@
  "steps": [
   {
    "title": "Solder the board",
-   "note": "Spread paste through the stencil and place the 36 parts.\nThe soldering map shows where each one goes and which way round.\nHeat it on a hot plate, then look for bridges with a magnifier.",
+   "note": "Spread paste through the stencil and place the 40 small parts.\nThe soldering map shows where each one goes and which way round.\nHeat it on a hot plate, then look for bridges with a magnifier.",
    "moves": [
     {
      "add": "receiver",
@@ -190,11 +199,11 @@
    ]
   },
   {
-   "title": "Glue in the magnets",
-   "note": "Hold each one to the cable's plug first to find which side pulls.\nThe two must face opposite ways, or the cable can go on backwards.\nLet the glue set before the battery comes near.",
+   "title": "Fit the motor",
+   "note": "Do this after the hot plate, because the motor isn't made for it.\nPeel its tape and stick it inside the printed circle, wires toward the two small pads.\nTrim its two wires, then solder plus to plus. Its data sheet shows which wire is which.",
    "moves": [
     {
-     "add": "magnets",
+     "add": "motor",
      "on": "board",
      "from": "-y",
      "up": "-y",
@@ -204,7 +213,7 @@
    "show": [
     "board",
     "antenna",
-    "magnets"
+    "motor"
    ]
   },
   {
@@ -322,7 +331,7 @@
   },
   {
    "title": "Attach the cable",
-   "note": "Bring the plug to the four gold contacts.\nThe magnets should pull it into place, and push it away if it's backwards.\nWipe sweat off the contacts first.",
+   "note": "Hook the clip's stiff side into the notch on the left, seen from the front.\nPress the other side until its thin hook snaps into the right notch. It fits only one way round.\nTo take it off, squeeze the lever. Wipe sweat off the contacts first.",
    "moves": [
     {
      "add": "cable_plug",
@@ -334,7 +343,7 @@
   },
   {
    "title": "Look after it",
-   "note": "Take the watch off to charge it, because the plug sits on the back.\nKeep it out of water. The case has no tested seal.\nIf the back lifts or bulges, stop using it and don't charge it."
+   "note": "Take the watch off to charge it, because the clip sits on the back.\nKeep it out of water. The case has no tested seal.\nIf the back lifts or bulges, stop using it and don't charge it."
   }
  ],
  "flexible": [

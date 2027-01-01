@@ -1,5 +1,5 @@
-WATCH GPS CIRCUIT BOARD, REV C
-Draft of 30 December 2026. Nothing here has been built or measured.
+WATCH GPS CIRCUIT BOARD, REV D
+Draft of 1 January 2027. Nothing here has been built or measured.
 Ordering is on hold. See docs/status.md at the top of this repo.
 
 A qualified electronics engineer should check this board before you order it,
@@ -7,19 +7,20 @@ and above all the battery and charging circuit before anyone wears it.
 
 WHAT IT IS
 The board is also the back of the watch. All parts sit on the inside face. The
-outside face, against the skin, has only four gold contacts for the magnetic
-cable, two by two, between two hidden magnets. Seen from inside: power is top
+outside face, against the skin, has only four gold contacts for the clip-on
+cable, two by two. Seen from inside: power is top
 right, ground top left, data minus bottom right, data plus bottom left.
 There is no Bluetooth or Wi-Fi. The time comes from the satellites.
 
-WHAT CHANGED FROM REV B
-  Two copper layers instead of four, with 0.3 mm holes, so it is easy to buy.
-  36 soldered parts instead of 44.
-  The battery must have its own protection board. This board has none.
-  One 3.1 V supply (U4). The receiver sleeps instead of losing its power.
-  A charger with visible legs (U2, BQ21040) that stops above 45 C.
-  Outline, contacts, magnets, screen connector and receiver haven't moved.
-Don't order rev A or rev B.
+WHAT CHANGED FROM REV C
+  A vibration motor (M1), switched by Q2 from controller pin 28 (PB5). D3 and
+  C32 catch its spikes, and R9 keeps it off while the controller starts.
+  No magnets. The motor takes their place, and the cable clips onto the case.
+  The charger (U2) and the small parts near it moved to make room.
+  41 soldered parts instead of 36.
+  Outline, contacts, screen connector, receiver, controller and antenna haven't
+  moved.
+Don't order rev A, rev B or rev C.
 
 WHAT IS IN THIS FOLDER
   watch-gps-gerbers-for-ordering.zip  what a board factory needs
@@ -32,9 +33,9 @@ WHAT IS IN THIS FOLDER
   kicad/                              the editable design, for KiCad 7 or later
 
 WHAT WAS CHECKED BY COMPUTER
-  0 errors, 0 missing connections and 14 warnings in the layout check. The
-  warnings are 12 tight gaps between parts and 2 clipped printed marks.
-  The circuit drawing and the board agree on all 168 connections.
+  0 errors, 0 missing connections and 28 warnings in the layout check. The
+  warnings are 25 tight gaps between parts and 3 clipped printed marks.
+  The circuit drawing and the board agree on all 180 connections.
   These checks can't tell whether the circuit works or the parts' own
   drawings were read correctly.
 
@@ -48,7 +49,7 @@ CHECK THESE BEFORE ORDERING
      above the 0.675k to 10.8k TI recommends, so the current may be less exact.
      Measure it before you connect a battery.
   3. Charger height. U2 is up to 1.45 mm tall and must stay clear of the
-     screen ribbon.
+     battery just above it. The model leaves about 0.2 mm.
   4. GPS receiver pads (U6, MIA-M10Q). All 53 pads match KiCad's official
      footprint, which cites u-blox's manual.
      The receiver soaks up moisture (level 3). Heat it within 7 days of opening
@@ -60,13 +61,16 @@ CHECK THESE BEFORE ORDERING
      wrist. All three weaken the signal. Try a mock-up on a wrist before you
      order anything. Then trim the strip while watching the receiver's own
      signal readings. L1, C30 and C31 are there if trimming isn't enough.
-  7. The case and cable. The magnets should pull about 1.3 to 1.9 times as hard
-     as the pins push, by calculation. Pull, line-up, skin contact and sweat
-     on the contacts are all untested.
+  7. Motor. It should draw about 30 mA at 3 V, and 50 mA at most as it starts.
+     By estimate its buzz is close to the weakest a wrist can feel, so try a
+     real one on a wrist first. It sits about 0.14 mm from the charger and
+     0.2 mm from the minus battery pad.
+  8. The case and cable. The clip's grip, line-up, skin contact and sweat on
+     the contacts are all untested.
 
 PRINTED MARKS
   White corner marks show where the GPS receiver and controller go, white dots
-  show pin 1, and two white rings show where the magnets go. The stencil has
+  show pin 1, and a white ring shows where the motor goes. The stencil has
   no openings for C30 and C31, because those two spots stay empty at first.
 
 ORDER SETTINGS
@@ -75,7 +79,7 @@ ORDER SETTINGS
   Ask for plugged and covered vias, because the outside touches skin.
   Steel stencil: order it on its own from
   ../stencil/watch-gps-stencil-for-ordering.zip,
-  0.08 mm thick, 100 x 100 mm. A rev B stencil doesn't fit this board. Two 4 mm
+  0.08 mm thick, 100 x 100 mm. A rev B or rev C stencil doesn't fit this board. Two 4 mm
   holes in it fit the posts on the printed stencil holder.
 
 FIRST POWER-UP, BEFORE ANY BATTERY
@@ -83,7 +87,7 @@ FIRST POWER-UP, BEFORE ANY BATTERY
   2. Connect it to the battery pads, plus to plus.
   3. TP4 should read about 3.1 V. If the supply hits its limit, stop.
   4. Load a first program with the probe.
-  5. Only then try the magnetic cable, and connect the battery last.
+  5. Only then try the cable, and connect the battery last.
 
 NOTES FOR THE SOFTWARE
   Load the first program with an SWD probe on TP1 to TP5: SWDIO, SWDCLK,
@@ -93,4 +97,6 @@ NOTES FOR THE SOFTWARE
   (PA0). Drive GPS_RESET (PA1) low or leave it floating, never high.
   The receiver has no clock crystal of its own. Send it the time at each
   start, or it takes longer to find its position.
-  Don't redraw the screen while the receiver is searching.
+  Don't redraw the screen or run the motor while the receiver is searching.
+  Drive MOTOR (PB5, TIM3_CH2) with pulses so the motor averages about 3 V. It
+  runs straight from the battery, which reaches 4.2 V, and its limit is 4.0 V.

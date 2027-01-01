@@ -6,11 +6,11 @@ import { loadParts } from './gltf.ts';
 import { setLabel } from './viewer.ts';
 
 /** How far the board's bottom edge and its parts side sit from the CAD model's zero, in mm. */
-const BOARD = { bottom: 1.35, depth: 3.3 };
+export const BOARD = { bottom: 1.35, depth: 3.5 };
 
 /**
  * The watch's pieces, standing up with the screen toward +Z. All come from the CAD model except the
- * circuit board, which is drawn from its KiCad file so it can't fall behind.
+ * circuit board and its motor, which are drawn from the KiCad file so they can't fall behind.
  */
 export async function watchParts(board: Board) {
 	const part = await loadParts(modelUrl);
@@ -25,7 +25,6 @@ export async function watchParts(board: Board) {
 		lowerBar: part('bar_lower'),
 		battery: part('battery'),
 		antenna: part('antenna'),
-		magnets: part('magnets'),
 		board: new Group().add(back),
 		cable: part('cable_plug')
 	};
@@ -48,9 +47,8 @@ const LAYERS: Record<WatchPart, { title: string; travel: [x: number, y: number, 
 	lowerBar: { title: 'Quick-release bar', travel: [0, -7, 0] },
 	battery: { title: 'Battery, with its protection board', travel: [0, 0, -9] },
 	antenna: { title: 'GPS antenna', travel: [0, 0, -9] },
-	magnets: { title: 'Magnets for the cable', travel: [0, 0, -15] },
 	board: { title: 'Circuit board and back', travel: [0, 0, -21] },
-	cable: { title: 'Magnetic cable', travel: [0, 0, -24] }
+	cable: { title: 'Clip-on cable', travel: [0, 0, -24] }
 };
 
 export async function watchModel(board: Board): Promise<WatchModel> {

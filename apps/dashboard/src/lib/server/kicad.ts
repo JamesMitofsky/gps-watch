@@ -102,8 +102,11 @@ function joinOutline(pieces: Point[][]): Point[] {
 
 /** Part heights in mm, by footprint. The board file doesn't hold them. */
 const HEIGHTS: [footprint: RegExp, tall: number][] = [
+	[/VibrationMotor/, 2.1],
 	[/SOT-23-6/, 1.45],
 	[/MIA-M10Q|FH34SRJ/, 1],
+	[/SOT-523/, 0.8],
+	[/SOD-523/, 0.65],
 	[/UFQFPN|SOT-553/, 0.6],
 	[/DPY0002A|X2SON/, 0.4],
 	[/[RL]_0402/, 0.35]
@@ -200,9 +203,10 @@ function referenceOf(footprint: Expr): string {
 function readPart(footprint: Expr, listed: ListedPart, toBoard: Transform): BoardPart | null {
 	const side = text(footprint, 'layer') === 'B.Cu' ? 'back' : 'front';
 	const fab = side === 'back' ? 'B.Fab' : 'F.Fab';
-	const points = all(footprint, 'fp_line', 'fp_rect', 'fp_arc')
-		.filter((shape) => text(shape, 'layer') === fab)
-		.flatMap((shape) => strokePoints(shape)!);
+	const shapes = all(footprint, 'fp_line', 'fp_rect', 'fp_arc').filter(
+		(shape) => text(shape, 'layer') === fab
+	);
+	const points = shapes.flatMap((shape) => strokePoints(shape)!);
 	if (!points.length) return null;
 
 	const xs = points.map(([x]) => x);
@@ -220,7 +224,8 @@ function readPart(footprint: Expr, listed: ListedPart, toBoard: Transform): Boar
 		angle,
 		size: [round(right - left), round(bottom - top)],
 		tall: HEIGHTS.find(([name]) => name.test(String(footprint[1])))?.[1] ?? DEFAULT_HEIGHT,
-		side
+		side,
+		isRound: shapes.every(([kind]) => kind === 'fp_arc')
 	};
 }
 

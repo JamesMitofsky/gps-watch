@@ -1,13 +1,16 @@
 ** Drc report for kicad/watch_gps.kicad_pcb **
-** Created on 2026-12-30 17:17:37 **
+** Created on 2027-01-01 15:15:03 **
 
-** Found 14 DRC violations **
+** Found 28 DRC violations **
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(-1.3000 mm, -1.5100 mm): Polygon on F.Silkscreen
+    @(-0.7000 mm, -0.9000 mm): Polygon on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(96.8000 mm, 91.6500 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(92.8500 mm, 94.8200 mm): Footprint Text '+' of M1
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
     @(112.9000 mm, 87.2500 mm): Footprint L1
@@ -18,7 +21,7 @@
     @(112.4200 mm, 88.6000 mm): Footprint C30
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(103.7000 mm, 93.6500 mm): Footprint C14
+    @(103.6900 mm, 93.6400 mm): Footprint C14
     @(101.9500 mm, 93.6500 mm): Footprint R5
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
@@ -34,28 +37,80 @@
     @(114.3500 mm, 94.5500 mm): Footprint C22
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
+    @(99.5600 mm, 95.0500 mm): Footprint R7
+    @(100.4900 mm, 95.0400 mm): Footprint R8
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(88.0000 mm, 87.2000 mm): Footprint BT2
+    @(89.1000 mm, 92.2700 mm): Footprint M1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(95.0900 mm, 90.1400 mm): Footprint R1
+    @(94.8500 mm, 92.1000 mm): Footprint D1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
     @(113.2000 mm, 95.3000 mm): Footprint Y1
     @(114.3500 mm, 94.5500 mm): Footprint C22
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(91.9500 mm, 94.5500 mm): Footprint U2
-    @(94.4000 mm, 92.6000 mm): Footprint C9
+    @(100.2000 mm, 93.6500 mm): Footprint R4
+    @(100.4900 mm, 95.0400 mm): Footprint R8
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(91.9500 mm, 94.5500 mm): Footprint U2
-    @(90.4000 mm, 92.0000 mm): Footprint D1
+    @(91.1500 mm, 86.8700 mm): Footprint U2
+    @(92.6000 mm, 88.9000 mm): Footprint D2
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
-    @(91.9500 mm, 94.5500 mm): Footprint U2
-    @(89.5000 mm, 94.5000 mm): Footprint C10
+    @(91.1500 mm, 86.8700 mm): Footprint U2
+    @(100.0000 mm, 86.1000 mm): Footprint J2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(91.1500 mm, 86.8700 mm): Footprint U2
+    @(88.2000 mm, 85.6500 mm): Footprint TH1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(91.1500 mm, 86.8700 mm): Footprint U2
+    @(89.1000 mm, 92.2700 mm): Footprint M1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(92.6000 mm, 88.9000 mm): Footprint D2
+    @(100.0000 mm, 86.1000 mm): Footprint J2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(92.6000 mm, 88.9000 mm): Footprint D2
+    @(89.1000 mm, 92.2700 mm): Footprint M1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(94.0500 mm, 90.1500 mm): Footprint C9
+    @(94.8500 mm, 92.1000 mm): Footprint D1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(96.3000 mm, 90.2500 mm): Footprint C1
+    @(94.8500 mm, 92.1000 mm): Footprint D1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(94.8500 mm, 92.1000 mm): Footprint D1
+    @(94.7500 mm, 94.0000 mm): Footprint Q2
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
     @(96.6000 mm, 92.1000 mm): Footprint C12
     @(97.8000 mm, 92.1000 mm): Footprint U4
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: warning
+    @(86.0500 mm, 87.2500 mm): Footprint BT1
+    @(85.5000 mm, 88.9300 mm): Footprint C10
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
     @(97.8000 mm, 92.1000 mm): Footprint U4
     @(99.0000 mm, 92.1000 mm): Footprint C11
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(94.7500 mm, 94.0000 mm): Footprint Q2
+    @(96.5000 mm, 94.7000 mm): Footprint D3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: warning
+    @(85.5000 mm, 88.9300 mm): Footprint C10
+    @(89.1000 mm, 92.2700 mm): Footprint M1
 
 ** Found 0 unconnected pads **
 

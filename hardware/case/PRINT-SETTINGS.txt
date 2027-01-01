@@ -1,12 +1,15 @@
 Watch GPS case, first printed version
 
-Revision:   C, always the same as the board
+Revision:   D, always the same as the board
 Material:   PA12 nylon (PA12-HP), printed by MJF
 Color:      black, dyed
 Quantity:   3 (one to wear, one spare, one for a pull test)
 File:       watch-gps-case.stl or watch-gps-case.step, in millimeters
-Size:       32.4 x 3.7 x 43.75 mm
+Size:       32.4 x 3.9 x 43.75 mm
 Don't use:  metal, metallic paint, or carbon-filled plastic. They would block the GPS signal.
+
+The cable's clip isn't ready to print, because its pin and wire holes aren't drawn yet.
+hardware/models/watch/cable_plug.part.txt has its shape.
 
 The four 0.9 mm band holes are smaller than print services promise.
 Tell the service that you will drill them yourself, so it doesn't reject the file.

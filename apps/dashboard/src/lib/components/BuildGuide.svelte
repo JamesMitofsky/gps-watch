@@ -13,7 +13,7 @@
 	const CHAPTERS = { prepare: 'Prepare', solder: 'Solder', assemble: 'Assemble' };
 	type Chapter = keyof typeof CHAPTERS;
 	const [TINY, CHIPS, BIG, CHECK, TEST] = [3, 4, 5, 7, 8];
-	const SAVED = 'watch-gps-placed-c';
+	const SAVED = 'watch-gps-placed-d';
 
 	let chapter = $state<Chapter>('solder');
 	let index = $state(0);
@@ -62,7 +62,9 @@
 		readHash();
 		Promise.all([fetchBoard(), import('../models/guide/parts.ts')]).then(([board, kinds]) => {
 			({ isTiny, isBig, isSymmetric } = kinds);
-			parts = board.parts.toSorted((a, b) => byRef(a.ref, b.ref));
+			parts = board.parts
+				.filter((part) => !kinds.isLate(part))
+				.toSorted((a, b) => byRef(a.ref, b.ref));
 		});
 	});
 

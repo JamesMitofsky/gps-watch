@@ -2,6 +2,14 @@
 
 Newest first. When a decision changes, add a new entry and mark the old one as replaced, so the reasoning stays readable. Proposals belong in [status.md](status.md) until they are agreed.
 
+## 2027-01-01: Add a vibration motor, and clip the cable on
+
+The watch gets a motor. The only space tall enough for one is where the magnets were, and the motor's maker says to keep it away from magnets, so the magnets go and a printed clip holds the cable instead. The four contacts stay where they are. The case gets 0.2 mm thicker, at 3.9 mm.
+
+The motor is the Vybronics VCLP0820B004L because it runs on about 30 mA. Ordinary 8 mm coin motors take about 80 mA and need up to 120 mA to start, which is more than one seller allows for this battery. The stronger ones are 10 mm wide, or taller and need a driver chip.
+
+This is rev D of the watch and board. It replaces rev C, and the magnets in the 2026-12-28 entry about the cable.
+
 ## 2027-01-01: The watch face is set in Plantin
 
 The words on the face use Plantin MT Pro from Adobe Fonts, in every picture and model of the watch that shows them. This replaces a bold sans serif. The font file can't be shared, so the repo holds only the shapes of the words shown, in `hardware/models/watch/face_text.svg.txt`.
@@ -35,6 +43,8 @@ The screen should be very thin and close to square, and readable without a backl
 The watch needs to know where it is, but not continuously.
 
 ## 2026-12-28: Charge and transfer data through a magnetic cable
+
+*Partly replaced on 2027-01-01: the cable now clips on.*
 
 The contacts are built into the back of the board. They are not to be traded for a USB port, and a cable was chosen over a dock.
 

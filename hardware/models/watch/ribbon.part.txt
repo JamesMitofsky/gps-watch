@@ -9,7 +9,7 @@ part "Screen ribbon" {
   param wide = 12.5 mm in 12..13 mm "Ribbon width"
   // Round the glass, over the small parts on the board, and into the connector.
   sketch side_view on yz {
-    strip = stroke([0.34 mm, 5.3 mm], line([0.34 mm, 3.3 mm]), arc([1.84 mm, 3.3 mm], center: [1.09 mm, 3.3 mm], way: ccw), line([2.3 mm, 5.2 mm]), line([2.3 mm, 9 mm]), line([2.8 mm, 10.28 mm]), width: 0.12 mm)
+    strip = stroke([0.34 mm, 5.3 mm], line([0.34 mm, 3.3 mm]), arc([1.84 mm, 3.3 mm], center: [1.09 mm, 3.3 mm], way: ccw), line([2.5 mm, 5.6 mm]), line([2.5 mm, 9 mm]), line([3 mm, 10.28 mm]), width: 0.12 mm)
   }
   ribbon = extrude(side_view, wide, both: true)
 

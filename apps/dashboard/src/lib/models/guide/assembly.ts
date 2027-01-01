@@ -1,6 +1,6 @@
 import { CatmullRomCurve3, Group, TubeGeometry, Vector3, type Object3D } from 'three';
 import type { Board } from '../../types.ts';
-import { watchParts, type WatchPart } from '../watch.ts';
+import { BOARD, watchParts, type WatchPart } from '../watch.ts';
 import { Stage, ease, matte, solid, type Tag } from './stage.ts';
 
 type Offset = [x: number, y: number, z: number];
@@ -19,7 +19,7 @@ interface Step {
 }
 
 const FRONT: WatchPart[] = ['case', 'screen', 'ribbon'];
-const BACK: WatchPart[] = ['board', 'magnets', 'antenna'];
+const BACK: WatchPart[] = ['board', 'antenna'];
 const CLOSED: WatchPart[] = [...FRONT, 'cover', 'battery', ...BACK];
 
 /** In the same order as the steps under "Assemble" in docs/build-guide.md. */
@@ -40,7 +40,7 @@ export const ASSEMBLY_STEPS: Step[] = [
 		moves: { upperBar: [0, 12, 0], lowerBar: [0, -12, 0] },
 		up: 'front'
 	},
-	// The CAD model holds the plug 8 mm away from the contacts.
+	// The CAD model holds the clip 8 mm away from the watch.
 	{
 		parts: [...CLOSED, 'upperBar', 'lowerBar', 'cable'],
 		moves: { cable: [0, 0, -12] },
@@ -48,12 +48,12 @@ export const ASSEMBLY_STEPS: Step[] = [
 	},
 	{ parts: [...CLOSED, 'upperBar', 'lowerBar'], up: 'front' }
 ];
-const PLUG_GAP = 7.97;
+const CLIP_GAP = 8;
 
 /** Half the watch's height and thickness, so it turns about its middle. */
-const MIDDLE = { y: 19, z: -1.86 };
+const MIDDLE = { y: 19, z: -1.96 };
 /** Where the board lies when it's open: turned over, left of the case, with its skin side down. */
-const OPEN: Offset = [-36, 0, -3.7];
+const OPEN: Offset = [-36, 0, -3.9];
 
 function wires(ends: [plus: Offset[], minus: Offset[]]) {
 	return new Group().add(
@@ -97,10 +97,10 @@ export class Assembly extends Stage {
 			(BACK.includes(name as WatchPart) ? this.#back : watch).add(part);
 		}
 
-		// The board's own bottom edge is 1.35 mm above the CAD model's zero.
+		// The board's own bottom edge sits above the CAD model's zero.
 		const padOf = (ref: string): Offset => {
 			const [x, y] = board.spots.find((spot) => spot.ref === ref)!.pads[0].at;
-			return [OPEN[0] - x, y + 1.35, OPEN[2] + 3.3];
+			return [OPEN[0] - x, y + BOARD.bottom, OPEN[2] + BOARD.depth];
 		};
 		const [plus, minus] = [padOf('BT1'), padOf('BT2')];
 		this.#wires = {
@@ -118,7 +118,7 @@ export class Assembly extends Stage {
 		const lying = new Group().add(this.#turning);
 		lying.rotation.x = -Math.PI / 2;
 		this.scene.add(lying);
-		this.mat.position.y = -1.9;
+		this.mat.position.y = -2;
 	}
 
 	update(step: number, replay = false) {
@@ -148,7 +148,7 @@ export class Assembly extends Stage {
 			const left = 1 - ease((p - 0.15 - late) / 0.5);
 			part.position.set(from[0] * left, from[1] * left, from[2] * left);
 		}
-		this.#parts.cable.position.z += PLUG_GAP;
+		this.#parts.cable.position.z += CLIP_GAP;
 
 		const open = board === 'open' ? 1 : board === 'closes' ? 1 - ease((p - 0.2) / 0.7) : 0;
 		this.#back.rotation.y = open * Math.PI;

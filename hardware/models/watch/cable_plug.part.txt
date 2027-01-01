@@ -1,23 +1,46 @@
 partdown 3
-part "Magnetic cable" {
-  material "ABS"
+part "Clip-on cable" {
+  use case = part("frame.part")
+  material "PA12"
   color "#2b2d33"
-  made by print(process: "SLA")
-  // rough: a custom plug. Spring pins and magnets are standard parts, but nobody sells this exact plug.
-  param away = 8 mm in 0.05..20 mm "Distance from the watch"
-  let face = 3.72 mm + away
-  sketch body_plan on xz(-face - 5 mm) { outline = rect(6.2 mm, 13 mm, center: [-12.8 mm, 7.7 mm], corner: 2 mm) }
-  housing = extrude(body_plan, 5 mm)
-  // Spring pins, two by two between the magnets. Shown pressed in.
-  sketch pin_plan on xz(-face) { pins = repeat(circle(d: 0.9 mm), at: [[-11.7 mm, 8.8 mm], [-11.7 mm, 6.6 mm], [-13.9 mm, 6.6 mm], [-13.9 mm, 8.8 mm]]) }
-  pins = extrude(pin_plan, 0.03 mm)
-  sketch magnet_plan on xz(-face) { magnets = repeat(circle(d: 3 mm), at: [[-12.8 mm, 11.4 mm], [-12.8 mm, 4.0 mm]]) }
-  // N52 discs, 3 mm across and 4 mm long, flush with the face.
-  magnets = cut(magnet_plan, depth: 0.05 mm)
+  made by print(process: "MJF")
+  or made by print(process: "SLS")
+  // rough: a custom clip. Only its spring pins are a standard part, and nobody has printed or tried it.
+  param away = 8 mm in 0..20 mm "Distance from the watch"
+  // why: thin enough to bend over the edge without staying bent.
+  param arm = 1.1 mm in 0.8..1.8 mm "Spring arm thickness"
+  param room = 0.15 mm in 0.05..0.4 mm "Gap to the case"
+
+  let back = case.depth + 0.4 mm + room + away
+  let side = case.case_w / 2 + room
+  let mid_z = 7.7 mm
+
+  // Bar across the back. why: the pins push at one end, so the far hook has to hold that end down, or the clip would tip off.
+  // It stands 0.2 mm further off than the pins' block, so it can bow as the thin hook opens.
+  sketch bar_plan on yz(-side - 1.75 mm) { section = rect(2 mm, 7 mm, center: [back + 1.2 mm, mid_z], corner: 0.6 mm) }
+  bar = extrude(bar_plan, 2 * side + 1.75 mm + arm)
+
+  // Block that holds the four spring pins and the cable's end.
+  sketch block_plan on xz(-back - 5 mm) { block = rect(6.6 mm, 7.2 mm, center: [-12.8 mm, mid_z], corner: 1.5 mm) }
+  block = extrude(block_plan, 5 mm)
+
+  // The stiff hook goes in first, at the pins' end.
+  sketch left_hook_plan on xy(mid_z - 2.3 mm) { hook = polygon([[-side - 1.75 mm, back + 1.5 mm], [-side - 1.75 mm, away - 1 mm], [-side - 0.25 mm, away - 1 mm], [-side + 0.55 mm, away - 0.2 mm], [-side + 0.55 mm, away + 0.65 mm], [-side, away + 0.65 mm], [-side, back + 1.5 mm]]) }
+  left_hook = extrude(left_hook_plan, 4.6 mm)
+
+  // The thin hook bends out and snaps in. Its tail is a lever: squeeze that inward to let go.
+  sketch right_hook_plan on xy(mid_z - 2.3 mm) { hook = polygon([[side + arm, back + 7 mm], [side + arm, away - 1 mm], [side + 0.25 mm, away - 1 mm], [side - 0.55 mm, away - 0.2 mm], [side - 0.55 mm, away + 0.65 mm], [side, away + 0.65 mm], [side, back + 7 mm]]) }
+  right_hook = extrude(right_hook_plan, 4.6 mm)
+
+  // Spring pins, two by two, in line with the watch's gold contacts. Shown pressed in.
+  sketch pin_plan on xz(-back) { pins = repeat(circle(d: 0.9 mm), at: [[-11.7 mm, 8.8 mm], [-11.7 mm, 6.6 mm], [-13.9 mm, 6.6 mm], [-13.9 mm, 8.8 mm]]) }
+  pins = extrude(pin_plan, room - 0.03 mm)
+
   // Start of the cable, which ends in an ordinary USB plug.
-  sketch cord_plan on yz(-15.9 mm) { cord = circle(d: 2.8 mm, center: [face + 2.5 mm, 7.7 mm]) }
+  sketch cord_plan on yz(-15.8 mm) { cord = circle(d: 2.8 mm, center: [back + 3.5 mm, mid_z]) }
   cord = extrude(cord_plan, 22 mm, down: true)
   color pins "#e0b84a"
-  color magnets.floor "#c3c8d0"
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Hooks on their sides, so the layers run along them.
+  frame print_bed = place(left_hook.start, at: [0, 0])
 }

@@ -7,7 +7,7 @@ part "GPS antenna strip" {
 
   // Metal strip in the case wall, soldered to the board near its lower end. why: in the wall it takes no space on the front, so there's no chin.
   // rough: cut long on purpose. It's trimmed on the finished watch, while the receiver reports how strong the signal is.
-  sketch plan on xz(-3.3 mm) {
+  sketch plan on xz(-3.5 mm) {
     side = polygon([[14.845 mm, 11.6 mm], [14.972 mm, 11.6 mm], [14.972 mm, 34.772 mm], [14.845 mm, 34.772 mm]])
     top_run = polygon([[-8 mm, 34.645 mm], [14.972 mm, 34.645 mm], [14.972 mm, 34.772 mm], [-8 mm, 34.772 mm]])
     outline = side + top_run

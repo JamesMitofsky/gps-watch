@@ -1,6 +1,6 @@
 {
  "title": "10 kg pull to wrist",
- "format": "5.161",
+ "format": "5.163",
  "target": 1,
  "body": "case",
  "inputs": [
@@ -10,15 +10,15 @@
  ],
  "partMaterial": "PA12",
  "madeFor": {
-  "loads": "source=dxsvt4b2166136261;axis=z;parts=dm310,1,1 ia7ze,1,0 j30qi,1,1 msnhz,1,1 qusya,1,1 stak5,1,1 syq3g,1,1 uxot7,1,1 w3ryk,1,1 wm4bf,1,1 xjvis,1,1 zmcdp,2,2;dm310:contact=-16.2,16.2,-8,15 0,3.7,1.8,3.3 -3,40.8,11.6,34.8;j30qi:contact=-16.2,16.2,-14.8,14.8 0,3.7,0,0.2 -3,40.8,2,5.5;msnhz:contact=-16.2,16.2,-14.3,-11.3 0,3.7,1.3,3.3 -3,40.8,2.5,12.9;qusya:contact=-16.2,16.2,-16,16 0,3.7,1.9,3.7 -3,40.8,1.4,36;stak5:contact=-16.2,16.2,-12.5,12.5 0,3.7,0.9,3 -3,40.8,9.8,34.3;syq3g:contact=-16.2,16.2,-14.7,14.7 0,3.7,0,0.8 -3,40.8,3.2,34.9;uxot7:contact=-16.2,16.2,-7,7 0,3.7,2.3,3.3 -3,40.8,10.3,14.1;w3ryk:contact=-16.2,16.2,6.8,11.8 0,3.7,2.7,3.3 -3,40.8,2.5,7.5;wm4bf:contact=-16.2,16.2,7.3,11.9 0,3.7,2.3,3.3 -3,40.8,8.2,12.7;xjvis:contact=-16.2,16.2,-6.3,6.3 0,3.7,0.3,2.9 -3,40.8,2.5,10.3;zmcdp:contact=-16.2,16.2,-12.1,-12.1,12.1,12.1 0,3.7,1.3,1.3,3.7,3.7 -3,40.8,-1.8,38.1,-0.3,39.6;qusya:material=FR4;10 kg * gravity @  @ ((10000*9806.65)/1000000)=98.0665;abs(bar_upper.xsize - 24.2 mm) < 0.3 mm @ bar_upper.xsize:mm1:24.2 @ abs(bar_upper.xsize-24.2) < 0.3=true;board.thick @ board.thick:mm1:0.4 @ board.thick=0.4;qusya:layout=1110,0,0,2.8,18.7,32.4,3.7,43.7;zmcdp:layout=113,20,0,2.5,18.9,32.4,3.7,43.7;#=1ag8jbk",
+  "loads": "source=d6np8jk2166136261;axis=z;parts=2exv5,1,1 dm310,1,1 ia7ze,1,0 j30qi,1,1 qusya,1,1 stak5,1,1 syq3g,1,1 uxot7,1,1 w3ryk,1,1 wm4bf,1,1 xjvis,1,1 zmcdp,2,2;2exv5:contact=-16.2,16.2,-14.9,-6.9 0,3.9,1.4,3.5 -3,40.8,3.2,11.2;dm310:contact=-16.2,16.2,-8,15 0,3.9,2,3.5 -3,40.8,11.6,34.8;j30qi:contact=-16.2,16.2,-14.8,14.8 0,3.9,0,0.2 -3,40.8,2,5.5;qusya:contact=-16.2,16.2,-16,16 0,3.9,2,3.9 -3,40.8,1.4,36;stak5:contact=-16.2,16.2,-12.5,12.5 0,3.9,0.9,3 -3,40.8,9.8,34.3;syq3g:contact=-16.2,16.2,-14.7,14.7 0,3.9,0,0.8 -3,40.8,3.2,34.9;uxot7:contact=-16.2,16.2,-7,7 0,3.9,2.5,3.5 -3,40.8,10.3,14.1;w3ryk:contact=-16.2,16.2,6.8,11.8 0,3.9,2.8,3.5 -3,40.8,2.5,7.5;wm4bf:contact=-16.2,16.2,7.3,11.9 0,3.9,2.5,3.5 -3,40.8,8.2,12.7;xjvis:contact=-16.2,16.2,-6.3,6.3 0,3.9,0.3,3.1 -3,40.8,2.5,10.3;zmcdp:contact=-16.2,16.2,-12.1,-12.1,12.1,12.1 0,3.9,1.3,1.3,3.7,3.7 -3,40.8,-1.8,38.1,-0.3,39.6;qusya:material=FR4;10 kg * gravity @  @ ((10000*9806.65)/1000000)=98.0665;abs(bar_upper.xsize - 24.2 mm) < 0.3 mm @ bar_upper.xsize:mm1:24.2 @ abs(bar_upper.xsize-24.2) < 0.3=true;board.thick @ board.thick:mm1:0.4 @ board.thick=0.4;qusya:layout=1110,0,0,3,18.7,32.4,3.9,43.7;zmcdp:layout=113,20,0,2.5,18.9,32.4,3.9,43.7;#=r97n1r",
   "touches": "0=1;0:qusya=1;1=1;1:zmcdp=1;2=1;2:zmcdp=1",
   "strength": "formed=",
-  "answer": "source=d13d53l92166136261;axis=z;solid=2355152444;strength=2969654590;up=[0,0,1];asked=1617650748;seconds=22",
-  "edges": "bl5pkd=z 1.35~36 0.35~37.5 median min0:13.4 min1:34.4|ledges flat [0,0,-1] from [-15,0.6,13.4] to [-12.7,3.3,13.4] 0t7z-m3x4-86-hkrh-@w8l6|braces flat [0,0,-1] from [-12.7,1,34.4] to [-9,3.3,34.4] 0t7z-lpm3-100-@5pxf;1q0iix2=x 11.6~11.6 11.1~12.9 near min:11.1 max:12.9,y 2.05~2.05 1.6~2.5 middle min:1.6 max:2.5,z -1.05~-1.05 -1.5~-0.6 middle min:-1.5 max:-0.6;4bonjp=x -11.6~-11.6 -12.9~-11.1 near max:-11.1 min:-12.9,y 2.05~2.05 1.6~2.5 middle min:1.6 max:2.5,z -1.05~-1.05 -1.5~-0.6 middle min:-1.5 max:-0.6"
+  "answer": "source=d6np8jk2166136261;axis=z;solid=684317733;strength=2969654590;up=[0,0,1];asked=2593488492;seconds=14",
+  "edges": "15hy69c=z 1.35~36 0.35~37.5 median min0:13.4 min1:34.4|ledges flat [0,0,-1] from [-15,0.6,13.4] to [-12.7,3.5,13.4] 0t7z-m3x4-87-xexm-@w8l6|braces flat [0,0,-1] from [-12.7,1,34.4] to [-9,3.5,34.4] 0t7z-lpm3-100-@5pxf;1q0iix2=x 11.6~11.6 11.1~12.9 near min:11.1 max:12.9,y 2.05~2.05 1.6~2.5 middle min:1.6 max:2.5,z -1.05~-1.05 -1.5~-0.6 middle min:-1.5 max:-0.6;4bonjp=x -11.6~-11.6 -12.9~-11.1 near max:-11.1 min:-12.9,y 2.05~2.05 1.6~2.5 middle min:1.6 max:2.5,z -1.05~-1.05 -1.5~-0.6 middle min:-1.5 max:-0.6"
  },
  "partBox": [
   [-16.2,0,-2.95],
-  [16.2,3.7,40.8]
+  [16.2,3.9,40.8]
  ],
  "partUp": [0,0,1],
  "down": [0,1,0],
@@ -27,7 +27,7 @@
   {
    "name": "Glued back",
    "faces": [
-    "right_lugs flat [0,1,0] from [-16.2,3.3,0.35] to [16.2,3.3,37.5] 0t7z-b0ih-17-lqje-ulkb-@rkz7"
+    "right_lugs flat [0,1,0] from [-16.2,3.5,0.35] to [16.2,3.5,37.5] 0t7z-b0ih-17-9qqb-2r0n-@rkz7"
    ],
    "between": {
     "z": ["1.35 mm","36 mm"]

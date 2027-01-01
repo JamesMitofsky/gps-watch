@@ -15,51 +15,61 @@ part "Circuit board and back" {
   sketch plan on xz(-rear) { outline = rect(wide, top - 1.35 mm, center: [0, (top + 1.35 mm) / 2], corner: 2 mm) }
   board = extrude(plan, thick)
 
-  // Gold contacts on the skin side for the magnetic cable. why: they sit centered between the two magnets, so the spring pins push straight against the pull and can't tip the plug off.
+  // Gold contacts on the skin side for the clip-on cable. why: they sit near the clip's stiff left hook, so the spring pins push where the clip bends least.
   sketch contact_plan on xz(-rear) { dots = repeat(circle(d: 1.7 mm), at: [[-11.7 mm, 8.8 mm], [-11.7 mm, 6.6 mm], [-13.9 mm, 6.6 mm], [-13.9 mm, 8.8 mm]]) }
   contacts = extrude(contact_plan, 0.02 mm, down: true)
   color contacts "#e0b84a"
 
-  // Small parts, all on the inside. Their places come from the board's layout, revision C.
-  sketch capacitors_tall_plan on xz(-inside) { blocks = repeat(rect(0.5 mm, 1.0 mm), at: [[-3.7 mm, 9.2 mm], [0.2 mm, 9.2 mm], [1.15 mm, 9.2 mm], [2.1 mm, 9.2 mm], [3.05 mm, 9.2 mm], [4 mm, 9.2 mm], [4.95 mm, 9.2 mm], [5.9 mm, 9.2 mm], [-5.6 mm, 6.85 mm], [-10.5 mm, 4.95 mm], [-1 mm, 7.35 mm], [-3.4 mm, 7.35 mm], [14.35 mm, 3.15 mm], [14.35 mm, 4.9 mm], [5.1 mm, 4.25 mm], [3 mm, 4.25 mm]]) }
+  // Small parts, all on the inside. Their places come from the board's layout, revision D.
+  sketch capacitors_tall_plan on xz(-inside) { blocks = repeat(rect(0.5 mm, 1 mm), at: [[3 mm, 4.25 mm], [-2.32 mm, 4.6 mm], [14.35 mm, 3.15 mm], [0.2 mm, 9.2 mm], [2.1 mm, 9.2 mm], [-5.95 mm, 9.3 mm], [-3.7 mm, 9.2 mm], [1.15 mm, 9.2 mm], [-3.4 mm, 7.35 mm], [5.1 mm, 4.25 mm], [-14.5 mm, 10.52 mm], [-1 mm, 7.35 mm], [5.9 mm, 9.2 mm], [14.35 mm, 4.9 mm], [4.95 mm, 9.2 mm], [3.05 mm, 9.2 mm], [4 mm, 9.2 mm]]) }
   capacitors_tall = extrude(capacitors_tall_plan, 0.5 mm)
   color capacitors_tall "#c9a27a"
-  sketch capacitors_wide_plan on xz(-inside) { blocks = repeat(rect(1.0 mm, 0.5 mm), at: [[3.7 mm, 5.8 mm], [13.4 mm, 7.25 mm], [13.4 mm, 6.3 mm], [8.2 mm, 13.5 mm], [10.2 mm, 13.5 mm]]) }
+  sketch capacitors_wide_plan on xz(-inside) { blocks = repeat(rect(1 mm, 0.5 mm), at: [[3.69 mm, 5.81 mm], [13.4 mm, 6.3 mm], [8.2 mm, 13.5 mm], [10.2 mm, 13.5 mm], [13.4 mm, 7.25 mm]]) }
   capacitors_wide = extrude(capacitors_wide_plan, 0.5 mm)
   color capacitors_wide "#c9a27a"
-  sketch resistors_tall_plan on xz(-inside) { blocks = repeat(rect(0.5 mm, 1.0 mm), at: [[-5.5 mm, 4.05 mm], [-3.5 mm, 4.55 mm], [-2.5 mm, 4.55 mm]]) }
+  sketch resistors_tall_plan on xz(-inside) { blocks = repeat(rect(0.5 mm, 1 mm), at: [[-0.44 mm, 4.4 mm], [-4.91 mm, 9.31 mm], [-1.38 mm, 4.4 mm], [0.49 mm, 4.41 mm]]) }
   resistors_tall = extrude(resistors_tall_plan, 0.35 mm)
   color resistors_tall "#8a8f99"
-  sketch resistors_wide_plan on xz(-inside) { blocks = repeat(rect(1.0 mm, 0.5 mm), at: [[0.2 mm, 5.8 mm], [1.95 mm, 5.8 mm], [12.9 mm, 12.2 mm]]) }
+  sketch resistors_wide_plan on xz(-inside) { blocks = repeat(rect(1 mm, 0.5 mm), at: [[1.95 mm, 5.8 mm], [0.2 mm, 5.8 mm], [12.9 mm, 12.2 mm]]) }
   resistors_wide = extrude(resistors_wide_plan, 0.35 mm)
   color resistors_wide "#8a8f99"
-  sketch sensor_wide_plan on xz(-inside) { blocks = repeat(rect(1.0 mm, 0.5 mm), at: [[-11.7 mm, 13.5 mm]]) }
+  sketch sensor_wide_plan on xz(-inside) { blocks = repeat(rect(1 mm, 0.5 mm), at: [[-11.8 mm, 13.8 mm]]) }
   sensor_wide = extrude(sensor_wide_plan, 0.5 mm)
   color sensor_wide "#6b8f71"
-  sketch data_guard_plan on xz(-inside) { body = rect(1.2 mm, 1.6 mm, center: [-9.6 mm, 7.45 mm]) }
+  sketch data_guard_plan on xz(-inside) { body = rect(1.2 mm, 1.6 mm, center: [-5.15 mm, 7.35 mm]) }
   data_guard = extrude(data_guard_plan, 0.6 mm)
   color data_guard "#4a4f5a"
-  sketch charge_guard_plan on xz(-inside) { body = rect(0.6 mm, 1.0 mm, center: [-8.4 mm, 10.15 mm]) }
+  sketch charge_guard_plan on xz(-inside) { body = rect(0.6 mm, 1 mm, center: [-7.4 mm, 10.55 mm]) }
   charge_guard = extrude(charge_guard_plan, 0.4 mm)
   color charge_guard "#4a4f5a"
-  // why: this charger has legs you can see and reach, and it stops charging a hot battery. It's the tallest part, so it sits clear of the ribbon.
-  sketch charger_plan on xz(-inside) { body = rect(1.6 mm, 2.9 mm, center: [-8.05 mm, 4.9 mm]) }
+  // Switches the motor on and off for the controller.
+  sketch motor_switch_plan on xz(-inside) { body = rect(0.8 mm, 1.6 mm, center: [-5.25 mm, 5.45 mm]) }
+  motor_switch = extrude(motor_switch_plan, 0.8 mm)
+  color motor_switch "#4a4f5a"
+  // Catches the spike that the motor makes as it switches off.
+  sketch motor_guard_plan on xz(-inside) { body = rect(0.8 mm, 1.2 mm, center: [-3.5 mm, 4.75 mm]) }
+  motor_guard = extrude(motor_guard_plan, 0.65 mm)
+  color motor_guard "#4a4f5a"
+  // why: this charger has legs you can see and reach, and it stops charging a hot battery. It's the tallest part but the motor, so it sits just below the battery, clear of the ribbon.
+  sketch charger_plan on xz(-inside) { body = rect(1.6 mm, 2.9 mm, center: [-8.85 mm, 12.58 mm]) }
   charger = extrude(charger_plan, 1.45 mm)
   color charger "#4a4f5a"
-  sketch charger_leg_plan on xz(-inside) { legs = repeat(rect(0.7 mm, 0.4 mm), at: [[-9.15 mm, 3.95 mm], [-9.15 mm, 4.9 mm], [-9.15 mm, 5.85 mm], [-6.95 mm, 3.95 mm], [-6.95 mm, 4.9 mm], [-6.95 mm, 5.85 mm]]) }
+  sketch charger_leg_plan on xz(-inside) { legs = repeat(rect(0.7 mm, 0.4 mm), at: [[-9.95 mm, 11.63 mm], [-9.95 mm, 12.58 mm], [-9.95 mm, 13.53 mm], [-7.75 mm, 11.63 mm], [-7.75 mm, 12.58 mm], [-7.75 mm, 13.53 mm]]) }
   charger_legs = extrude(charger_leg_plan, 0.2 mm)
   color charger_legs "#c3c8d0"
   sketch supply_plan on xz(-inside) { body = rect(1 mm, 1 mm, center: [-2.2 mm, 7.35 mm]) }
   supply = extrude(supply_plan, 0.4 mm)
   color supply "#4a4f5a"
-  sketch crystal_plan on xz(-inside) { body = rect(1.0 mm, 1.6 mm, center: [13.2 mm, 4.15 mm]) }
+  sketch crystal_plan on xz(-inside) { body = rect(1 mm, 1.6 mm, center: [13.2 mm, 4.15 mm]) }
   crystal = extrude(crystal_plan, 0.5 mm)
   color crystal "#d8dbe0"
 
-  // Bare pads: two for the battery's leads, one for the antenna strip, five for service.
+  // Bare pads: two for the battery's leads, two for the motor's, one for the antenna strip, five for service.
   sketch pad_plan on xz(-inside) {
-    plus = rect(1.4 mm, 1.6 mm, center: [-9.8 mm, 12.55 mm])
-    minus = rect(1 mm, 1.8 mm, center: [-7.8 mm, 12.65 mm])
+    plus = rect(1.4 mm, 1.6 mm, center: [-13.95 mm, 12.2 mm])
+    minus = rect(1 mm, 1.8 mm, center: [-12 mm, 12.25 mm])
+    motor_plus = rect(1 mm, 1.3 mm, center: [-6.75 mm, 3.6 mm])
+    motor_minus = rect(1 mm, 1.3 mm, center: [-5.25 mm, 3.6 mm])
     antenna = rect(0.6 mm, 1.3 mm, center: [14.4 mm, 12.2 mm])
     service = repeat(circle(d: 0.8 mm), at: [[-4 mm, 2.85 mm], [-2.6 mm, 2.85 mm], [-1.2 mm, 2.85 mm], [0.2 mm, 2.85 mm], [1.6 mm, 2.85 mm]])
   }
