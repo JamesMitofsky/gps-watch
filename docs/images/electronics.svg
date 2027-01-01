@@ -4,7 +4,7 @@
 <rect width="752" height="452" fill="#fff"/>
 <text x="24" y="33.0" font-size="20" text-anchor="start" fill="#1e1e1e">The GPS receiver sleeps between hourly checks to save the battery</text>
 <rect x="26" y="64" width="156" height="56" fill="none" stroke="#1e1e1e" stroke-width="2"/>
-<text x="104" y="87.3" font-size="14" text-anchor="middle" fill="#1e1e1e">Magnetic cable</text><text x="104" y="104.8" font-size="14" text-anchor="middle" fill="#1e1e1e">5 V and USB data</text>
+<text x="104" y="87.3" font-size="14" text-anchor="middle" fill="#1e1e1e">Clip-on cable</text><text x="104" y="104.8" font-size="14" text-anchor="middle" fill="#1e1e1e">5 V and USB data</text>
 <rect x="362" y="64" width="156" height="56" fill="none" stroke="#1e1e1e" stroke-width="2"/>
 <text x="440" y="87.3" font-size="14" text-anchor="middle" fill="#1e1e1e">Charger, battery</text><text x="440" y="104.8" font-size="14" text-anchor="middle" fill="#1e1e1e">with its own protection</text>
 <rect x="362" y="168" width="156" height="56" fill="none" stroke="#1e1e1e" stroke-width="2"/>
@@ -17,6 +17,9 @@
 <text x="440" y="399.3" font-size="14" text-anchor="middle" fill="#1e1e1e">Screen</text><text x="440" y="416.8" font-size="14" text-anchor="middle" fill="#1e1e1e">200 x 200, always on</text>
 <rect x="570" y="376" width="156" height="56" fill="none" stroke="#1e1e1e" stroke-width="2"/>
 <text x="648" y="399.3" font-size="14" text-anchor="middle" fill="#1e1e1e">Antenna strip</text><text x="648" y="416.8" font-size="14" text-anchor="middle" fill="#1e1e1e">in the case wall</text>
+<rect x="570" y="64" width="156" height="56" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<text x="648" y="96.0" font-size="14" text-anchor="middle" fill="#1e1e1e">Vibration motor</text>
+<path d="M518 92 L570 92" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
 <path d="M182 92 L362 92" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
 <path d="M440 120 L440 168" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
 <path d="M518 196 L648 196 L648 272" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>

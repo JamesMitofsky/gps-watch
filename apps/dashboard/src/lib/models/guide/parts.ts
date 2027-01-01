@@ -1,16 +1,21 @@
 import {
+	CatmullRomCurve3,
 	CylinderGeometry,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
-	PlaneGeometry
+	PlaneGeometry,
+	TubeGeometry,
+	Vector3
 } from 'three';
 import type { BoardPart, Pad, Point, Spot } from '../../types.ts';
-import { box, drawn, matte, metal } from './stage.ts';
+import { box, drawn, matte, metal, solid } from './stage.ts';
 
 /** Both ways round are fine for these. Every other part has a pin 1. */
 export const isSymmetric = ({ ref }: { ref: string }) => /^(C|R|L|TH|Y)\d/.test(ref);
 export const isTiny = ({ ref }: { ref: string }) => /^(C|R|L|TH)\d/.test(ref);
+/** The motor goes on by hand, after the hot plate. */
+export const isLate = ({ ref }: { ref: string }) => ref === 'M1';
 export const isBig = ({ ref }: { ref: string }) => /^(U5|U6|J2)$/.test(ref);
 
 /** A pad's edge, going round it once. */
@@ -93,6 +98,23 @@ export function detailedPart(part: BoardPart, spot: Spot): DetailedPart {
 	if (isTiny(part)) chipBody(body, part);
 	else if (ref[0] === 'J') {
 		seeThrough = connectorBody(body, part, spot.pads, spot.pads[0].at[1] - part.at[1]);
+	} else if (part.isRound) {
+		const can = solid(new CylinderGeometry(w / 2, w / 2, tall, 64), metal('#cfd5da', 0.3));
+		can.rotation.x = Math.PI / 2;
+		can.position.z = tall / 2;
+		body.add(can);
+		// Its two wires, from the can's edge to their pads.
+		const [px, py] = [spot.pads[0].at[0] - part.at[0], spot.pads[0].at[1] - part.at[1]];
+		const edge = Math.atan2(py, px);
+		for (const [i, pad] of spot.pads.entries()) {
+			const out = edge + (i ? 0.1 : -0.1);
+			const path = new CatmullRomCurve3([
+				new Vector3(part.at[0] + Math.cos(out) * (w / 2 - 0.1), part.at[1] + Math.sin(out) * (w / 2 - 0.1), 0.5),
+				new Vector3(pad.at[0] - 0.3, pad.at[1] + 0.35 + i * 0.2, 0.55),
+				new Vector3(pad.at[0], pad.at[1], 0.25)
+			]);
+			object.add(solid(new TubeGeometry(path, 24, 0.16, 10), matte(i ? '#17181a' : '#d3151e', 0.55)));
+		}
 	} else if (ref[0] === 'Y') {
 		body.add(
 			box([w, h, tall * 0.6], matte('#6d665c'), [0, 0, tall * 0.3]),
@@ -120,7 +142,7 @@ export function detailedPart(part: BoardPart, spot: Spot): DetailedPart {
 		label.position.set(...part.at, tall + 0.115);
 		object.add(label);
 	}
-	if (!isSymmetric(part)) object.add(pinOne(part, spot));
+	if (!isSymmetric(part) && !isLate(part)) object.add(pinOne(part, spot));
 	return { object, part, seeThrough };
 }
 

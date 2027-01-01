@@ -6,7 +6,7 @@ part "GPS receiver" {
   designation "u-blox MIA-M10Q"
 
   // Works out position and time from satellites. It has its own amplifier and filter inside.
-  sketch plan on xz(-3.25 mm) { outline = rect(4.5 mm, 4.5 mm, center: [9.6 mm, 10.45 mm]) }
+  sketch plan on xz(-3.45 mm) { outline = rect(4.5 mm, 4.5 mm, center: [9.6 mm, 10.45 mm]) }
   body = extrude(plan, 1 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

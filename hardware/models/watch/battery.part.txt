@@ -12,7 +12,7 @@ part "Battery" {
   let low = 14.25 mm
   let front = 0.85 mm
 
-  // Soft pouch. About 0.25 behind it stays free, because these cells swell a little with age.
+  // Soft pouch. About 0.45 behind it stays free, because these cells swell a little with age.
   sketch pouch_plan on xz(-front - cell_t) { pouch = rect(cell_w, cell_h - 1.8 mm, center: [0, low + 1.8 mm + (cell_h - 1.8 mm) / 2], corner: 0.8 mm) }
   pouch = extrude(pouch_plan, cell_t)
   soft_edges = fillet(edges(pouch.start + pouch.end, pouch.sides), 0.4 mm)

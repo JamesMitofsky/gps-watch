@@ -21,7 +21,7 @@ import holderUrl from '@gps-watch/hardware/models/web/stencil-holder.glb?url';
 import type { Board, Pad, Point } from '../../types.ts';
 import { bareBoard } from '../board.ts';
 import { loadParts } from '../gltf.ts';
-import { detailedPart, isBig, isTiny, padOutline, type DetailedPart } from './parts.ts';
+import { detailedPart, isBig, isLate, isTiny, padOutline, type DetailedPart } from './parts.ts';
 import { Stage, box, ease, matte, metal, solid, type Shot, type Tag } from './stage.ts';
 
 /** In the same order as the steps under "Solder" in docs/build-guide.md. */
@@ -36,7 +36,7 @@ export const SOLDER_STEPS = [
 	{ name: 'check', shot: [[1, 0, -5], 10, -17, 34], length: 300 },
 	{ name: 'test', shot: [[0, 0, -1], 43, -6, 34], length: 500 },
 	{ name: 'antenna', shot: [[3, 0, -12], 58, 29, 49], length: 4200 },
-	{ name: 'magnets', shot: [[-12, 0, 0.2], 20, -17, 37], length: 3200 }
+	{ name: 'motor', shot: [[-9, 0, 1], 26, -17, 40], length: 4200 }
 ] as const;
 const BACK_SHOT = [[2, 0, -9], 60, 0, 29] as const;
 
@@ -130,7 +130,8 @@ export class Soldering extends Stage {
 	#clips = new Group();
 	#antenna = new Group();
 	#antennaJoint = solid(new SphereGeometry(0.42, 20, 12), metal('#e9edf0', 0.18));
-	#magnets: Group[] = [];
+	#motor!: DetailedPart;
+	#motorJoints = new Group();
 
 	static async open(
 		container: HTMLElement,
@@ -165,7 +166,7 @@ export class Soldering extends Stage {
 		this.#stencil = this.#makeStencil();
 		this.#hinge.position.set(0, 0.16, HOLDER_Z - 50.5);
 		this.#makeTools();
-		this.#makeAntennaAndMagnets();
+		this.#makeAntenna();
 		this.scene.add(
 			this.#rig,
 			holder,
@@ -210,9 +211,20 @@ export class Soldering extends Stage {
 		const spots = new Map(this.#board.spots.map((spot) => [spot.ref, spot]));
 		for (const part of this.#board.parts) {
 			const detailed = detailedPart(part, spots.get(part.ref)!);
-			this.#parts.set(part.ref, detailed);
 			this.#flat.add(detailed.object);
 			detailed.object.traverse((mesh) => (mesh.castShadow = mesh.receiveShadow = true));
+			if (isLate(part)) {
+				this.#motor = detailed;
+				for (const { at } of spots.get(part.ref)!.pads) {
+					const joint = solid(new SphereGeometry(0.42, 20, 12), metal('#e9edf0', 0.18));
+					joint.scale.set(0.9, 1.2, 0.7);
+					joint.position.set(...at, 0.08);
+					this.#motorJoints.add(joint);
+				}
+				this.#flat.add(this.#motorJoints);
+				continue;
+			}
+			this.#parts.set(part.ref, detailed);
 			if (isTiny(part)) {
 				const [w, h] = part.size;
 				const glow = new Mesh(
@@ -336,7 +348,7 @@ export class Soldering extends Stage {
 		this.#flat.add(this.#clips);
 	}
 
-	#makeAntennaAndMagnets() {
+	#makeAntenna() {
 		// The strip stands on its edge along the right and top walls, with its foot on the AE1 pad.
 		const copper = metal('#e09a55', 0.35);
 		copper.metalness = 0.35;
@@ -350,25 +362,6 @@ export class Soldering extends Stage {
 		this.#antennaJoint.scale.set(1.05, 1.3, 0.75);
 		this.#antennaJoint.position.set(...foot, 0.08);
 		this.#flat.add(this.#antenna, this.#antennaJoint);
-
-		// Each magnet goes inside a white ring. The blue mark shows that they face opposite ways.
-		const rings = this.#board.front.printCircles.filter(({ radius }) => radius > 1.5);
-		rings
-			.toSorted((a, b) => b.at[1] - a.at[1])
-			.forEach(({ at }, i) => {
-				const disc = solid(new CylinderGeometry(1.5, 1.5, 2, 48), metal('#cfd5da', 0.22));
-				disc.position.y = 1;
-				const mark = new Mesh(
-					new CylinderGeometry(0.55, 0.55, 0.02, 28),
-					new MeshBasicMaterial({ color: '#1d5fd0' })
-				);
-				mark.position.y = i ? -0.012 : 2.012;
-				const magnet = new Group().add(disc, mark);
-				magnet.rotation.x = Math.PI / 2;
-				magnet.position.set(...at, 0.05);
-				this.#magnets.push(magnet);
-				this.#flat.add(magnet);
-			});
 	}
 
 	protected override pickable() {
@@ -422,7 +415,7 @@ export class Soldering extends Stage {
 		this.#parts.get('J2')!.seeThrough!(name === 'check');
 		this.#antenna.visible = this.#antennaJoint.visible = step > 9;
 		this.#antenna.position.z = 0;
-		for (const magnet of this.#magnets) magnet.visible = false;
+		this.#motor.object.visible = this.#motorJoints.visible = false;
 		for (const [ref, glow] of this.#glow) {
 			glow.visible = name === 'tiny' && Boolean(packet?.includes(ref));
 		}
@@ -477,11 +470,21 @@ export class Soldering extends Stage {
 				this.#iron.visible = true;
 				this.#iron.position.set(x - 0.4, 0.3 + 4 * (1 - near), BOTTOM - y + 0.45);
 			}
-		} else if (name === 'magnets') {
-			this.#magnets.forEach((magnet, i) => {
-				const lowered = ease(p * 1.9 - i * 0.9);
-				magnet.visible = lowered > 0;
-				magnet.position.z = 0.05 + 8 * (1 - lowered);
+		} else if (name === 'motor') {
+			this.#motor.object.visible = this.#motorJoints.visible = true;
+			this.#motor.object.position.z = 8 * (1 - ease(p / 0.32));
+			// The iron does one wire, then the other.
+			this.#motorJoints.children.forEach((joint, i) => {
+				const [from, to] = [0.38 + i * 0.3, 0.66 + i * 0.3];
+				joint.visible = p > (from + to) / 2;
+				if (p <= from || p >= to) return;
+				const near = Math.min(1, Math.sin((Math.PI * (p - from)) / (to - from)) * 1.7);
+				this.#iron.visible = true;
+				this.#iron.position.set(
+					joint.position.x,
+					0.3 + 4 * (1 - near),
+					BOTTOM - joint.position.y + 0.3
+				);
 			});
 		}
 
@@ -541,6 +544,11 @@ export class Soldering extends Stage {
 					tag(text, this.#spot(ref), 0.2, { side: i % 2 ? undefined : 'below' })
 				)
 			];
+		}
+		if (name === 'motor') {
+			return this.#motorJoints.children.map(({ position: { x, y } }, i) =>
+				tag(i ? '−' : '+', [x, y - 0.6], 0.2, { side: 'below' })
+			);
 		}
 		if (name === 'check' && !wiped) {
 			const { x, y } = this.#bridge.position;

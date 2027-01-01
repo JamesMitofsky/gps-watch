@@ -2,13 +2,13 @@
 
 Live dashboard: https://gps-watch.vercel.app/
 
-Hardware for a thin watch that works out its own location by GPS. It has no Bluetooth or Wi-Fi, and it charges and transfers data through a magnetic cable.
+Hardware for a thin watch that works out its own location by GPS. It has no Bluetooth or Wi-Fi, and it charges and transfers data through a clip-on cable. A small motor makes it vibrate.
 
 **This is an unbuilt draft, so don't order from it yet.** Nothing here has been made or measured. The battery circuit in particular needs a qualified engineer's check before anyone wears the watch. [docs/status.md](docs/status.md) lists what is holding up the order.
 
 | Path | Contents |
 |---|---|
-| [`hardware/board`](hardware/board) | Circuit board rev C: KiCad source, schematic, parts list and factory files |
+| [`hardware/board`](hardware/board) | Circuit board rev D: KiCad source, schematic, parts list and factory files |
 | [`hardware/case`](hardware/case) | 3D-printed case: STEP, STL and print settings |
 | [`hardware/stencil`](hardware/stencil) | Solder paste stencil and its printed holder |
 | [`hardware/models`](hardware/models) | CAD models of the watch and stencil holder, and the strap tests |

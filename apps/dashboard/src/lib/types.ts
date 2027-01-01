@@ -45,6 +45,8 @@ export interface BoardPart {
 	size: [width: number, height: number];
 	tall: number;
 	side: 'front' | 'back';
+	/** A disc instead of a block. */
+	isRound: boolean;
 	partNumber: string;
 }
 

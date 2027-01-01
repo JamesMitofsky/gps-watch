@@ -30,9 +30,9 @@ test('the board, its schematic, the case and the spec are the same revision', ()
 
 test('every listed part with a body on the board is drawn', () => {
 	const drawn = new Set(board.parts.map((part) => part.ref));
-	// The battery is wired to two pads, and the magnets have no reference.
+	// The battery is wired to two pads.
 	const missing = [...readPartsList(partsList).keys()].filter((ref) => !drawn.has(ref));
-	expect(missing).toEqual(['-', 'BT1', 'BT2']);
+	expect(missing).toEqual(['BT1', 'BT2']);
 });
 
 test('everything lands on the board', () => {

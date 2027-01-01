@@ -1,0 +1,16 @@
+partdown 3
+part "Vibration motor" {
+  // rough: the maker's weight isn't in the data sheet, so this is a guess.
+  mass 0.6 g
+  color "#c3c8d0"
+  bought
+  designation "Vybronics VCLP0820B004L coin motor, 8 mm x 2.1 mm"
+
+  // why: this one starts on 50 mA or less, so the small battery can run it. Ordinary 8 mm motors need about 120 mA.
+  // rough: about 0.14 mm from the charger and 0.1 mm from the case wall, so measure a real one first.
+  // It sticks to the board with its own tape. Its two wires go to pads just beside it.
+  sketch plan on xz(-3.5 mm) { can = circle(d: 8 mm, center: [-10.9 mm, 7.18 mm]) }
+  can = extrude(plan, 2.1 mm)
+  soft_edge = fillet(edges(can.end, can.sides), 0.3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

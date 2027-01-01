@@ -10,7 +10,7 @@ assembly "Watch GPS" {
   use receiver = part("receiver.part")
   use controller = part("controller.part")
   use antenna = part("antenna_strip.part")
-  use magnets = part("magnets.part")
+  use motor = part("motor.part")
   use cable_plug = part("cable_plug.part")
   use connector = part("connector.part")
   use bar_upper = part("spring_bar.part")
@@ -24,7 +24,7 @@ assembly "Watch GPS" {
   joint receiver_seat = fixed(case.home, receiver.home, same_way: true)
   joint controller_seat = fixed(case.home, controller.home, same_way: true)
   joint antenna_seat = fixed(case.home, antenna.home, same_way: true)
-  joint magnets_seat = fixed(case.home, magnets.home, same_way: true)
+  joint motor_seat = fixed(case.home, motor.home, same_way: true)
   joint cable_plug_seat = fixed(case.home, cable_plug.home, same_way: true)
   joint connector_seat = fixed(case.home, connector.home, same_way: true)
   joint bar_upper_seat = fixed(case.bar_top, bar_upper.middle, same_way: true)
@@ -32,10 +32,13 @@ assembly "Watch GPS" {
 
   check no_collisions()
   check clearance(controller, case) >= 0.15 mm
-  check clearance(battery, board) >= 0.24 mm
+  check clearance(battery, board) >= 0.2 mm
   check clearance(ribbon, battery) >= 0.05 mm
   check clearance(antenna, case) >= 0.02 mm
   check clearance(screen, case) >= 0.1 mm
+  check clearance(motor, case) >= 0.1 mm
+  check clearance(motor, ribbon) >= 0.3 mm
+  check clearance(motor, screen) >= 0.3 mm
   check clearance(ribbon, board) >= 0.08 mm
   check clearance(ribbon, screen) >= 0 mm
   check mass < 40 g

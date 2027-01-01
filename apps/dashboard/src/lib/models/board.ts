@@ -2,6 +2,7 @@ import {
 	BoxGeometry,
 	BufferAttribute,
 	CanvasTexture,
+	CylinderGeometry,
 	DoubleSide,
 	ExtrudeGeometry,
 	Group,
@@ -32,7 +33,8 @@ const PART_COLORS: [ref: RegExp, color: string][] = [
 	[/^TH/, '#6b8f71'],
 	[/^J/, '#e9e4d4'],
 	[/^Y/, '#d8dbe0'],
-	[/^U6$/, '#c4c9d2']
+	[/^U6$/, '#c4c9d2'],
+	[/^M\d/, '#c3c8d0']
 ];
 const CHIP_COLOR = '#4a4f5a';
 
@@ -141,8 +143,11 @@ function faceMesh(board: Board, face: BoardFace, shape: Shape, z: number) {
 function partMesh(part: BoardPart, thickness: number) {
 	const [width, height] = part.size;
 	const color = PART_COLORS.find(([ref]) => ref.test(part.ref))?.[1] ?? CHIP_COLOR;
+	const body = part.isRound
+		? new CylinderGeometry(width / 2, width / 2, part.tall, 64).rotateX(Math.PI / 2)
+		: new BoxGeometry(width, height, part.tall);
 	const mesh = new Mesh(
-		new BoxGeometry(width, height, part.tall),
+		body,
 		new MeshStandardMaterial({ color, roughness: 0.6 })
 	);
 	const z = part.side === 'front' ? part.tall / 2 : -thickness - part.tall / 2;

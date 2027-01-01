@@ -5,8 +5,8 @@ part "Controller" {
   bought
   designation "ST STM32U073KC, 5 x 5 mm package"
 
-  // Runs the watch. It has USB built in, so the magnetic cable can load software and settings.
-  sketch plan on xz(-3.25 mm) { outline = rect(5 mm, 5 mm, center: [9.3 mm, 5.03 mm]) }
+  // Runs the watch. It has USB built in, so the clip-on cable can load software and settings.
+  sketch plan on xz(-3.45 mm) { outline = rect(5 mm, 5 mm, center: [9.3 mm, 5.03 mm]) }
   body = extrude(plan, 0.6 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
